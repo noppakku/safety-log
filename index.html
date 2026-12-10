@@ -6018,11 +6018,19 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.9';
+var APP_VERSION = 'v1.10';
 var APP_RELEASE_DATE = '2026-12-10';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
 var APP_CHANGELOG = [
+  {
+    version: 'v1.10',
+    date: '2026-12-10',
+    items: [
+      '엑셀 파일을 모든 시트 한꺼번에 인쇄할 때 엑셀이 꺼지던 문제를 고쳤습니다.',
+      '엑셀 인쇄 때 모든 서류가 용지 가운데에 같은 크기로 나오도록 맞췄습니다.'
+    ]
+  },
   {
     version: 'v1.9',
     date: '2026-12-10',
@@ -18569,10 +18577,23 @@ function createXlsxWorkbook() {
     return filename;
   }
 
+  var TARGET_SHEET_COL_SUM = 116;
+
+  function normalizeSheetColWidths(colWidths) {
+    var list = Array.isArray(colWidths) ? colWidths.map(function(w) { return Number(w) || 10; }) : [];
+    var sum = list.reduce(function(acc, w) { return acc + w; }, 0);
+    if (!list.length || sum <= 0) return list;
+    var factor = TARGET_SHEET_COL_SUM / sum;
+    return list.map(function(w) {
+      return Math.round(w * factor * 100) / 100;
+    });
+  }
+
   function addSheet(name, colWidths, fitToHeight) {
+    var normColWidths = normalizeSheetColWidths(colWidths);
     var ws = {
       name: name,
-      colWidths: colWidths,
+      colWidths: normColWidths,
       fitToHeight: fitToHeight || 0,
       printTitleRows: null,
       rowBreaks: [],  // 1-based row numbers where a manual page break occurs after that row
@@ -18580,7 +18601,7 @@ function createXlsxWorkbook() {
       merges: [],     // ['A1:D1']
       images: [],     // [{ mediaFilename, r1, c1, r2, c2, marginEmu }]
       maxRow: 1,
-      maxCol: colWidths.length
+      maxCol: normColWidths.length
     };
     sheets.push(ws);
 
@@ -18918,7 +18939,7 @@ function createXlsxWorkbook() {
     var pageSetupXml = '';
     if (hasManualBreaks) {
       var totalColW = (ws.colWidths || []).reduce(function(acc, w) { return acc + (Number(w) || 10); }, 0);
-      var scaleByW = totalColW > 0 ? Math.floor((92 / totalColW) * 100) : 100;
+      var scaleByW = totalColW > 0 ? Math.floor((101 / totalColW) * 100) : 100;
       var boundaries = [0].concat(sortedBreaks).concat([ws.maxRow]);
       var maxChunkH = 0;
       for (var bi = 0; bi < boundaries.length - 1; bi++) {
@@ -18949,6 +18970,7 @@ function createXlsxWorkbook() {
       colsXml +
       sheetDataXml +
       mergesXml +
+      '<printOptions horizontalCentered="1"/>' +
       '<pageMargins left="0.35" right="0.35" top="0.45" bottom="0.45" header="0.2" footer="0.2"/>' +
       pageSetupXml +
       rowBreaksXml +
@@ -19027,6 +19049,7 @@ function createXlsxWorkbook() {
     var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="28800" windowHeight="12300" activeTab="0"/></bookViews>' +
       '<sheets>' + wbSheetsXml.join('') + '</sheets>' +
       '<definedNames>' + definedNamesXml.join('') + '</definedNames>' +
       '</workbook>';
