@@ -1779,6 +1779,11 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   display: flex;
   gap: 8px;
 }
+.roster-meta-row > span:last-child {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .roster-meta-lbl {
   width: 76px;
   font-weight: 700;
@@ -4347,6 +4352,75 @@ body.mode-detail .easy-only { display: none !important; }
   #btnPrintDaily { white-space: normal; word-break: keep-all; text-align: center; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; max-width: 100%; }
   .easy-photo-head > span:last-child { white-space: nowrap; flex-shrink: 0; }
 }
+.roster-scope-box {
+  background: var(--surface-1);
+  border: 1.5px solid var(--hairline);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.roster-scope-head {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.roster-scope-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.roster-scope-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  line-height: 1.3;
+  word-break: keep-all;
+  white-space: normal;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.roster-scope-btn:hover {
+  border-color: var(--primary);
+}
+.roster-scope-btn.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.roster-scope-btn-sub {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.roster-scope-btn.is-active .roster-scope-btn-sub {
+  color: var(--primary-hover);
+}
+.roster-scope-desc {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+@media (max-width: 420px) {
+  .roster-scope-options {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 375px) {
   .easy-tab-btn { font-size: 11.3px; letter-spacing: -0.05em; padding: 6px 1px; }
   .easy-tab-done-mark { font-size: 10px; padding: 0 2px; }
@@ -4516,6 +4590,21 @@ body.mode-detail .easy-only { display: none !important; }
     <div class="easy-card">
       <h2 class="easy-card-title">③ 오늘 출근한 사람 이름 넣고 서명 받기</h2>
       <p class="easy-card-desc">이름을 넣은 뒤 <strong>연속 서명 시작</strong>을 누르세요. 이름 알약을 눌러 한 사람씩 서명할 수도 있습니다.</p>
+
+      <div class="roster-scope-box" id="easyRosterSignScopeBox">
+        <div class="roster-scope-head">참석 서명 받을 사람</div>
+        <div class="roster-scope-options" role="radiogroup" aria-label="참석 서명 받을 사람">
+          <button type="button" class="roster-scope-btn is-active" data-roster-sign-scope="edu" role="radio" aria-checked="true">
+            <span>① 교육한 공종만</span>
+            <span class="roster-scope-btn-sub">기본값 · 공정별 교육 공종만</span>
+          </button>
+          <button type="button" class="roster-scope-btn" data-roster-sign-scope="all" role="radio" aria-checked="false">
+            <span>② 그날 일한 근로자 전원</span>
+            <span class="roster-scope-btn-sub">TBM 참석 서명 · 교육 없어도 출력</span>
+          </button>
+        </div>
+        <p class="roster-scope-desc" id="easyRosterSignScopeDesc">기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
+      </div>
 
       <div style="margin-bottom:12px;">
         <button type="button" class="btn btn-primary easy-btn-xl" id="btnEasyBatchSign" data-start-batch-sign="1" style="width:100%;">연속 서명 시작</button>
@@ -4771,6 +4860,21 @@ body.mode-detail .easy-only { display: none !important; }
 
   <!-- ==================== 3단계: 근로자/명단 ==================== -->
   <section class="step-panel" id="step-3">
+    <div class="card" id="detailRosterSignScopeBox">
+      <h2 class="card-title">참석 서명 받을 사람</h2>
+      <div class="roster-scope-options" role="radiogroup" aria-label="참석 서명 받을 사람">
+        <button type="button" class="roster-scope-btn is-active" data-roster-sign-scope="edu" role="radio" aria-checked="true">
+          <span>① 교육한 공종만</span>
+          <span class="roster-scope-btn-sub">기본값 · 공정별 교육 공종만</span>
+        </button>
+        <button type="button" class="roster-scope-btn" data-roster-sign-scope="all" role="radio" aria-checked="false">
+          <span>② 그날 일한 근로자 전원</span>
+          <span class="roster-scope-btn-sub">TBM 참석 서명 · 교육 없어도 출력</span>
+        </button>
+      </div>
+      <p class="roster-scope-desc" id="detailRosterSignScopeDesc">기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.</p>
+    </div>
+
     <div class="card">
       <h2 class="card-title">참석 인원 현황 (자동 계산)</h2>
       <div class="stat-grid">
@@ -4890,7 +4994,7 @@ body.mode-detail .easy-only { display: none !important; }
           <button type="button" class="btn btn-sm btn-danger" id="btnClearWorkers">명단 비우기</button>
         </div>
       </h2>
-      <p class="card-desc">공종별로 묶여 표시됩니다. <strong>연속 서명 시작</strong>을 누르면 전체 화면으로 교육 실시 공종의 참석 근로자 → 모든 공종 작업책임자 → 검토자 순서로 차례대로 서명을 받을 수 있습니다. 오늘 교육이 없는 공종의 근로자는 서명이 필요 없습니다.</p>
+      <p class="card-desc" id="detailWorkerListDesc">공종별로 묶여 표시됩니다. <strong>연속 서명 시작</strong>을 누르면 전체 화면으로 교육 실시 공종의 참석 근로자 → 모든 공종 작업책임자 → 검토자 순서로 차례대로 서명을 받을 수 있습니다. 오늘 교육이 없는 공종의 근로자는 서명이 필요 없습니다.</p>
       <div id="batchSignFeedback" class="notice notice-success" style="display:none;"></div>
       <div id="workerList"></div>
     </div>
@@ -5603,7 +5707,7 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.5';
+var APP_VERSION = 'v1.6';
 var APP_RELEASE_DATE = '2026-12-10';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
@@ -9658,6 +9762,7 @@ function createDefaultState() {
       _reviewerSigInvalidated: false,
       planIssues: '',
       attendNote: '',
+      rosterSignScope: 'edu',  // 'edu'(교육한 공종만 · 기본값) | 'all'(그날 일한 근로자 전원 · TBM)
       rosterEduTitle: '',
       _rosterEduAuto: '',
       _manualFields: {},
@@ -10981,6 +11086,7 @@ function mergeLoadedState(loaded) {
     base.daily._deletedPhotoIds = normalizeDeletedPhotoIds(ld._deletedPhotoIds);
     if (ld.planIssues !== undefined) base.daily.planIssues = ld.planIssues;
     if (ld.attendNote !== undefined) base.daily.attendNote = ld.attendNote;
+    base.daily.rosterSignScope = normalizeRosterSignScope(ld.rosterSignScope);
     if (ld.rosterEduTitle !== undefined) base.daily.rosterEduTitle = ld.rosterEduTitle;
     if (ld._rosterEduAuto !== undefined) base.daily._rosterEduAuto = ld._rosterEduAuto;
     if (ld._manualFields && typeof ld._manualFields === 'object') base.daily._manualFields = Object.assign({}, ld._manualFields);
@@ -11257,6 +11363,7 @@ function cloneDailyWithoutSigsAndPhotos(srcDaily, targetDate) {
   fresh._reviewerSigInvalidated = false;
   fresh.planIssues = '';
   fresh.attendNote = '';
+  fresh.rosterSignScope = normalizeRosterSignScope(src.rosterSignScope);
   var isManualRosterEdu = !!(src._manualFields && src._manualFields.rosterEduTitle && (src.rosterEduTitle || '').trim());
   if (isManualRosterEdu) {
     fresh.rosterEduTitle = src.rosterEduTitle;
@@ -11902,6 +12009,117 @@ function getEffectiveInspector() {
   return (state.daily.inspector || ocfg.inspector || '').trim();
 }
 
+function normalizeRosterSignScope(val) {
+  return val === 'all' ? 'all' : 'edu';
+}
+
+function isRosterAllWorkersMode(dailyOverride) {
+  var d = dailyOverride || state.daily || {};
+  return normalizeRosterSignScope(d.rosterSignScope) === 'all';
+}
+
+function shouldOutputRoster(dailyOverride) {
+  if (isRosterAllWorkersMode(dailyOverride)) return true;
+  return getEduEnabledCards(dailyOverride).length > 0;
+}
+
+function getRosterDocTitle(dailyOverride) {
+  return isRosterAllWorkersMode(dailyOverride)
+    ? 'TBM·안전교육 참석자 명단'
+    : '안전교육 참석자 명단';
+}
+
+function syncRosterSignScopeUI() {
+  var isAll = isRosterAllWorkersMode();
+  var scopeVal = isAll ? 'all' : 'edu';
+  document.querySelectorAll('[data-roster-sign-scope]').forEach(function(btn) {
+    var active = btn.dataset.rosterSignScope === scopeVal;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-checked', active ? 'true' : 'false');
+  });
+  var descText = isAll
+    ? 'TBM 참석 서명: 교육이 없는 공종을 포함해 오늘 일한 근로자 전원이 참석자 명단과 서명 대상에 들어갑니다.'
+    : '기본값: 공정별 안전교육을 켠 공종의 근로자만 참석자 명단과 서명 대상에 들어갑니다.';
+  ['easyRosterSignScopeDesc', 'detailRosterSignScopeDesc'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = descText;
+  });
+  var listDesc = document.getElementById('detailWorkerListDesc');
+  if (listDesc) {
+    listDesc.innerHTML = isAll
+      ? '공종별로 묶여 표시됩니다. <strong>연속 서명 시작</strong>을 누르면 전체 화면으로 모든 공종의 참석 근로자 → 모든 공종 작업책임자 → 검토자 순서로 차례대로 서명을 받을 수 있습니다.'
+      : '공종별로 묶여 표시됩니다. <strong>연속 서명 시작</strong>을 누르면 전체 화면으로 교육 실시 공종의 참석 근로자 → 모든 공종 작업책임자 → 검토자 순서로 차례대로 서명을 받을 수 있습니다. 오늘 교육이 없는 공종의 근로자는 서명이 필요 없습니다.';
+  }
+}
+
+function getNonEduSignedWorkers(dailyOverride) {
+  var d = dailyOverride || state.daily || {};
+  var cards = Array.isArray(d.cards) ? d.cards : [];
+  var workers = Array.isArray(d.workers) ? d.workers : [];
+  var cardMap = {};
+  cards.forEach(function(c) {
+    if (c && c.id) cardMap[c.id] = c;
+  });
+  return workers.filter(function(w) {
+    if (!w || !sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES)) return false;
+    var cid = resolveWorkerCardId(w, cards);
+    var card = cid ? cardMap[cid] : null;
+    return !(card && card.eduEnabled);
+  });
+}
+
+function applyRosterSignScopeChange(next) {
+  state.daily.rosterSignScope = next;
+  syncAutoRosterEduTitleIfLinked();
+  syncRosterSignScopeUI();
+  renderWorkers();
+  if (typeof renderEasyStep3 === 'function') renderEasyStep3();
+  if (typeof renderEasyStep4 === 'function') renderEasyStep4();
+  if (typeof renderEasyProgressBar === 'function') renderEasyProgressBar();
+  if (currentStep === 7) renderPreviewAndValidation();
+  scheduleSave();
+}
+
+function setRosterSignScope(mode) {
+  var next = normalizeRosterSignScope(mode);
+  if (!state.daily) return;
+  var prev = normalizeRosterSignScope(state.daily.rosterSignScope);
+  if (prev === next) {
+    syncRosterSignScopeUI();
+    return;
+  }
+  if (prev === 'all' && next === 'edu') {
+    var nonEduSigned = getNonEduSignedWorkers(state.daily);
+    if (nonEduSigned.length > 0) {
+      return showAppConfirm(
+        '교육 없는 공종 근로자 서명 ' + nonEduSigned.length + '개는 출력에 나오지 않습니다.',
+        {
+          title: '참석 서명 대상 변경',
+          okText: '서명 지우기',
+          cancelText: '그대로 두기(다시 전원으로 바꾸면 나옴)',
+          danger: true,
+          dismissValue: null
+        }
+      ).then(function(choice) {
+        if (choice === null) {
+          syncRosterSignScopeUI();
+          return false;
+        }
+        if (choice === true) {
+          getNonEduSignedWorkers(state.daily).forEach(function(w) {
+            w.signature = '';
+            w._signedName = '';
+            w._sigInvalidated = false;
+          });
+        }
+        applyRosterSignScopeChange('edu');
+        return true;
+      });
+    }
+  }
+  applyRosterSignScopeChange(next);
+}
+
 function getEduEnabledCards(dailyOverride) {
   var d = dailyOverride || state.daily || {};
   var cards = Array.isArray(d.cards) ? d.cards : [];
@@ -11910,7 +12128,41 @@ function getEduEnabledCards(dailyOverride) {
 
 function buildAutoRosterEduTitle() {
   var eduCards = getEduEnabledCards();
-  if (eduCards.length === 0) return '';
+  var isAll = isRosterAllWorkersMode();
+  if (eduCards.length === 0) {
+    if (isAll) {
+      var activeCards = getOutputActiveCards();
+      var allTradeList = [];
+      activeCards.forEach(function(c) {
+        var lbl = getCardTradeLabel(c);
+        if (lbl && allTradeList.indexOf(lbl) === -1) allTradeList.push(lbl);
+      });
+      return allTradeList.length > 0
+        ? (allTradeList.join(', ') + ' TBM(작업 전 안전교육)')
+        : 'TBM(작업 전 안전교육)';
+    }
+    return '';
+  }
+  if (isAll) {
+    var activeCardsAll = getOutputActiveCards();
+    var hasNonEdu = activeCardsAll.some(function(c) { return c && !c.eduEnabled; });
+    if (hasNonEdu) {
+      var eduParts = [];
+      eduCards.forEach(function(c) {
+        var lbl = getCardTradeLabel(c);
+        var t = normalizeEduType(c.eduType);
+        if (t === '특별교육') {
+          var sp = LAW_EDU_SPECIAL_MAP[String(c.eduSpecialNo || '')];
+          t = sp ? ('특별교육(제' + sp.no + '호)') : '특별교육';
+        }
+        var part = (lbl ? (lbl + (t ? (' ' + t) : '')) : t).trim();
+        if (part && eduParts.indexOf(part) === -1) eduParts.push(part);
+      });
+      return eduParts.length > 0
+        ? ('TBM(작업 전 안전교육) / ' + eduParts.join(', '))
+        : 'TBM(작업 전 안전교육)';
+    }
+  }
   var tradeList = [];
   var eduTypes = [];
   eduCards.forEach(function(c) {
@@ -11929,6 +12181,21 @@ function buildAutoRosterEduTitle() {
     return base + ' (' + eduTypes.join(', ') + ')';
   }
   return base;
+}
+
+function fitRosterEduTitleForOutput(rawTitle) {
+  var raw = String(rawTitle || '');
+  var clean = normalizeRosterInlineText(raw);
+  if (!clean) return { text: raw, lines: 1, truncated: false };
+  var firstLineW = 39;
+  var nextLineW = 45;
+  var maxTwoW = firstLineW + nextLineW;
+  var maxThreeW = firstLineW + nextLineW * 2;
+  var w = calcRosterVisualWidth(clean);
+  if (w <= firstLineW) return { text: raw, lines: 1, truncated: false };
+  if (w <= maxTwoW) return { text: raw, lines: 2, truncated: false };
+  if (w <= maxThreeW) return { text: raw, lines: 3, truncated: false };
+  return { text: truncateRosterByVisualWidth(clean, maxThreeW), lines: 3, truncated: true };
 }
 
 function getEffectiveRosterEduTitle() {
@@ -12487,9 +12754,12 @@ function getAutoFillZoneMeta(zone, cardIdx) {
   if (zone === 'rosterEduTitle') {
     var curTitle = (state.daily.rosterEduTitle || '').trim();
     var autoTitle = buildAutoRosterEduTitle();
+    var isTbmOnlyRoster = isRosterAllWorkersMode() && getEduEnabledCards().length === 0;
     return {
       title: '참석자 명단 교육구분',
-      desc: '오늘 공정별 교육을 실시하는 공종과 교육구분을 바탕으로 명단 교육구분을 자동으로 채웁니다.',
+      desc: isTbmOnlyRoster
+        ? '오늘 공정별 교육이 없고 전원 TBM 서명 모드이므로 TBM(작업 전 안전교육) 기준으로 명단 교육구분을 채웁니다.'
+        : '오늘 공정별 교육을 실시하는 공종과 교육구분을 바탕으로 명단 교육구분을 자동으로 채웁니다.',
       summary: (autoTitle ? ('자동 내용: ' + autoTitle) : '오늘 공정별 교육을 실시하는 공종이 없어 참석자 명단은 출력되지 않습니다.') + '\n현재 입력: ' + (curTitle || '(비어 있음)')
     };
   }
@@ -12980,6 +13250,7 @@ function renderAllInputs() {
   renderReviewerSignBox();
 
   // 3단계: 근로자/명단
+  syncRosterSignScopeUI();
   document.getElementById('tbmAttendNote').value = state.daily.attendNote || '';
   syncAutoRosterEduTitleIfLinked();
   document.getElementById('rosterEduTitle').value = getEffectiveRosterEduTitle();
@@ -13801,11 +14072,16 @@ function updateRosterStatsUI() {
       return '<span class="chip">공종 ' + (idx + 1) + ' ' + escHtml(getCardTradeLabel(c)) + ': <strong>' + cs.att + '명</strong> (남 ' + cs.attM + ' / 여 ' + cs.attF + ')' + (c.eduEnabled ? '' : ' · 오늘 교육 없음') + '</span>';
     }).join('');
   }
+  syncRosterSignScopeUI();
   var eduHintEl = document.getElementById('rosterEduTitleHint');
   if (eduHintEl) {
-    eduHintEl.textContent = getEduEnabledCards().length > 0
-      ? '(교육 실시 공종 기준 자동 생성)'
-      : '(오늘 교육 실시 공종 없음 · 참석자 명단 미출력)';
+    if (getEduEnabledCards().length > 0) {
+      eduHintEl.textContent = '(교육 실시 공종 기준 자동 생성)';
+    } else if (isRosterAllWorkersMode()) {
+      eduHintEl.textContent = '(오늘 교육 없음 · TBM 기준 자동 생성)';
+    } else {
+      eduHintEl.textContent = '(오늘 교육 실시 공종 없음 · 참석자 명단 미출력)';
+    }
   }
 }
 
@@ -13816,9 +14092,9 @@ function renderWorkers() {
   wrap.innerHTML = '';
   if (state.daily.workers.length === 0) {
     if (toggleAllBtn) toggleAllBtn.style.display = 'none';
-    var hasEdu = getEduEnabledCards().length > 0;
+    var hasRosterOut = shouldOutputRoster();
     wrap.innerHTML = '<div class="notice">등록된 근로자가 없습니다. 위에서 공종을 고른 뒤 이름을 추가하거나 <strong>최근 명단 불러오기</strong> / <strong>여러 명 붙여넣기</strong>를 사용하세요. ' +
-      (hasEdu ? '(비워 두고 출력하면 빈 서명 명단 30칸이 인쇄됩니다.)' : '(오늘 공정별 교육 실시 공종이 없어 참석자 명단은 출력되지 않습니다.)') + '</div>';
+      (hasRosterOut ? '(비워 두고 출력하면 빈 서명 명단 30칸이 인쇄됩니다.)' : '(오늘 공정별 교육 실시 공종이 없어 참석자 명단은 출력되지 않습니다.)') + '</div>';
     return;
   }
 
@@ -13892,7 +14168,7 @@ function renderWorkers() {
               '<button type="button" class="seg-btn ' + (w.attended !== false ? 'active-ok' : '') + '" data-w-att="' + idx + '" data-v="1">참석</button>' +
               '<button type="button" class="seg-btn ' + (w.attended === false ? 'active-bad' : '') + '" data-w-att="' + idx + '" data-v="0">미참석</button>' +
             '</div>' +
-            (g.eduEnabled
+            ((isRosterAllWorkersMode() || g.eduEnabled)
               ? ('<button type="button" class="btn btn-xs w-sign-btn ' + (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES) ? 'btn-primary' : '') + '" data-w-sign="' + idx + '">' + (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES) ? '서명완료' : '서명') + '</button>' +
                  (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES)
                    ? buildSafeImgHtml(w.signature, { className: 'sig-thumb-sm', alt: '서명', maxBytes: MAX_SIG_DATAURL_BYTES })
@@ -14723,9 +14999,10 @@ function buildBatchSignQueue() {
   var queue = [];
   var cards = state.daily.cards || [];
 
-  // 1) 오늘 공정별 교육을 실시하는 공종(eduEnabled)의 '참석' 근로자만 대상
+  // 1) 참석 근로자: ① 기본값이면 교육 실시 공종만, ② 전원(TBM)이면 모든 공종의 참석 근로자 대상
+  var onlyEduWorkers = !isRosterAllWorkersMode();
   cards.forEach(function(c) {
-    if (!c || !c.eduEnabled) return;
+    if (!c || (onlyEduWorkers && !c.eduEnabled)) return;
     var tLbl = getCardTradeLabel(c);
     (state.daily.workers || []).forEach(function(w, idx) {
       if (w.attended === false) return;
@@ -14858,7 +15135,9 @@ function closeBatchSignConfirmModal() {
 function startBatchSignFlow() {
   var allQueue = buildBatchSignQueue();
   if (allQueue.length === 0) {
-    showAppAlert('연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 공정별 교육을 실시하는 공종의 근로자를 먼저 입력해 주세요.');
+    showAppAlert(isRosterAllWorkersMode()
+      ? '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 참석 근로자를 먼저 입력해 주세요.'
+      : '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 공정별 교육을 실시하는 공종의 근로자를 먼저 입력해 주세요.');
     return;
   }
   var signedItems = allQueue.filter(function(it) { return it.hasSig; });
@@ -16117,7 +16396,7 @@ function planTbmLayout(eduPlanOpt, riskSrcOpt) {
   var trades = getAllTradesJoined();
   var partners = getAllPartnersJoined();
   var notice = String(state.daily.tbmNotice || '').trim();
-  var hasEduAttach = getEduEnabledCards().length > 0;
+  var hasEduAttach = shouldOutputRoster();
 
   var stages = [
     { cls: 'tbm-relaxed', fixedH: 500, lineH: 16.0, eduCpl: 35, riskHCpl: 19, riskMCpl: 21, metaCpl: 36, padRow: 8, minRowH: 24, maxH: 980, relaxedOnly: true },
@@ -16279,7 +16558,7 @@ function buildTbmPageHtml() {
         '<td style="text-align:left;">' + escHtml(state.daily.attendNote || '') + '</td>' +
       '</tr></tbody>' +
     '</table>' +
-    (getEduEnabledCards().length > 0 ? '<div class="doc-sub-note">※ 참석자명단 별첨</div>' : '') +
+    (shouldOutputRoster() ? '<div class="doc-sub-note">※ 참석자명단 별첨</div>' : '') +
 
     '<div class="doc-sec-title">2. 개인 안전요소 확인 (V체크)</div>' +
     '<table class="doc-table tbm-ps-table">' +
@@ -16623,7 +16902,7 @@ function buildParticipantEntries(dailyOverride, onlyEduEnabled) {
 }
 
 function buildRosterEntries(dailyOverride) {
-  return buildParticipantEntries(dailyOverride, true);
+  return buildParticipantEntries(dailyOverride, !isRosterAllWorkersMode(dailyOverride));
 }
 
 function getRosterDisplayStats(entries) {
@@ -16653,7 +16932,10 @@ function formatRosterStatText(st) {
 }
 
 function buildRosterEduSummaryLines() {
-  var cards = getEduEnabledCards();
+  var isAllMode = isRosterAllWorkersMode();
+  var eduCards = getEduEnabledCards();
+  var cards = isAllMode ? getOutputActiveCards() : eduCards;
+  var isMixedAll = isAllMode && eduCards.length > 0 && cards.some(function(c) { return c && !c.eduEnabled; });
   var riskRows = state.daily.riskRows || [];
   var lines = [];
 
@@ -16748,8 +17030,13 @@ function buildRosterEduSummaryLines() {
       if (otherSubs.length > 0) extraSubsSuffix = ' (외 ' + otherSubs.join('·') + ')';
     }
     var body = (hClean && mClean) ? (hClean + ' → ' + mClean) : (hClean || mClean);
-    lines.push(body ? (label + ': ' + body + extraSubsSuffix) : label);
+    var prefixLabel = (isMixedAll && !c.eduEnabled) ? (label + '(TBM)') : label;
+    lines.push(body ? (prefixLabel + ': ' + body + extraSubsSuffix) : prefixLabel);
   });
+
+  if (lines.length === 0 && isRosterAllWorkersMode()) {
+    lines.push('TBM(작업 전 안전교육) 실시');
+  }
 
   return lines;
 }
@@ -16797,11 +17084,12 @@ function formatRosterRoleForOutput(entry) {
 }
 
 function buildRosterPagesHtml() {
-  if (getEduEnabledCards().length === 0) return '';
+  if (!shouldOutputRoster()) return '';
   var ocfg = getOutputConfig();
   var siteName = ocfg.siteName || '';
   var dateDot = formatDotDate(state.daily.date);
-  var eduTitle = getEffectiveRosterEduTitle();
+  var eduTitleFit = fitRosterEduTitleForOutput(getEffectiveRosterEduTitle());
+  var eduTitle = eduTitleFit.text;
   var ordered = buildRosterEntries();
   var st = getRosterDisplayStats(ordered);
   var rawSummaryLines = buildRosterEduSummaryLines();
@@ -16883,7 +17171,7 @@ function buildRosterPagesHtml() {
     }
 
     html += '<div class="doc-sheet sheet-daily roster-sheet" data-doc="roster">' +
-      '<div class="roster-doc-title"><span>안전교육 참석자 명단</span></div>' +
+      '<div class="roster-doc-title"><span>' + escHtml(getRosterDocTitle()) + '</span></div>' +
       '<div class="roster-meta-box">' +
         '<div class="roster-meta-row"><span class="roster-meta-lbl">현 장 명</span><span>: &nbsp;' + escHtml(siteName) + '</span></div>' +
         '<div class="roster-meta-row"><span class="roster-meta-lbl">교육일자</span><span>: &nbsp;' + escHtml(dateDot) + '</span></div>' +
@@ -16908,13 +17196,14 @@ function buildRosterPagesHtml() {
 
 function getDocPageCounts() {
   var eduCards = getEduEnabledCards();
+  var hasRoster = shouldOutputRoster();
   var planPages = buildWorkPlanPageChunks().length;
   var eduPages = eduCards.length;
   var checkPages = 1;
   var tbmPages = planTbmLayout().pageCount;
   var photoList = getTbmPhotosForPhotoSheet();
   var photoPages = Math.max(1, Math.ceil(photoList.length / 2));
-  var rosterPages = eduCards.length > 0 ? Math.max(1, Math.ceil(buildRosterEntries().length / 30)) : 0;
+  var rosterPages = hasRoster ? Math.max(1, Math.ceil(buildRosterEntries().length / 30)) : 0;
   var totalPages = planPages + eduPages + checkPages + tbmPages + photoPages + rosterPages;
   var docTypes = 4 + (eduPages > 0 ? 1 : 0) + (rosterPages > 0 ? 1 : 0);
   return {
@@ -16926,7 +17215,8 @@ function getDocPageCounts() {
     roster: rosterPages,
     total: totalPages,
     docTypes: docTypes,
-    hasEdu: eduCards.length > 0
+    hasEdu: eduCards.length > 0,
+    hasRoster: hasRoster
   };
 }
 
@@ -16967,10 +17257,10 @@ function getMissingItems() {
     });
   }
   if (getRosterStats().total === 0) {
-    var hasEdu = getEduEnabledCards().length > 0;
+    var hasRosterOut = shouldOutputRoster();
     issues.push({
       step: 3,
-      msg: hasEdu
+      msg: hasRosterOut
         ? '근로자 명단이 비어 있습니다. (종이 손서명용 빈 명단 30칸으로 출력하려면 그대로 진행하세요.)'
         : '등록된 인원이 없습니다. (작업계획서·TBM 인원을 채우려면 3단계에서 추가하세요.)'
     });
@@ -17015,6 +17305,9 @@ function renderPreviewAndValidation() {
     if (pc.hasEdu) {
       orderDescEl.innerHTML =
         '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 교육일지(공종별 ' + pc.edu + '장) → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+    } else if (pc.hasRoster) {
+      orderDescEl.innerHTML =
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지 제외, TBM 참석자 명단 포함). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
     } else {
       orderDescEl.innerHTML =
         '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지·참석자 명단 제외). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
@@ -17024,7 +17317,9 @@ function renderPreviewAndValidation() {
   if (dailyBtn) {
     dailyBtn.textContent = pc.hasEdu
       ? '작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)'
-      : '작업계획서 제외 인쇄 (점검·TBM·사진)';
+      : (pc.hasRoster
+        ? '작업계획서 제외 인쇄 (점검·TBM·사진·명단)'
+        : '작업계획서 제외 인쇄 (점검·TBM·사진)');
   }
 
   var filterLabels = {
@@ -17650,7 +17945,7 @@ function createXlsxWorkbook() {
         '</border>' +
       '</borders>' +
       '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-      '<cellXfs count="20">' +
+      '<cellXfs count="21">' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
         '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
@@ -17671,6 +17966,7 @@ function createXlsxWorkbook() {
         '<xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
       '</cellXfs>' +
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
       '</styleSheet>';
@@ -18348,7 +18644,7 @@ function generateExcelBytes() {
   sTbm.setMerged(tr, 4, tr, 6, st.att + '명', 10, 20);
   sTbm.setMerged(tr, 7, tr, 9, st.abs > 0 ? st.abs + '명' : '-', 5, 20);
   sTbm.setMerged(tr, 10, tr, 12, state.daily.attendNote || '', 6, 20); tr++;
-  if (getEduEnabledCards().length > 0) {
+  if (shouldOutputRoster()) {
     sTbm.setMerged(tr, 1, tr, 12, '※ 참석자명단 별첨', 3, 16); tr++;
   }
   sTbm.setRowHeight(tr, 6); tr++;
@@ -18512,15 +18808,18 @@ function generateExcelBytes() {
   }
 
   // =========================================================================
-  // 출력 순서 6: 참석자명단 (교육 실시 공종 있을 때만 생성 · 좌우 2열 30칸 + 아래 교육 확인 칸)
+  // 출력 순서 6: 참석자명단 (교육 실시 공종 있거나 TBM 전원 서명 모드일 때 생성 · 좌우 2열 30칸 + 아래 교육 확인 칸)
   // =========================================================================
-  if (getEduEnabledCards().length > 0) {
+  if (shouldOutputRoster()) {
     var rosterEntries = buildRosterEntries();
     var rosterDispStats = getRosterDisplayStats(rosterEntries);
     var rPageCount = Math.max(1, Math.ceil(rosterEntries.length / 30));
     var sRoster = wb.addSheet(sanitizeExcelSheetName('참석자명단', usedSheetNames), [6, 14, 13, 16, 6, 14, 13, 16], rPageCount);
     var rRow = 1;
-    var rosterEduTitle = getEffectiveRosterEduTitle();
+    var rosterEduTitleFit = fitRosterEduTitleForOutput(getEffectiveRosterEduTitle());
+    var rosterEduTitle = rosterEduTitleFit.text;
+    var rosterEduStyle = rosterEduTitleFit.lines > 1 ? 20 : 2;
+    var rosterEduRowH = rosterEduTitleFit.lines >= 3 ? 49 : (rosterEduTitleFit.lines === 2 ? 34 : 19);
     var rawRosterSummaryLines = buildRosterEduSummaryLines();
     var fittedExcelSummary = fitRosterSummaryLines(rawRosterSummaryLines, [
       { style: 7, charsPerLine: 34, maxLines: 5 },
@@ -18543,11 +18842,12 @@ function generateExcelBytes() {
       };
     };
 
+    var rosterDocTitle = getRosterDocTitle();
     for (var rp = 0; rp < rPageCount; rp++) {
-      sRoster.setMerged(rRow, 1, rRow, 8, '안전교육 참석자 명단', 1, 26); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, rosterDocTitle, 1, 26); rRow++;
       sRoster.setMerged(rRow, 1, rRow, 8, '현 장 명  :  ' + siteName, 2, 19); rRow++;
       sRoster.setMerged(rRow, 1, rRow, 8, '교육일자  :  ' + dateDot, 2, 19); rRow++;
-      sRoster.setMerged(rRow, 1, rRow, 8, '교육구분  :  ' + rosterEduTitle, 2, 19); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, '교육구분  :  ' + rosterEduTitle, rosterEduStyle, rosterEduRowH); rRow++;
       sRoster.setRowHeight(rRow, 6); rRow++;
 
       sRoster.setCell(rRow, 1, 'NO', 4, 21);
@@ -19766,6 +20066,7 @@ function renderSavedPhrases() {
 
 var appDialogResolver = null;
 var appDialogIsConfirm = false;
+var appDialogDismissValue = false;
 
 function closeAppDialog(result) {
   var modal = document.getElementById('appDialogModal');
@@ -19778,8 +20079,9 @@ function closeAppDialog(result) {
 function showAppAlert(message, options) {
   var opts = options || {};
   return new Promise(function(resolve) {
-    if (appDialogResolver) closeAppDialog(false);
+    if (appDialogResolver) closeAppDialog(appDialogDismissValue);
     appDialogIsConfirm = false;
+    appDialogDismissValue = true;
     appDialogResolver = resolve;
     document.getElementById('appDialogTitle').textContent = opts.title || '안내';
     document.getElementById('appDialogMessage').textContent = String(message || '');
@@ -19796,8 +20098,9 @@ function showAppAlert(message, options) {
 function showAppConfirm(message, options) {
   var opts = options || {};
   return new Promise(function(resolve) {
-    if (appDialogResolver) closeAppDialog(false);
+    if (appDialogResolver) closeAppDialog(appDialogDismissValue);
     appDialogIsConfirm = true;
+    appDialogDismissValue = (opts.dismissValue !== undefined) ? opts.dismissValue : false;
     appDialogResolver = resolve;
     document.getElementById('appDialogTitle').textContent = opts.title || '확인';
     document.getElementById('appDialogMessage').textContent = String(message || '');
@@ -20560,6 +20863,76 @@ function preserveMediaFromLocalDaily(targetDaily, localDaily, preservePhotos) {
   // 6) 가져온 지난 일지 configSnapshot의 빈 도장은 PC 도장으로 채우지 않고 빈칸 유지
 }
 
+function mergeWorkerSigsOnly(targetDaily, sourceDaily) {
+  if (!targetDaily || !sourceDaily) return;
+  var targetCards = Array.isArray(targetDaily.cards) ? targetDaily.cards : [];
+  var sourceCards = Array.isArray(sourceDaily.cards) ? sourceDaily.cards : [];
+  var sourceById = {};
+  var targetById = {};
+  sourceCards.forEach(function(sc) { if (sc && sc.id) sourceById[sc.id] = sc; });
+  targetCards.forEach(function(tc) { if (tc && tc.id) targetById[tc.id] = tc; });
+
+  var isExactCard = function(cardId) {
+    if (!cardId) return false;
+    var sc = sourceById[cardId];
+    var tc = targetById[cardId];
+    if (!sc || !tc) return false;
+    return isSameCardTradeKind(sc, tc) && (sc.partner || '').trim() === (tc.partner || '').trim();
+  };
+  var getEffPartner = function(w, cardMap) {
+    if (!w) return '';
+    var wp = (w.partner || '').trim();
+    if (wp) return wp;
+    var c = (w.cardId && cardMap[w.cardId]) ? cardMap[w.cardId] : null;
+    return c ? (c.partner || '').trim() : '';
+  };
+  var makeKey = function(w, cardMap) {
+    var cid = (w && w.cardId || '').trim();
+    var partner = getEffPartner(w, cardMap);
+    var name = (w && w.name || '').trim();
+    if (!cid || !name) return '';
+    return cid + '\x1f' + partner + '\x1f' + name;
+  };
+
+  var sourceGroupByKey = {};
+  (sourceDaily.workers || []).forEach(function(sw, sIdx) {
+    if (!sw) return;
+    var k = makeKey(sw, sourceById);
+    if (!k) return;
+    if (!sourceGroupByKey[k]) sourceGroupByKey[k] = [];
+    sourceGroupByKey[k].push({ worker: sw, idx: sIdx, sig: sanitizeImageDataUrl(sw.signature, MAX_SIG_DATAURL_BYTES) });
+  });
+
+  var targetGroupByKey = {};
+  (targetDaily.workers || []).forEach(function(tw, tIdx) {
+    if (!tw) return;
+    var k = makeKey(tw, targetById);
+    if (!k) return;
+    if (!targetGroupByKey[k]) targetGroupByKey[k] = [];
+    targetGroupByKey[k].push({ worker: tw, idx: tIdx });
+  });
+
+  var usedSourceIdx = {};
+  (targetDaily.workers || []).forEach(function(tw) {
+    if (!tw) return;
+    if (sanitizeImageDataUrl(tw.signature, MAX_SIG_DATAURL_BYTES)) return;
+    var wn = (tw.name || '').trim();
+    if (!wn) return;
+    var k = makeKey(tw, targetById);
+    var sGroup = k ? (sourceGroupByKey[k] || []) : [];
+    var tGroup = k ? (targetGroupByKey[k] || []) : [];
+    if (isExactCard((tw.cardId || '').trim()) && sGroup.length === 1 && tGroup.length === 1) {
+      var sEntry = sGroup[0];
+      if (sEntry.sig && !usedSourceIdx[sEntry.idx]) {
+        tw.signature = sEntry.sig;
+        tw._signedName = sEntry.worker._signedName || wn;
+        tw._sigInvalidated = false;
+        usedSourceIdx[sEntry.idx] = true;
+      }
+    }
+  });
+}
+
 function diffConfigForImport(curCfg, incCfgRaw) {
   if (!isPlainObject(incCfgRaw)) return { changedLabels: [], preservedImageCount: 0 };
   var cur = curCfg || {};
@@ -20867,6 +21240,8 @@ function openImportPreviewModal(parsed, fileName) {
 
         conflictChoices[d] = defaultChoice;
         var matchedPreserveNote = (photoExcl && lProf.photoCount > unmatchedPhotoCount) ? ' (+ 짝 맞는 사진 유지)' : '';
+        var lScopeC = normalizeRosterSignScope(lRec.daily && lRec.daily.rosterSignScope);
+        var bScopeC = normalizeRosterSignScope(bRec.daily && bRec.daily.rosterSignScope);
         conflictItems.push({
           date: d,
           localProf: lProf,
@@ -20877,7 +21252,10 @@ function openImportPreviewModal(parsed, fileName) {
           reasonLabel: reasonLabel,
           bothNonEmpty: !lProf.isEmpty && !bProf.isEmpty,
           photoExcl: photoExcl,
-          unmatchedPhotoCount: unmatchedPhotoCount
+          unmatchedPhotoCount: unmatchedPhotoCount,
+          scopeDiff: lScopeC !== bScopeC,
+          localScope: lScopeC,
+          backupScope: bScopeC
         });
       } else {
         newDates.push(d);
@@ -20953,6 +21331,9 @@ function openImportPreviewModal(parsed, fileName) {
               (ci.unmatchedPhotoCount > 0
                 ? ('<div class="import-photo-loss-warn" data-photo-loss-warn="' + dkEsc + '" hidden>주의: 백업 것을 고르면 짝이 없는 기존 공종 사진 ' + ci.unmatchedPhotoCount + '장이 사라집니다.</div>')
                 : '') +
+              (ci.scopeDiff
+                ? ('<div class="import-conflict-scope-note" style="font-size:12px;color:var(--primary);margin-top:4px;">참석 서명 대상 다름(이 기기: ' + (ci.localScope === 'all' ? '전원' : '교육한 공종만') + ' / 백업: ' + (ci.backupScope === 'all' ? '전원' : '교육한 공종만') + ') → 합치면 전원으로 맞춤</div>')
+                : '') +
             '</div>';
           }).join('');
         conflictWrap.hidden = false;
@@ -21008,6 +21389,7 @@ function executeImportBackup() {
   var savedDates = [];
   var keptDates = [];
   var failedDates = [];
+  var scopeAdjustedDates = [];
   var updatedDailyByDate = {};
 
   var chain = Promise.resolve();
@@ -21017,10 +21399,33 @@ function executeImportBackup() {
         var bRec = backupMap[dk];
         var lRec = localMap[dk];
         var bTs = Number(bRec.updatedAt) || 0;
+        var lScope = (lRec && lRec.daily) ? normalizeRosterSignScope(lRec.daily.rosterSignScope) : 'edu';
+        var bScope = (bRec && bRec.daily) ? normalizeRosterSignScope(bRec.daily.rosterSignScope) : 'edu';
+        var scopeDiff = !!(lRec && lRec.daily && bRec && bRec.daily && lScope !== bScope);
+        var bothNonEmpty = !!(lRec && lRec.daily && bRec && bRec.daily && !isDailyRecordEmpty(lRec.daily) && !isDailyRecordEmpty(bRec.daily));
         if (mode === 'merge' && lRec) {
           var choice = conflictChoices[dk] || 'local';
           if (choice === 'local') {
+            if (scopeDiff && lScope === 'edu') {
+              var localCopy = deepCloneJson(lRec.daily);
+              localCopy.date = dk;
+              localCopy.rosterSignScope = 'all';
+              mergeWorkerSigsOnly(localCopy, bRec.daily);
+              return putArchiveEntry(localCopy, Math.max(Number(lRec.updatedAt) || 0, bTs, Date.now())).then(function() {
+                keptDates.push(dk);
+                updatedDailyByDate[dk] = localCopy;
+                scopeAdjustedDates.push(dk);
+              }, function(err) {
+                failedDates.push({ date: dk, err: err });
+                if (typeof console !== 'undefined' && console.warn) {
+                  console.warn('백업 일지 서명 대상 조정 저장 실패 (' + dk + '):', err);
+                }
+              });
+            }
             keptDates.push(dk);
+            if (scopeDiff && bothNonEmpty) {
+              scopeAdjustedDates.push(dk);
+            }
             return;
           }
         }
@@ -21045,6 +21450,13 @@ function executeImportBackup() {
           var preservePhotos = isBackupPhotoExcluded(parsed, bRec.daily) || isPhotoExclGlobal;
           if (mode === 'merge' || preservePhotos) {
             preserveMediaFromLocalDaily(normDaily, lRec.daily, preservePhotos);
+          }
+          if (mode === 'merge' && scopeDiff) {
+            var chosenWasEdu = normalizeRosterSignScope(normDaily.rosterSignScope) !== 'all';
+            normDaily.rosterSignScope = 'all';
+            if (chosenWasEdu || bothNonEmpty) {
+              scopeAdjustedDates.push(dk);
+            }
           }
         }
         if (normDaily._photosExcluded !== undefined) delete normDaily._photosExcluded;
@@ -21130,11 +21542,15 @@ function executeImportBackup() {
       }
       renderMigrationGuide();
       renderBackupReminderBanners();
+      var scopeNoteLine = scopeAdjustedDates.length > 0
+        ? ('• 참석 서명 대상: 전원으로 맞춤' + (scopeAdjustedDates.length > 1 ? (' (' + scopeAdjustedDates.join(', ') + ')') : ''))
+        : '';
       var lines = [];
       if (failedDates.length > 0 || !stateOk) {
         lines.push('일부 자료를 저장하지 못했습니다.');
         lines.push('• 실제 저장: ' + savedDates.length + '일치');
         if (keptDates.length > 0) lines.push('• 기존 유지: ' + keptDates.length + '일치');
+        if (scopeNoteLine) lines.push(scopeNoteLine);
         if (failedDates.length > 0) {
           lines.push('• 저장 실패: ' + failedDates.length + '건 (' + failedDates.map(function(f) { return f.date; }).join(', ') + ')');
         }
@@ -21142,7 +21558,7 @@ function executeImportBackup() {
         lines.push('\n저장 공간이 부족하거나 일부 날짜 형식이 손상되었을 수 있습니다. [일지 보관함]에서 확인해 주세요.');
         return showAppAlert(lines.join('\n'), { title: savedDates.length > 0 ? '불러오기 일부 실패' : '불러오기 실패' }).then(function() { return false; });
       }
-      if (savedDates.length === 0) {
+      if (savedDates.length === 0 && scopeAdjustedDates.length === 0) {
         lines.push('백업 파일에서 새로 저장된 일지가 없습니다.');
         lines.push('• 실제 저장: 0일치');
         if (keptDates.length > 0) lines.push('• 기존 기기 유지: ' + keptDates.length + '일치');
@@ -21150,8 +21566,9 @@ function executeImportBackup() {
         return showAppAlert(lines.join('\n'), { title: '새로 저장된 일지 없음' }).then(function() { return true; });
       }
       lines.push('백업 자료를 안전하게 불러왔습니다.');
-      lines.push('• 실제 저장: ' + savedDates.length + '일치');
+      if (savedDates.length > 0) lines.push('• 실제 저장: ' + savedDates.length + '일치');
       if (keptDates.length > 0) lines.push('• 기존 유지: ' + keptDates.length + '일치');
+      if (scopeNoteLine) lines.push(scopeNoteLine);
       if (openedDate) lines.push('• 화면에 열린 일지: ' + openedDate);
       return showAppAlert(lines.join('\n'), { title: '불러오기 완료' }).then(function() { return true; });
     });
@@ -21188,9 +21605,9 @@ function bindEvents() {
   // 공용 화면 안 알림/확인 모달 이벤트
   document.getElementById('btnAppDialogOk').addEventListener('click', function() { closeAppDialog(true); });
   document.getElementById('btnAppDialogCancel').addEventListener('click', function() { closeAppDialog(false); });
-  document.getElementById('btnAppDialogClose').addEventListener('click', function() { closeAppDialog(appDialogIsConfirm ? false : true); });
+  document.getElementById('btnAppDialogClose').addEventListener('click', function() { closeAppDialog(appDialogDismissValue); });
   document.getElementById('appDialogModal').addEventListener('click', function(e) {
-    if (e.target.id === 'appDialogModal') closeAppDialog(appDialogIsConfirm ? false : true);
+    if (e.target.id === 'appDialogModal') closeAppDialog(appDialogDismissValue);
   });
 
   // 저장 실패 배너 버튼 (A7)
@@ -21290,7 +21707,7 @@ function bindEvents() {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       if (document.getElementById('appDialogModal').classList.contains('open')) {
-        closeAppDialog(appDialogIsConfirm ? false : true);
+        closeAppDialog(appDialogDismissValue);
       } else if (document.getElementById('dateChangeModal').classList.contains('open')) {
         closeDateChangeModal(true);
       } else if (document.getElementById('importPreviewModal').classList.contains('open')) {
@@ -24125,6 +24542,7 @@ function renderEasyStep2() {
 }
 
 function renderEasyStep3() {
+  syncRosterSignScopeUI();
   var activeCards = getEasyActiveCards();
   var st = getEasyProgressStatus();
 
@@ -24210,6 +24628,7 @@ function renderEasyStep3() {
           : (cardStat.managerDuplicate ? ('총 ' + cardStat.total + '명 (책임자 겸임)') : ('총 ' + cardStat.total + '명'));
 
         var isEduOn = !!c.eduEnabled;
+        var canWorkerSign = isRosterAllWorkersMode() || isEduOn;
         if (!easyUiState.addWorkerGender || typeof easyUiState.addWorkerGender !== 'object') {
           easyUiState.addWorkerGender = {};
         }
@@ -24248,7 +24667,7 @@ function renderEasyStep3() {
             '</div>'
           : '';
 
-        var pillHintHtml = (isEduOn && cardWorkers.length > 0)
+        var pillHintHtml = (canWorkerSign && cardWorkers.length > 0)
           ? '<div class="easy-worker-pill-hint">이름을 누르면 그 사람만 바로 서명할 수 있습니다.</div>'
           : '';
 
@@ -24257,13 +24676,13 @@ function renderEasyStep3() {
           : pillHintHtml + '<div class="easy-worker-pills">' + cardWorkers.map(function(entry) {
               var w = entry.w;
               var signed = !!(w.signature && w.signature.indexOf('data:image/') === 0);
-              var isResign = isEduOn && !signed && !!w._sigInvalidated;
-              var pillCls = isEduOn ? (signed ? ' is-signed' : (isResign ? ' is-resign' : '')) : ' is-no-sig';
-              var sigTagText = isEduOn
+              var isResign = canWorkerSign && !signed && !!w._sigInvalidated;
+              var pillCls = canWorkerSign ? (signed ? ' is-signed' : (isResign ? ' is-resign' : '')) : ' is-no-sig';
+              var sigTagText = canWorkerSign
                 ? (signed ? '✓ 서명됨' : (isResign ? '다시 서명 필요' : '미서명'))
                 : '서명 필요 없음(오늘 교육 없음)';
               var wGen = w.gender === '여' ? '여' : '남';
-              var namePartHtml = isEduOn
+              var namePartHtml = canWorkerSign
                 ? '<button type="button" class="easy-worker-sign-trigger" data-easy-w-sign="' + entry.idx + '" title="눌러서 개별 서명">' +
                     '<span>' + escHtml(w.name) + '</span>' +
                     '<span class="easy-worker-sig-tag">' + sigTagText + '</span>' +
@@ -24452,6 +24871,9 @@ function renderEasyStep4() {
     if (pc.hasEdu) {
       outDescEl.textContent =
         '작업계획서(' + pc.plan + '장) · 안전교육 일지(' + pc.edu + '장) · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다.';
+    } else if (pc.hasRoster) {
+      outDescEl.textContent =
+        '작업계획서(' + pc.plan + '장) · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지 제외, TBM 참석자 명단 포함)';
     } else {
       outDescEl.textContent =
         '작업계획서(' + pc.plan + '장) · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장)가 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지·참석자 명단 제외)';
@@ -25546,7 +25968,13 @@ function bindEasyEvents() {
     }
   });
 
-  // ③ 사람·서명
+  // ③ 사람·서명 (참석 서명 받을 사람 선택 버튼: 쉬운 모드 · 상세 모드 공용)
+  document.querySelectorAll('[data-roster-sign-scope]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      setRosterSignScope(btn.dataset.rosterSignScope);
+    });
+  });
+
   document.getElementById('btnEasyLoadRecent').addEventListener('click', loadYesterdayRosterEasy);
   document.getElementById('btnEasyToggleBulk').addEventListener('click', function() {
     easyUiState.bulkOpen = !easyUiState.bulkOpen;
@@ -26597,6 +27025,13 @@ window.__SAFETY_APP__ = {
   buildBatchSignQueue: buildBatchSignQueue,
   buildRosterEntries: buildRosterEntries,
   getEduEnabledCards: getEduEnabledCards,
+  normalizeRosterSignScope: normalizeRosterSignScope,
+  isRosterAllWorkersMode: isRosterAllWorkersMode,
+  shouldOutputRoster: shouldOutputRoster,
+  getRosterDocTitle: getRosterDocTitle,
+  setRosterSignScope: setRosterSignScope,
+  getNonEduSignedWorkers: getNonEduSignedWorkers,
+  fitRosterEduTitleForOutput: fitRosterEduTitleForOutput,
   getDocPageCounts: getDocPageCounts,
   getRosterDisplayStats: getRosterDisplayStats,
   getCardWorkerStats: getCardWorkerStats,

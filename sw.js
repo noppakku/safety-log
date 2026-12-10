@@ -1,6 +1,6 @@
 /* © 2026 NOPPAKKU. 건설현장 안전일지 생성기 오프라인 서비스워커 */
-var APP_VERSION = 'v1.5';
-var BUILD_HASH = '658b08c74ca1';
+var APP_VERSION = 'v1.6';
+var BUILD_HASH = 'a40596154ed5';
 var CACHE_PREFIX = 'safety-log-cache-';
 var CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-' + BUILD_HASH;
 
