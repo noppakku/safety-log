@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1f5fc8">
-<title>건설현장 안전일지 생성기 사용설명서 (v1.10)</title>
+<title>건설현장 안전일지 생성기 사용설명서 (v1.11)</title>
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -331,7 +331,7 @@ th {
 <body id="top">
 <header class="guide-header">
   <div class="guide-header-inner">
-    <h1 class="guide-title">건설현장 안전일지 생성기 사용설명서 (v1.10)</h1>
+    <h1 class="guide-title">건설현장 안전일지 생성기 사용설명서 (v1.11)</h1>
     <a class="app-open-btn" id="btnTopOpenApp" href="./">← 앱 열기</a>
   </div>
 </header>
@@ -352,7 +352,7 @@ th {
     </ul>
   </nav>
 <div class="guide-intro">
-<p>건설현장 매일 안전서류 6종(<strong>작업계획서 · 공정별 안전교육 일지 · 일일안전점검표 · TBM일지 · 사진대지 · 참석자 명단</strong>)을 휴대폰이나 컴퓨터에서 빠르게 입력해 <strong>PDF</strong>와 <strong>엑셀(.xlsx)</strong>로 만드는 도구입니다.<br>
+<p>건설현장 매일 안전서류 6종(<strong>작업계획서 · 공정별 안전교육 일지 · 일일안전점검표 · TBM일지 · 사진대지 · 참석자 명단</strong>)을 휴대폰이나 컴퓨터에서 빠르게 입력해 <strong>PDF</strong>, <strong>엑셀(.xlsx)</strong>, <strong>한글(.hwpx)</strong>로 만드는 도구입니다.<br>
 설치나 회원가입이 필요 없으며, <strong>모든 자료(근로자 이름·서명·사진·일지)는 외부 서버(다른 회사 컴퓨터)로 보내지 않고 각자 기기의 브라우저(크롬·사파리·엣지 등 인터넷 창) 안에만 저장</strong>됩니다.</p>
 <blockquote><strong>꼭 알아 두세요 (자료 보호):</strong> 자료가 내 기기 브라우저에만 저장되므로, <strong>브라우저 기록(사이트 데이터)을 지우거나 기기를 바꾸면 저장된 일지가 사라질 수 있습니다.</strong> 중요한 기간에는 <strong><code>[폰↔PC 옮기기]</code></strong>에서 백업 파일을 내려받아 카카오톡 <code>나와의 채팅</code>이나 컴퓨터에 보관해 두세요.</blockquote>
 </div>
@@ -395,7 +395,7 @@ th {
 </li>
 <li><strong><code>③ 사람·서명</code></strong>: 출근한 근로자 이름을 추가한 뒤 <strong><code>[연속 서명 시작]</code></strong>을 눌러 근로자 → 작업책임자 → 검토자 순서대로 화면에 손서명 받기
 </li>
-<li><strong><code>④ 사진·출력</code></strong>: 공종별 <strong>TBM 사진</strong>(교육 공종은 <strong>안전교육 사진</strong>도)을 올린 뒤 <strong><code>[서류 미리 보기]</code></strong>로 확인하고 <strong><code>[PDF 받기]</code></strong> 또는 <strong><code>[엑셀 받기]</code></strong> 누르기
+<li><strong><code>④ 사진·출력</code></strong>: 공종별 <strong>TBM 사진</strong>(교육 공종은 <strong>안전교육 사진</strong>도)을 올린 뒤 <strong><code>[서류 미리 보기]</code></strong>로 확인하고 <strong><code>[PDF 받기]</code></strong>, <strong><code>[엑셀 받기]</code></strong>, 또는 <strong><code>[한글 받기]</code></strong> 누르기
 </li>
 </ol>
 <blockquote><strong>예전에 <code>안전일지.html</code> 파일을 쓰던 분:</strong> 정품 주소로 처음 열면 저장 공간이 따로라서 보관함이 비어 있습니다. 화면에 뜨는 <strong><code>예전 파일에서 쓰던 자료 옮기기</code></strong> 안내(또는 아래 <strong>6장</strong>)대로 예전 파일에서 백업 받아 여기서 불러오면 기록이 그대로 옮겨집니다.</blockquote>
@@ -528,7 +528,7 @@ th {
 </li>
 <li><strong><code>[서류 미리 보기]</code></strong>: 출력 전에 A4 서류 전체를 화면 안에서 바로 확인합니다. 위쪽 버튼(<code>전체 보기</code> · <code>작업계획서</code> · <code>교육일지</code> · <code>점검표</code> · <code>TBM일지</code> · <code>사진대지</code> · <code>명단</code>)으로 종류별 골라 보기도 가능합니다.
 </li>
-<li><strong><code>[PDF 받기]</code></strong> 또는 <strong><code>[엑셀 받기]</code></strong>를 눌러 서류를 받습니다.
+<li><strong><code>[PDF 받기]</code></strong>, <strong><code>[엑셀 받기]</code></strong>, 또는 <strong><code>[한글 받기]</code></strong>를 눌러 서류를 받습니다.
 <ul>
 <li>처음 열어 공종을 고르지 않은 빈 상태에서는 공종 없는 빈 양식으로 출력됩니다.
 </li>
@@ -693,7 +693,8 @@ th {
 </ul>
 </li>
 </ol>
-<blockquote><strong>엑셀(<code>.xlsx</code>) 출력:</strong> <strong><code>[엑셀 받기]</code></strong>를 누르면 엑셀(Excel 2010 이상)·한셀에서 바로 열리는 파일이 내려받아집니다. 여러 쪽 시트의 쪽 나눔과 사진대지 쪽 머리글, 사진 원본 비율이 자동으로 맞춰집니다.</blockquote>
+<blockquote><strong>엑셀(<code>.xlsx</code>) 출력:</strong> <strong><code>[엑셀 받기]</code></strong>를 누르면 엑셀(Excel 2010 이상)·한셀에서 바로 열리는 파일이 내려받아집니다. 여러 쪽 시트의 쪽 나눔과 사진대지 쪽 머리글, 사진 원본 비율이 자동으로 맞춰집니다.<br>
+<strong>한글(<code>.hwpx</code>) 출력:</strong> <strong><code>[한글 받기]</code></strong>를 누르면 그날 서류 전체(서명·도장·사진 포함)가 한 파일에 쪽별로 담긴 <code>.hwpx</code> 파일이 내려받아집니다. 한글 2014 이후 버전과 한컴오피스에서 바로 열리며, 예전 <code>.hwp</code> 형식이 필요하면 한글에서 연 뒤 <strong><code>파일 → 다른 이름으로 저장</code></strong>에서 파일 형식을 <strong>한글 문서(<code>.hwp</code>)</strong>로 바꾸어 저장하세요.</blockquote>
 <div class="sec-back-row"><a class="sec-back-link" href="#top">↑ 목차로</a></div>
 </section>
 <section class="guide-section" id="sec-6">
@@ -845,7 +846,7 @@ th {
 </li>
 </ul>
 <ul>
-<li><strong>화면 맨 아래 표시:</strong> <code>안전일지 생성기 v1.10 · 2026-12-10 · 제작 NOPPAKKU</code> / <code>© 2026 NOPPAKKU. 모든 권리 보유. 무단 복제·수정·재배포를 금합니다.</code> / <code>정품 주소: https://noppakku.github.io/safety-log/</code>가 보입니다. (화면 확인용이며 PDF·엑셀 서류에는 나오지 않습니다.)
+<li><strong>화면 맨 아래 표시:</strong> <code>안전일지 생성기 v1.11 · 2026-12-10 · 제작 NOPPAKKU</code> / <code>© 2026 NOPPAKKU. 모든 권리 보유. 무단 복제·수정·재배포를 금합니다.</code> / <code>정품 주소: https://noppakku.github.io/safety-log/</code>가 보입니다. (화면 확인용이며 PDF·엑셀·한글 서류에는 나오지 않습니다.)
 </li>
 <li><strong>업데이트 내역 보기:</strong> 화면 맨 아래 버전 줄 옆 <strong><code>[업데이트 내역]</code></strong> 버튼을 누르면 인터넷이 없어도 버전별 새로 들어간 기능과 고친 점을 화면 안 창으로 바로 확인할 수 있습니다.
 </li>
@@ -883,7 +884,7 @@ th {
 </li>
 <li><strong>5. 점검표 · 6. 사진:</strong> 항목별 <code>해당없음</code> 선택(다음 날 자동 유지, <strong><code>[&#x27;해당없음&#x27; 기억 초기화]</code></strong> 가능), <strong><code>[+ 추가 TBM 사진]</code></strong>.
 </li>
-<li><strong>7. 미리보기·출력:</strong> 부분 인쇄(<strong><code>[전체 PDF 인쇄 (전체 순서대로)]</code></strong>, <strong><code>[작업계획서만 인쇄]</code></strong>, <strong><code>[작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)]</code></strong>), <strong><code>[빈 칸 모두 자동 채우기]</code></strong>, <strong><code>[엑셀 파일(.xlsx) 저장]</code></strong>.
+<li><strong>7. 미리보기·출력:</strong> 부분 인쇄(<strong><code>[전체 PDF 인쇄 (전체 순서대로)]</code></strong>, <strong><code>[작업계획서만 인쇄]</code></strong>, <strong><code>[작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)]</code></strong>), <strong><code>[빈 칸 모두 자동 채우기]</code></strong>, <strong><code>[엑셀 파일(.xlsx) 저장]</code></strong>, <strong><code>[한글 받기 (.hwpx)]</code></strong>.
 </li>
 </ul>
 <div class="sec-back-row"><a class="sec-back-link" href="#top">↑ 목차로</a></div>
@@ -909,7 +910,7 @@ th {
 </li>
 <li><strong>Q9. 아이폰에서 일주일 넘게 안 열면 자료가 지워질 수 있다고 들었어요.</strong><br>아이폰 사파리는 오래 열지 않은 웹사이트의 임시 자료를 정리할 수 있습니다. <strong>홈 화면에 추가</strong>로 바탕화면 앱으로 추가해 쓰시면 자동 삭제를 막는 데 큰 도움이 되며, 7일 백업 알림이 뜰 때마다 백업 파일을 카톡 <code>나와의 채팅</code>에 보관해 두시면 가장 안전합니다.
 </li>
-<li><strong>Q10. 현장에서 인터넷이 안 터져도 쓸 수 있나요?</strong><br>네. 처음 한 번만 인터넷이 되는 곳에서 정품 주소를 열고 <strong>홈 화면에 추가</strong>해 두면, 이후에는 인터넷이 끊긴 현장에서도 그대로 열고 입력·서명·사진 첨부·엑셀 저장·인쇄가 모두 됩니다.
+<li><strong>Q10. 현장에서 인터넷이 안 터져도 쓸 수 있나요?</strong><br>네. 처음 한 번만 인터넷이 되는 곳에서 정품 주소를 열고 <strong>홈 화면에 추가</strong>해 두면, 이후에는 인터넷이 끊긴 현장에서도 그대로 열고 입력·서명·사진 첨부·엑셀·한글 저장·인쇄가 모두 됩니다.
 </li>
 <li><strong>Q11. 작업책임자 혼자 일하는 날인데 일반 근로자를 꼭 넣어야 하나요?</strong><br>아니요. 작업책임자 이름과 서명, 사진, 현장명·내 이름이 모두 채워져 있으면 일반 근로자가 0명이어도 작업책임자가 근로자 인원에 포함되어 바로 출력할 수 있습니다.
 </li>
