@@ -929,19 +929,23 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  max-height: 38px;
-  max-width: 68px;
+  width: auto;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
   mix-blend-mode: multiply;
   pointer-events: none;
+  z-index: 2;
+}
+.wp-stamp-overlay--stamp {
+  height: 18mm;
+}
+.wp-stamp-overlay--sig {
+  height: 7.7mm;
 }
 .wp-cell-pair-bot .wp-sign-wrap {
   min-width: 62px;
   min-height: 22px;
-}
-.wp-cell-pair-bot .wp-stamp-overlay {
-  max-height: 28px;
-  max-width: 64px;
 }
 .task-manager-meta-row {
   display: flex;
@@ -6021,11 +6025,19 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.11';
+var APP_VERSION = 'v1.12';
 var APP_RELEASE_DATE = '2026-12-10';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
 var APP_CHANGELOG = [
+  {
+    version: 'v1.12',
+    date: '2026-12-10',
+    items: [
+      '작업계획서 도장이 PDF·엑셀·한글 모두 같은 크기(높이 18mm)로 서명란 글자 위에 찍힙니다.',
+      '엑셀·한글에서도 서명이 서명란 글자 위에 같은 크기로 찍히고, 엑셀 작업계획서 글꼴이 PDF와 같아졌습니다.'
+    ]
+  },
   {
     version: 'v1.11',
     date: '2026-12-10',
@@ -15280,6 +15292,233 @@ function renderPhotos() {
    4. 사진 자동 방향(EXIF)·리사이즈(<=1600px) + 도장 배경 투명 처리
    ========================================================= */
 
+function removeStampBackgroundOnCanvas(canvas, shouldCrop) {
+  var tw = canvas.width;
+  var th = canvas.height;
+  var ctx = canvas.getContext('2d');
+  var imgData = ctx.getImageData(0, 0, tw, th);
+  var d = imgData.data;
+
+  // 1) 4개 모서리 픽셀을 살펴 이미 투명 배경인지 판별
+  var cornerPad = Math.max(2, Math.min(10, Math.floor(Math.min(tw, th) * 0.08)));
+  var cornerTotal = 0;
+  var cornerTrans = 0;
+  var bgRs = [], bgGs = [], bgBs = [];
+  function sampleBgPixel(x, y, countCorner) {
+    var idx = (y * tw + x) * 4;
+    var a = d[idx + 3];
+    if (countCorner) {
+      cornerTotal++;
+      if (a < 30) cornerTrans++;
+    }
+    if (a >= 200) {
+      var r = d[idx], g = d[idx + 1], b = d[idx + 2];
+      var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (lum >= 115) {
+        bgRs.push(r);
+        bgGs.push(g);
+        bgBs.push(b);
+      }
+    }
+  }
+  for (var cy0 = 0; cy0 < cornerPad; cy0++) {
+    for (var cx0 = 0; cx0 < cornerPad; cx0++) {
+      sampleBgPixel(cx0, cy0, true);
+      sampleBgPixel(tw - 1 - cx0, cy0, true);
+      sampleBgPixel(cx0, th - 1 - cy0, true);
+      sampleBgPixel(tw - 1 - cx0, th - 1 - cy0, true);
+    }
+  }
+  // 4변 테두리에서도 배경 색을 보강 표본 추출 (모서리 일부에 도장 테두리가 닿은 경우 대비)
+  var edgeStepX = Math.max(1, Math.floor(tw / 24));
+  var edgeStepY = Math.max(1, Math.floor(th / 24));
+  for (var ex = 0; ex < tw; ex += edgeStepX) {
+    sampleBgPixel(ex, 0, false);
+    if (th > 1) sampleBgPixel(ex, th - 1, false);
+  }
+  for (var ey = 0; ey < th; ey += edgeStepY) {
+    sampleBgPixel(0, ey, false);
+    if (tw > 1) sampleBgPixel(tw - 1, ey, false);
+  }
+
+  var alreadyTransparent = cornerTotal > 0 && (cornerTrans / cornerTotal) >= 0.5;
+  var changed = false;
+
+  if (!alreadyTransparent && bgRs.length >= 4) {
+    bgRs.sort(function(a, b) { return a - b; });
+    bgGs.sort(function(a, b) { return a - b; });
+    bgBs.sort(function(a, b) { return a - b; });
+    var mid = Math.floor(bgRs.length / 2);
+    var bgR = bgRs[mid], bgG = bgGs[mid], bgB = bgBs[mid];
+    var bgLum = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB;
+
+    if (bgLum >= 130) {
+      var origAlpha = new Uint8Array(tw * th);
+      var keptCount = 0;
+      var clearedCount = 0;
+      for (var pIdx = 0; pIdx < tw * th; pIdx++) {
+        var i = pIdx * 4;
+        var a = d[i + 3];
+        origAlpha[pIdx] = a;
+        if (a < 10) continue;
+        var r = d[i], g = d[i + 1], b = d[i + 2];
+        var dr = r - bgR, dg = g - bgG, db = b - bgB;
+        var dist = Math.sqrt(dr * dr + dg * dg + db * db);
+        var maxC = Math.max(r, g, b);
+        var minC = Math.min(r, g, b);
+        var sat = maxC - minC;
+        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        // 빨간 도장(직인) 및 진한 선은 선명하게 보존하고 흰·회색·누런 종이 배경은 투명화
+        var isRedInk = (r - Math.max(g, b)) > 26 && dist > 30;
+        var isStrongInk = (bgLum - lum) > 58;
+        if ((!isRedInk && !isStrongInk && dist <= 40) || (sat < 26 && lum > 224)) {
+          d[i + 3] = 0;
+        } else if (!isRedInk && !isStrongInk && dist <= 78) {
+          d[i + 3] = Math.max(0, Math.round(a * (dist - 40) / 38));
+        } else if (!isRedInk && sat < 38 && lum > 192) {
+          d[i + 3] = Math.max(0, Math.round(a * (224 - lum) / 32));
+        }
+        if (d[i + 3] < a) clearedCount++;
+        if (d[i + 3] > 20) keptCount++;
+      }
+      var minKeep = Math.max(8, Math.floor(tw * th * 0.004));
+      if (keptCount < minKeep) {
+        // 과도하게 지워진 경우 원본 유지
+        for (var rIdx = 0; rIdx < tw * th; rIdx++) {
+          d[rIdx * 4 + 3] = origAlpha[rIdx];
+        }
+      } else if (clearedCount > 0) {
+        ctx.putImageData(imgData, 0, 0);
+        changed = true;
+      }
+    }
+  }
+
+  if (!shouldCrop) {
+    return { canvas: canvas, width: tw, height: th, changed: changed };
+  }
+
+  // 투명 여백 깔끔하게 크롭 (여백 4px 유지)
+  var minX = tw, minY = th, maxX = -1, maxY = -1;
+  for (var y = 0; y < th; y++) {
+    for (var x = 0; x < tw; x++) {
+      if (d[(y * tw + x) * 4 + 3] > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX >= minX && maxY >= minY) {
+    var pad = 4;
+    var cx = Math.max(0, minX - pad);
+    var cy = Math.max(0, minY - pad);
+    var cw = Math.min(tw - cx, (maxX - minX + 1) + pad * 2);
+    var ch = Math.min(th - cy, (maxY - minY + 1) + pad * 2);
+    if (cw < tw || ch < th) {
+      var out = document.createElement('canvas');
+      out.width = cw;
+      out.height = ch;
+      out.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
+      return { canvas: out, width: cw, height: ch, changed: changed };
+    }
+  }
+  return { canvas: canvas, width: tw, height: th, changed: changed };
+}
+
+var wpTransparentSigCache = {};
+
+function ensureTransparentSigDataUrl(dataUrl) {
+  var safe = sanitizeImageDataUrl(dataUrl, MAX_SIG_DATAURL_BYTES);
+  if (!safe) return Promise.resolve('');
+  if (Object.prototype.hasOwnProperty.call(wpTransparentSigCache, safe)) {
+    return Promise.resolve(wpTransparentSigCache[safe]);
+  }
+  return new Promise(function(resolve) {
+    var img = new Image();
+    img.onload = function() {
+      try {
+        var w = img.naturalWidth || img.width || 0;
+        var h = img.naturalHeight || img.height || 0;
+        if (!(w > 0 && h > 0)) {
+          wpTransparentSigCache[safe] = safe;
+          resolve(safe);
+          return;
+        }
+        var maxSide = 420;
+        var ratio = Math.min(1, maxSide / Math.max(w, h));
+        var tw = Math.max(1, Math.round(w * ratio));
+        var th = Math.max(1, Math.round(h * ratio));
+        var canvas = document.createElement('canvas');
+        canvas.width = tw;
+        canvas.height = th;
+        var ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, tw, th);
+        ctx.drawImage(img, 0, 0, tw, th);
+        var proc = removeStampBackgroundOnCanvas(canvas, false);
+        var result = proc.changed ? removeStampBackgroundOnCanvas(proc.canvas, true).canvas.toDataURL('image/png') : safe;
+        wpTransparentSigCache[safe] = result;
+        resolve(result);
+      } catch (e) {
+        wpTransparentSigCache[safe] = safe;
+        resolve(safe);
+      }
+    };
+    img.onerror = function() {
+      wpTransparentSigCache[safe] = safe;
+      resolve(safe);
+    };
+    img.src = safe;
+  });
+}
+
+function collectWorkPlanSigUrls() {
+  var urls = [];
+  var seen = {};
+  function pushUrl(raw) {
+    var s = sanitizeImageDataUrl(raw, MAX_SIG_DATAURL_BYTES);
+    if (s && !seen[s]) {
+      seen[s] = true;
+      urls.push(s);
+    }
+  }
+  var ocfg = getOutputConfig();
+  if (ocfg && ocfg.applySigAuthor && ocfg.mySignature) pushUrl(ocfg.mySignature);
+  pushUrl(getEffectiveReviewerSignature());
+  var cards = getOutputActiveCards();
+  (cards || []).forEach(function(c) {
+    if (c && c.managerSignature) pushUrl(c.managerSignature);
+  });
+  return urls;
+}
+
+function resolveWorkPlanExportSig(dataUrl) {
+  var safe = sanitizeImageDataUrl(dataUrl, MAX_SIG_DATAURL_BYTES);
+  if (!safe) return '';
+  if (Object.prototype.hasOwnProperty.call(wpTransparentSigCache, safe)) {
+    return wpTransparentSigCache[safe];
+  }
+  return safe;
+}
+
+function prepareWorkPlanTransparentSigs() {
+  var urls = collectWorkPlanSigUrls();
+  var pending = urls.filter(function(u) {
+    return !Object.prototype.hasOwnProperty.call(wpTransparentSigCache, u);
+  });
+  if (pending.length === 0) return Promise.resolve();
+  return Promise.all(pending.map(ensureTransparentSigDataUrl)).then(function() {});
+}
+
+function hasPendingWorkPlanTransparentSigs() {
+  var urls = collectWorkPlanSigUrls();
+  for (var i = 0; i < urls.length; i++) {
+    if (!Object.prototype.hasOwnProperty.call(wpTransparentSigCache, urls[i])) return true;
+  }
+  return false;
+}
+
 function processStampImageFile(file) {
   var MAX_SIDE = 420;
   function makeTransparentPng(source, w, h) {
@@ -15292,49 +15531,8 @@ function processStampImageFile(file) {
     var ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, tw, th);
     ctx.drawImage(source, 0, 0, tw, th);
-
-    var imgData = ctx.getImageData(0, 0, tw, th);
-    var d = imgData.data;
-    var minX = tw, minY = th, maxX = -1, maxY = -1;
-    for (var y = 0; y < th; y++) {
-      for (var x = 0; x < tw; x++) {
-        var i = (y * tw + x) * 4;
-        var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
-        if (a < 10) continue;
-        var maxC = Math.max(r, g, b);
-        var minC = Math.min(r, g, b);
-        var sat = maxC - minC;
-        var lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        // 흰·밝은 회색 배경은 투명화, 빨간 도장(유채색 sat >= 32) 및 진한 선은 선명하게 보존
-        if (sat < 30 && lum > 224) {
-          d[i + 3] = 0;
-        } else if (sat < 38 && lum > 192) {
-          d[i + 3] = Math.max(0, Math.round(a * (224 - lum) / 32));
-        }
-        if (d[i + 3] > 20) {
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-        }
-      }
-    }
-    ctx.putImageData(imgData, 0, 0);
-
-    // 투명 여백 깔끔하게 크롭 (여백 4px 유지)
-    if (maxX >= minX && maxY >= minY) {
-      var pad = 4;
-      var cx = Math.max(0, minX - pad);
-      var cy = Math.max(0, minY - pad);
-      var cw = Math.min(tw - cx, (maxX - minX + 1) + pad * 2);
-      var ch = Math.min(th - cy, (maxY - minY + 1) + pad * 2);
-      var out = document.createElement('canvas');
-      out.width = cw;
-      out.height = ch;
-      out.getContext('2d').drawImage(canvas, cx, cy, cw, ch, 0, 0, cw, ch);
-      return { dataUrl: out.toDataURL('image/png'), width: cw, height: ch };
-    }
-    return { dataUrl: canvas.toDataURL('image/png'), width: tw, height: th };
+    var res = removeStampBackgroundOnCanvas(canvas, true);
+    return { dataUrl: res.canvas.toDataURL('image/png'), width: res.width, height: res.height };
   }
 
   if (typeof window.createImageBitmap === 'function') {
@@ -16217,13 +16415,49 @@ function buildApprovalTableHtml() {
   return '<table class="approval-table"><tr><th rowspan="2" class="appr-label">결<br>재</th>' + ths + '</tr><tr>' + tds + '</tr></table>';
 }
 
-function buildWorkPlanSignHtml(name, sigDataUrl, altText) {
+var WP_STAMP_HEIGHT_MM = 18.0;
+var WP_SIG_HEIGHT_MM = 7.7;
+var WP_SIG_ASPECT_THRESHOLD = 1.65;
+
+function getWorkPlanSignSpec(sigDataUrl) {
   var safeSig = sanitizeImageDataUrl(sigDataUrl, MAX_SIG_DATAURL_BYTES);
+  if (!safeSig) return null;
+  var parsed = parseDataUrlBytes(safeSig);
+  var dims = parsed ? parseImageDimensions(parsed.ext, parsed.bytes) : null;
+  var w = (dims && dims.width > 0) ? dims.width : 0;
+  var h = (dims && dims.height > 0) ? dims.height : 0;
+  var ratio = (w > 0 && h > 0) ? (w / h) : 1;
+  var kind = (ratio >= WP_SIG_ASPECT_THRESHOLD) ? 'signature' : 'stamp';
+  var heightMm = (kind === 'signature') ? WP_SIG_HEIGHT_MM : WP_STAMP_HEIGHT_MM;
+  return {
+    kind: kind,
+    width: w,
+    height: h,
+    ratio: ratio,
+    heightMm: heightMm,
+    widthMm: heightMm * ratio
+  };
+}
+
+function buildWorkPlanOverlayImgHtml(sigDataUrl, altText) {
+  var safeSig = resolveWorkPlanExportSig(sigDataUrl);
+  if (!safeSig) return '';
+  var spec = getWorkPlanSignSpec(safeSig);
+  var kindCls = (spec && spec.kind === 'signature') ? 'wp-stamp-overlay--sig' : 'wp-stamp-overlay--stamp';
+  return buildSafeImgHtml(safeSig, {
+    className: 'wp-stamp-overlay ' + kindCls,
+    alt: altText || '서명',
+    directSrc: true,
+    maxBytes: MAX_SIG_DATAURL_BYTES
+  });
+}
+
+function buildWorkPlanSignHtml(name, sigDataUrl, altText) {
   return '<div class="wp-sign-inline">' +
     '<span>' + escHtml(name || '') + '</span>' +
     '<span class="wp-sign-wrap">' +
       '<span class="wp-sign-tag">(서명 또는 인)</span>' +
-      (safeSig ? buildSafeImgHtml(safeSig, { className: 'wp-stamp-overlay', alt: altText || '서명', directSrc: true, maxBytes: MAX_SIG_DATAURL_BYTES }) : '') +
+      buildWorkPlanOverlayImgHtml(sigDataUrl, altText) +
     '</span>' +
   '</div>';
 }
@@ -16430,7 +16664,7 @@ function buildWorkPlanPagesHtml() {
                   '<span>' + escHtml(mgr) + '</span>' +
                   '<span class="wp-sign-wrap">' +
                     '<span class="wp-sign-tag">(서명 또는 인)</span>' +
-                    buildSafeImgHtml(mgrSig, { className: 'wp-stamp-overlay', alt: '작업책임자 서명', directSrc: true, maxBytes: MAX_SIG_DATAURL_BYTES }) +
+                    buildWorkPlanOverlayImgHtml(mgrSig, '작업책임자 서명') +
                   '</span>' +
                 '</div>' +
               '</div>' +
@@ -18668,12 +18902,29 @@ function createXlsxWorkbook() {
       if (!fname) return;
       var pad = marginEmu == null ? 38100 : marginEmu; // ~4px
       ws.images.push({
+        mode: 'range',
         mediaFilename: fname,
         r1: r1,
         c1: c1,
         r2: r2,
         c2: c2,
         marginEmu: pad
+      });
+    }
+
+    function addFloatingOverlayImage(dataUrl, opts) {
+      var fname = addMedia(dataUrl);
+      if (!fname || !opts) return;
+      ws.images.push({
+        mode: 'floatingOverlay',
+        mediaFilename: fname,
+        r1: opts.r,
+        c1: opts.c1,
+        r2: opts.r,
+        c2: opts.c2,
+        targetHeightMm: Number(opts.targetHeightMm) || WP_STAMP_HEIGHT_MM,
+        vMode: opts.vMode === 'bottom' ? 'bottom' : 'center',
+        kind: opts.kind === 'signature' ? 'signature' : 'stamp'
       });
     }
 
@@ -18694,36 +18945,22 @@ function createXlsxWorkbook() {
       setMerged: setMerged,
       setRowHeight: setRowHeight,
       addImageToRange: addImageToRange,
+      addFloatingOverlayImage: addFloatingOverlayImage,
       setPrintTitleRows: setPrintTitleRows,
       addRowBreak: addRowBreak
     };
   }
 
   // 스타일 ID 표:
-  // 0: 기본(테두리 없음, 왼쪽)
-  // 1: 제목 큰 글씨 (15pt 굵게 가운데, 테두리 없음)
-  // 2: 소제목 (10.5pt 굵게 왼쪽, 테두리 없음)
-  // 3: 안내문 (8.5pt 회색 왼쪽, 테두리 없음)
-  // 4: 표 머리 (9.5pt 굵게 가운데, 회색 배경 #F0F0F0, 검은 thin 테두리)
-  // 5: 표 본문 가운데 (9.5pt 가운데, thin 테두리)
-  // 6: 표 본문 왼쪽 (9.5pt 왼쪽 wrap, thin 테두리)
-  // 7: 표 본문 왼쪽 상단 (9.5pt 왼쪽 top wrap, thin 테두리)
-  // 8: 표 본문 오른쪽 (9.5pt 오른쪽, thin 테두리)
-  // 9: 점검표 본문 작게 (8.5pt 왼쪽 wrap, thin 테두리)
-  // 10: 점검표 상태 작게 가운데 (8.5pt 굵게 가운데, thin 테두리)
-  // 11: 법정서식 머리글 (8.5pt 왼쪽, 테두리 없음)
-  // 12: 법정서식 작성방법 머리 (9.5pt 굵게 가운데, #BBBBBB 배경, thin 테두리)
-  // 13: 법정서식 작성방법 본문 (8pt 왼쪽 top wrap, thin 테두리)
-  // 14: 법정서식 바닥글 (8pt 오른쪽, 테두리 없음)
-  // 15: 긴 교육주제 / 명단 직종 (8pt 가운데 wrap, thin 테두리)
-  // 16: 긴 교육내용 / 명단 요약 (7.5pt 왼쪽 상단 wrap, thin 테두리)
-  // 17: 긴 교육구분 (7.5pt 왼쪽 가운데 wrap, thin 테두리)
-  // 18: 아주 긴 명단 직종 (7pt 가운데 wrap, thin 테두리)
-  // 19: 아주 긴 명단 요약 (7pt 왼쪽 상단 wrap, thin 테두리)
+  // 0~20: 기존 공통 스타일 (맑은 고딕 — 작업계획서 외 모든 시트 전용, 무변경)
+  // 21~36: 작업계획서 시트 전용 스타일 (바탕 글꼴 — PDF 작업계획서와 글꼴 통일, 다른 시트 무영향)
+  //   21(<-1), 22(<-4), 23(<-5), 24(<-6), 25(<-7), 26(<-8), 27(<-9),
+  //   28(<-11), 29(<-12), 30(<-13), 31(<-14), 32(<-16), 33(<-17),
+  //   34: 서명란 이름(오른쪽 선 없음), 35: 서명란 '(서명 또는 인)' 가운데(왼쪽 선 없음), 36: 서명란 '(서명 또는 인)' 하단(왼쪽 선 없음)
   function buildStylesXml() {
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-      '<fonts count="9">' +
+      '<fonts count="16">' +
         '<font><sz val="9.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><b/><sz val="15"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><b/><sz val="10.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
@@ -18733,6 +18970,13 @@ function createXlsxWorkbook() {
         '<font><sz val="8"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="7.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="7"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><sz val="9.5"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><b/><sz val="15"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><sz val="8.5"/><color rgb="FF333333"/><name val="바탕"/></font>' +
+        '<font><b/><sz val="9.5"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><sz val="8.5"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><sz val="8"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><sz val="7.5"/><color rgb="FF000000"/><name val="바탕"/></font>' +
       '</fonts>' +
       '<fills count="4">' +
         '<fill><patternFill patternType="none"/></fill>' +
@@ -18740,7 +18984,7 @@ function createXlsxWorkbook() {
         '<fill><patternFill patternType="solid"><fgColor rgb="FFF0F0F0"/><bgColor indexed="64"/></patternFill></fill>' +
         '<fill><patternFill patternType="solid"><fgColor rgb="FFBBBBBB"/><bgColor indexed="64"/></patternFill></fill>' +
       '</fills>' +
-      '<borders count="2">' +
+      '<borders count="4">' +
         '<border><left/><right/><top/><bottom/><diagonal/></border>' +
         '<border>' +
           '<left style="thin"><color rgb="FF000000"/></left>' +
@@ -18749,9 +18993,23 @@ function createXlsxWorkbook() {
           '<bottom style="thin"><color rgb="FF000000"/></bottom>' +
           '<diagonal/>' +
         '</border>' +
+        '<border>' +
+          '<left style="thin"><color rgb="FF000000"/></left>' +
+          '<right/>' +
+          '<top style="thin"><color rgb="FF000000"/></top>' +
+          '<bottom style="thin"><color rgb="FF000000"/></bottom>' +
+          '<diagonal/>' +
+        '</border>' +
+        '<border>' +
+          '<left/>' +
+          '<right style="thin"><color rgb="FF000000"/></right>' +
+          '<top style="thin"><color rgb="FF000000"/></top>' +
+          '<bottom style="thin"><color rgb="FF000000"/></bottom>' +
+          '<diagonal/>' +
+        '</border>' +
       '</borders>' +
       '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-      '<cellXfs count="21">' +
+      '<cellXfs count="37">' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
         '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
@@ -18773,6 +19031,22 @@ function createXlsxWorkbook() {
         '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="10" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="12" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="9" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="9" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="9" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="9" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="13" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="11" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="12" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="14" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="14" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="15" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="15" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="9" fillId="0" borderId="2" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="11" fillId="0" borderId="3" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="11" fillId="0" borderId="3" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="bottom" wrapText="1"/></xf>' +
       '</cellXfs>' +
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
       '</styleSheet>';
@@ -18824,10 +19098,103 @@ function createXlsxWorkbook() {
     return { idx: baseIdx0, off: 0 };
   }
 
+  function computeManualBreakScalePct(ws) {
+    var sortedBreaks = (ws.rowBreaks || []).slice().sort(function(a, b) { return a - b; });
+    var totalColW = (ws.colWidths || []).reduce(function(acc, w) { return acc + (Number(w) || 10); }, 0);
+    var scaleByW = totalColW > 0 ? Math.floor((101 / totalColW) * 100) : 100;
+    var boundaries = [0].concat(sortedBreaks).concat([ws.maxRow]);
+    var maxChunkH = 0;
+    for (var bi = 0; bi < boundaries.length - 1; bi++) {
+      var rStart = boundaries[bi] + 1;
+      var rEnd = boundaries[bi + 1];
+      var chunkH = 0;
+      for (var rn = rStart; rn <= rEnd; rn++) {
+        chunkH += (ws.rows[rn] && Number(ws.rows[rn].height)) ? Number(ws.rows[rn].height) : 18;
+      }
+      if (chunkH > maxChunkH) maxChunkH = chunkH;
+    }
+    var scaleByH = maxChunkH > 0 ? Math.floor((735 / maxChunkH) * 100) : 100;
+    return Math.max(55, Math.min(100, scaleByW, scaleByH));
+  }
+
+  function computeSheetPrintScale(ws) {
+    var sortedBreaks = (ws.rowBreaks || []).slice().sort(function(a, b) { return a - b; });
+    if (sortedBreaks.length > 0) {
+      return computeManualBreakScalePct(ws) / 100;
+    }
+    var totalColW = (ws.colWidths || []).reduce(function(acc, w) { return acc + (Number(w) || 10); }, 0);
+    // 열 너비 합계 116 기준 A4 세로 여백 0.35in 실측 인쇄 배율 0.882
+    var estScaleW = totalColW > 0 ? (0.882 * (116 / totalColW)) : 0.882;
+    var totalRowH = 0;
+    for (var rn = 1; rn <= ws.maxRow; rn++) {
+      totalRowH += (ws.rows[rn] && Number(ws.rows[rn].height)) ? Number(ws.rows[rn].height) : 18;
+    }
+    var estScaleH = (ws.fitToHeight > 0 && totalRowH > 0) ? ((768 * ws.fitToHeight) / totalRowH) : 1;
+    return Math.max(0.45, Math.min(1, estScaleW, estScaleH));
+  }
+
   function buildDrawingXml(ws, drawingIdx) {
+    var printScale = computeSheetPrintScale(ws);
+    var EMU_PER_W = 63776;
+    var EMU_PER_PT = 12700;
     var anchors = ws.images.map(function(im, idx) {
       var rId = 'rId' + (idx + 1);
       var picId = drawingIdx * 100 + idx + 2;
+      if (im.mode === 'floatingOverlay') {
+        var metaOv = mediaMetaMap[im.mediaFilename] || { width: 0, height: 0 };
+        var imgRatioOv = (metaOv.width > 0 && metaOv.height > 0) ? (metaOv.width / metaOv.height) : 1;
+        // 인쇄 배율 보정: 100% 기준 절대 크기 = 목표 인쇄 크기(mm) × 36000 / 실제 배율
+        var cy = Math.max(36000, Math.round((im.targetHeightMm * 36000) / printScale));
+        var cx = Math.max(36000, Math.round(cy * imgRatioOv));
+        var colWs = ws.colWidths || [];
+        var spanW = 0;
+        for (var sc = im.c1; sc <= im.c2; sc++) {
+          spanW += (Number(colWs[sc - 1]) || 10) * EMU_PER_W;
+        }
+        var relX = Math.round((spanW - cx) / 2);
+        var anchorCol0 = im.c1 - 1;
+        while (relX < 0 && anchorCol0 > 0) {
+          anchorCol0--;
+          relX += Math.round((Number(colWs[anchorCol0]) || 10) * EMU_PER_W);
+        }
+        while (anchorCol0 < colWs.length - 1 && relX >= Math.round((Number(colWs[anchorCol0]) || 10) * EMU_PER_W)) {
+          relX -= Math.round((Number(colWs[anchorCol0]) || 10) * EMU_PER_W);
+          anchorCol0++;
+        }
+        var rowH = (ws.rows[im.r1] && Number(ws.rows[im.r1].height)) ? Number(ws.rows[im.r1].height) : 30;
+        var curRowHEmu = Math.round(rowH * EMU_PER_PT);
+        var targetCy = im.vMode === 'bottom' ? (curRowHEmu - 6 * EMU_PER_PT) : (curRowHEmu / 2);
+        var relY = Math.round(targetCy - cy / 2);
+        var anchorRow0 = im.r1 - 1;
+        while (relY < 0 && anchorRow0 > 0) {
+          anchorRow0--;
+          var prevH = (ws.rows[anchorRow0 + 1] && Number(ws.rows[anchorRow0 + 1].height)) ? Number(ws.rows[anchorRow0 + 1].height) : 18;
+          relY += Math.round(prevH * EMU_PER_PT);
+        }
+        return '<xdr:oneCellAnchor>' +
+          '<xdr:from>' +
+            '<xdr:col>' + anchorCol0 + '</xdr:col><xdr:colOff>' + Math.max(0, relX) + '</xdr:colOff>' +
+            '<xdr:row>' + anchorRow0 + '</xdr:row><xdr:rowOff>' + Math.max(0, relY) + '</xdr:rowOff>' +
+          '</xdr:from>' +
+          '<xdr:ext cx="' + cx + '" cy="' + cy + '"/>' +
+          '<xdr:pic>' +
+            '<xdr:nvPicPr>' +
+              '<xdr:cNvPr id="' + picId + '" name="SignOverlay ' + picId + '"/>' +
+              '<xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr>' +
+            '</xdr:nvPicPr>' +
+            '<xdr:blipFill>' +
+              '<a:blip r:embed="' + rId + '"/>' +
+              '<a:stretch><a:fillRect/></a:stretch>' +
+            '</xdr:blipFill>' +
+            '<xdr:spPr>' +
+              '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+              '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
+            '</xdr:spPr>' +
+          '</xdr:pic>' +
+          '<xdr:clientData/>' +
+        '</xdr:oneCellAnchor>';
+      }
+
       var colSizes = [];
       var boxW = 0;
       for (var c = im.c1; c <= im.c2; c++) {
@@ -18956,21 +19323,7 @@ function createXlsxWorkbook() {
     var sheetPrXml = '';
     var pageSetupXml = '';
     if (hasManualBreaks) {
-      var totalColW = (ws.colWidths || []).reduce(function(acc, w) { return acc + (Number(w) || 10); }, 0);
-      var scaleByW = totalColW > 0 ? Math.floor((101 / totalColW) * 100) : 100;
-      var boundaries = [0].concat(sortedBreaks).concat([ws.maxRow]);
-      var maxChunkH = 0;
-      for (var bi = 0; bi < boundaries.length - 1; bi++) {
-        var rStart = boundaries[bi] + 1;
-        var rEnd = boundaries[bi + 1];
-        var chunkH = 0;
-        for (var rn = rStart; rn <= rEnd; rn++) {
-          chunkH += (ws.rows[rn] && Number(ws.rows[rn].height)) ? Number(ws.rows[rn].height) : 18;
-        }
-        if (chunkH > maxChunkH) maxChunkH = chunkH;
-      }
-      var scaleByH = maxChunkH > 0 ? Math.floor((735 / maxChunkH) * 100) : 100;
-      var scalePct = Math.max(55, Math.min(100, scaleByW, scaleByH));
+      var scalePct = computeManualBreakScalePct(ws);
       sheetPrXml = '<sheetPr><pageSetUpPr fitToPage="0"/></sheetPr>';
       pageSetupXml = '<pageSetup paperSize="9" orientation="portrait" scale="' + scalePct + '"/>';
     } else {
@@ -19169,31 +19522,47 @@ function populateDailyDocsWorkbook(wb) {
     var pageChunk = wpPageInfo.cards || [];
     var isWpDense = wpPageInfo.densityCls === 'wp-dense';
     var isWpCompact = wpPageInfo.densityCls === 'wp-compact';
-    var wpBodyStyle = isWpDense ? 17 : (isWpCompact ? 9 : 6);
-    var wpTopStyle = isWpDense ? 16 : (isWpCompact ? 13 : 7);
+    var wpBodyStyle = isWpDense ? 33 : (isWpCompact ? 27 : 24);
+    var wpTopStyle = isWpDense ? 32 : (isWpCompact ? 30 : 25);
     var wpLinePt = isWpDense ? 11.5 : (isWpCompact ? 13 : 14.5);
     var pageSuffix = wpPageCount > 1 ? ' (' + (wp + 1) + '/' + wpPageCount + ')' : '';
-    sPlan.setMerged(wr, 1, wr, 10, '■ 건축공사 감리세부기준 [별지 제6호서식] <개정 2020. 12. 24.>', 11, 18); wr++;
-    sPlan.setMerged(wr, 1, wr, 10, '작업계획서' + pageSuffix, 1, 28); wr++;
-    sPlan.setMerged(wr, 1, wr, 1, '공 사 명', 4, 26);
-    sPlan.setMerged(wr, 2, wr, 4, siteName, 6, 26);
-    sPlan.setMerged(wr, 5, wr, 7, '작업일자', 4, 26);
-    sPlan.setMerged(wr, 8, wr, 10, dateKor, 5, 26); wr++;
+    sPlan.setMerged(wr, 1, wr, 10, '■ 건축공사 감리세부기준 [별지 제6호서식] <개정 2020. 12. 24.>', 28, 18); wr++;
+    sPlan.setMerged(wr, 1, wr, 10, '작업계획서' + pageSuffix, 21, 28); wr++;
+    sPlan.setMerged(wr, 1, wr, 1, '공 사 명', 22, 26);
+    sPlan.setMerged(wr, 2, wr, 4, siteName, 24, 26);
+    sPlan.setMerged(wr, 5, wr, 7, '작업일자', 22, 26);
+    sPlan.setMerged(wr, 8, wr, 10, dateKor, 23, 26); wr++;
     var allTradesLinesX = Math.max(1, estimateWrappedVisualLines(allTrades, 18));
     var tradeMetaH = Math.max(26, Math.ceil(allTradesLinesX * 13 + 8));
-    sPlan.setMerged(wr, 1, wr, 1, '공    종\n(세부공정)', 4, tradeMetaH);
-    sPlan.setMerged(wr, 2, wr, 4, allTrades, allTradesLinesX > 2 ? 9 : 6, tradeMetaH);
-    sPlan.setMerged(wr, 5, wr, 7, '작업장소', 4, tradeMetaH);
-    sPlan.setMerged(wr, 8, wr, 10, place, 6, tradeMetaH); wr++;
-    sPlan.setMerged(wr, 1, wr, 1, '계 획 서\n작 성 자', 4, 30);
-    sPlan.setMerged(wr, 2, wr, 4, (ocfg.author || '') + '    (서명 또는 인)', 6, 30);
+    sPlan.setMerged(wr, 1, wr, 1, '공    종\n(세부공정)', 22, tradeMetaH);
+    sPlan.setMerged(wr, 2, wr, 4, allTrades, allTradesLinesX > 2 ? 27 : 24, tradeMetaH);
+    sPlan.setMerged(wr, 5, wr, 7, '작업장소', 22, tradeMetaH);
+    sPlan.setMerged(wr, 8, wr, 10, place, 24, tradeMetaH); wr++;
+    sPlan.setMerged(wr, 1, wr, 1, '계 획 서\n작 성 자', 22, 30);
+    sPlan.setCell(wr, 2, ocfg.author || '', 34, 30);
+    sPlan.setMerged(wr, 3, wr, 4, '(서명 또는 인)', 35, 30);
     if (authorSigUrl) {
-      sPlan.addImageToRange(authorSigUrl, wr, 3, wr, 4, 19050);
+      var authorSigReady = resolveWorkPlanExportSig(authorSigUrl);
+      var authorSigSpec = getWorkPlanSignSpec(authorSigReady);
+      sPlan.addFloatingOverlayImage(authorSigReady, {
+        r: wr, c1: 3, c2: 4,
+        targetHeightMm: authorSigSpec ? authorSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+        vMode: 'center',
+        kind: authorSigSpec ? authorSigSpec.kind : 'stamp'
+      });
     }
-    sPlan.setMerged(wr, 5, wr, 7, '계 획 서\n검 토 자', 4, 30);
-    sPlan.setMerged(wr, 8, wr, 10, getEffectiveReviewerName(ocfg) + '    (서명 또는 인)', 6, 30);
+    sPlan.setMerged(wr, 5, wr, 7, '계 획 서\n검 토 자', 22, 30);
+    sPlan.setCell(wr, 8, getEffectiveReviewerName(ocfg), 34, 30);
+    sPlan.setMerged(wr, 9, wr, 10, '(서명 또는 인)', 35, 30);
     if (revSigUrlXlsx) {
-      sPlan.addImageToRange(revSigUrlXlsx, wr, 9, wr, 10, 19050);
+      var revSigReady = resolveWorkPlanExportSig(revSigUrlXlsx);
+      var revSigSpec = getWorkPlanSignSpec(revSigReady);
+      sPlan.addFloatingOverlayImage(revSigReady, {
+        r: wr, c1: 9, c2: 10,
+        targetHeightMm: revSigSpec ? revSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+        vMode: 'center',
+        kind: revSigSpec ? revSigSpec.kind : 'stamp'
+      });
     }
     wr++;
     sPlan.setRowHeight(wr, 7); wr++;
@@ -19214,20 +19583,28 @@ function populateDailyDocsWorkbook(wb) {
       var tLinesX = Math.max(1, estimateWrappedVisualLines(workTitle, isWpDense ? 18 : 14));
       var hLinesX = Math.max(1, estimateWrappedVisualLines(hazard, isWpDense ? 26 : 20));
       var taskRowH = Math.max(24, Math.ceil(Math.max(tLinesX, hLinesX) * wpLinePt + 6));
-      sPlan.setMerged(wr, 1, wr, 1, '작 업 명', 4, taskRowH);
+      sPlan.setMerged(wr, 1, wr, 1, '작 업 명', 22, taskRowH);
       sPlan.setMerged(wr, 2, wr, 3, workTitle, wpBodyStyle, taskRowH);
-      sPlan.setMerged(wr, 4, wr, 6, '유해・위험작업', 4, taskRowH);
+      sPlan.setMerged(wr, 4, wr, 6, '유해・위험작업', 22, taskRowH);
       sPlan.setMerged(wr, 7, wr, 10, hazard, wpBodyStyle, taskRowH); wr++;
 
-      sPlan.setCell(wr, 1, '작업시간', 4, 28);
-      sPlan.setCell(wr, 2, time, 5, 28);
-      sPlan.setMerged(wr, 3, wr, 5, '작업책임자\n' + mgr + ' (서명 또는 인)', 6, 30);
+      sPlan.setCell(wr, 1, '작업시간', 22, 28);
+      sPlan.setCell(wr, 2, time, 23, 28);
+      sPlan.setCell(wr, 3, '작업책임자\n' + mgr, 34, 30);
+      sPlan.setMerged(wr, 4, wr, 5, '(서명 또는 인)', 36, 30);
       if (mgrSig) {
-        sPlan.addImageToRange(mgrSig, wr, 4, wr, 5, 19050);
+        var mgrSigReady = resolveWorkPlanExportSig(mgrSig);
+        var mgrSigSpec = getWorkPlanSignSpec(mgrSigReady);
+        sPlan.addFloatingOverlayImage(mgrSigReady, {
+          r: wr, c1: 4, c2: 5,
+          targetHeightMm: mgrSigSpec ? mgrSigSpec.heightMm : WP_SIG_HEIGHT_MM,
+          vMode: 'bottom',
+          kind: mgrSigSpec ? mgrSigSpec.kind : 'signature'
+        });
       }
-      sPlan.setMerged(wr, 6, wr, 8, '안전관리자\n' + sm, 6, 28);
-      sPlan.setCell(wr, 9, '근로자\n수', 4, 28);
-      sPlan.setCell(wr, 10, cntStr + ' 명', 8, 28); wr++;
+      sPlan.setMerged(wr, 6, wr, 8, '안전관리자\n' + sm, 24, 28);
+      sPlan.setCell(wr, 9, '근로자\n수', 22, 28);
+      sPlan.setCell(wr, 10, cntStr + ' 명', 26, 28); wr++;
     }
     sPlan.setRowHeight(wr, 7); wr++;
 
@@ -19244,17 +19621,17 @@ function populateDailyDocsWorkbook(wb) {
     var detailH = Math.max(46, Math.ceil(estimateWrappedVisualLines(detailJoined, isWpDense ? 56 : 44) * wpLinePt + 10));
     var safetyH = Math.max(48, Math.ceil(estimateWrappedVisualLines(safetyJoined, isWpDense ? 56 : 44) * wpLinePt + 10));
 
-    sPlan.setMerged(wr, 1, wr, 1, '세   부\n작업내용', 4, detailH);
+    sPlan.setMerged(wr, 1, wr, 1, '세   부\n작업내용', 22, detailH);
     sPlan.setMerged(wr, 2, wr, 10, detailJoined, wpTopStyle, detailH); wr++;
-    sPlan.setMerged(wr, 1, wr, 1, '작업\n안전대책', 4, safetyH);
+    sPlan.setMerged(wr, 1, wr, 1, '작업\n안전대책', 22, safetyH);
     sPlan.setMerged(wr, 2, wr, 10, safetyJoined, wpTopStyle, safetyH); wr++;
-    sPlan.setMerged(wr, 1, wr, 1, '지적사항\n및\n처리결과', 4, 40);
-    sPlan.setMerged(wr, 2, wr, 10, state.daily.planIssues || '', 7, 40); wr++;
+    sPlan.setMerged(wr, 1, wr, 1, '지적사항\n및\n처리결과', 22, 40);
+    sPlan.setMerged(wr, 2, wr, 10, state.daily.planIssues || '', 25, 40); wr++;
     sPlan.setRowHeight(wr, 6); wr++;
 
-    sPlan.setMerged(wr, 1, wr, 10, '작성방법', 12, 20); wr++;
-    sPlan.setMerged(wr, 1, wr, 10, WP_GUIDELINES.join('\n'), 13, 210); wr++;
-    sPlan.setMerged(wr, 1, wr, 10, '210mm×297mm[백상지(80g/㎡)]', 14, 18);
+    sPlan.setMerged(wr, 1, wr, 10, '작성방법', 29, 20); wr++;
+    sPlan.setMerged(wr, 1, wr, 10, WP_GUIDELINES.join('\n'), 30, 210); wr++;
+    sPlan.setMerged(wr, 1, wr, 10, '210mm×297mm[백상지(80g/㎡)]', 31, 18);
     if (wp < wpPageCount - 1) {
       sPlan.addRowBreak(wr);
     }
@@ -19765,30 +20142,33 @@ function parseExcelMergeRef(ref) {
 function mapExcelStyleToHwpx(styleId) {
   // charPr: 0=9.5pt, 1=15pt B, 2=10pt B, 3=8pt #333, 4=9pt B, 5=8.5pt, 6=7.5pt, 7=7pt, 8=7pt, 9=4pt(빈구분행)
   // paraPr: 0=LEFT 120%, 1=CENTER 120%, 2=RIGHT 120%, 3=LEFT 110%, 4=CENTER 110%, 5=LEFT 100%(구분행), 6=CENTER 100%(표·그림)
-  // borderFill: 2=테두리없음, 3=실선, 4=실선+#F0F0F0, 5=실선+#BBBBBB
+  // borderFill: 2=테두리없음, 3=실선, 4=실선+#F0F0F0, 5=실선+#BBBBBB, 6=오른쪽선없음(서명란 이름), 7=왼쪽선없음(서명란 표기)
   var sid = Number(styleId) || 0;
   switch (sid) {
-    case 1:  return { charPr: 1, paraPr: 1, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 2:  return { charPr: 2, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 3:  return { charPr: 3, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 4:  return { charPr: 4, paraPr: 4, borderFill: 4, vertAlign: 'CENTER', bordered: true };
-    case 5:  return { charPr: 0, paraPr: 1, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 6:  return { charPr: 0, paraPr: 0, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 7:  return { charPr: 0, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 8:  return { charPr: 0, paraPr: 2, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 9:  return { charPr: 5, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 10: return { charPr: 4, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 11: return { charPr: 3, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 12: return { charPr: 4, paraPr: 1, borderFill: 5, vertAlign: 'CENTER', bordered: true };
-    case 13: return { charPr: 6, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 14: return { charPr: 6, paraPr: 2, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 15: return { charPr: 6, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 16: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 17: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 18: return { charPr: 8, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 19: return { charPr: 8, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 20: return { charPr: 2, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    default: return { charPr: 0, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 1: case 21:  return { charPr: 1, paraPr: 1, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 2:           return { charPr: 2, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 3:           return { charPr: 3, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 4: case 22:  return { charPr: 4, paraPr: 4, borderFill: 4, vertAlign: 'CENTER', bordered: true };
+    case 5: case 23:  return { charPr: 0, paraPr: 1, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 6: case 24:  return { charPr: 0, paraPr: 0, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 7: case 25:  return { charPr: 0, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 8: case 26:  return { charPr: 0, paraPr: 2, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 9: case 27:  return { charPr: 5, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 10:          return { charPr: 4, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 11: case 28: return { charPr: 3, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 12: case 29: return { charPr: 4, paraPr: 1, borderFill: 5, vertAlign: 'CENTER', bordered: true };
+    case 13: case 30: return { charPr: 6, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 14: case 31: return { charPr: 6, paraPr: 2, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 15:          return { charPr: 6, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 16: case 32: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 17: case 33: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 18:          return { charPr: 8, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 19:          return { charPr: 8, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 20:          return { charPr: 2, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 34:          return { charPr: 0, paraPr: 0, borderFill: 6, vertAlign: 'CENTER', bordered: true };
+    case 35:          return { charPr: 3, paraPr: 1, borderFill: 7, vertAlign: 'CENTER', bordered: true };
+    case 36:          return { charPr: 3, paraPr: 1, borderFill: 7, vertAlign: 'BOTTOM', bordered: true };
+    default:          return { charPr: 0, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
   }
 }
 
@@ -19817,11 +20197,15 @@ function buildHwpxHeaderXml() {
       '</hh:font></hh:fontface>';
   }).join('') + '</hh:fontfaces>';
 
-  var makeBorderFill = function(id, lineType, fillColor) {
-    var b = '<hh:leftBorder type="' + lineType + '" width="0.12 mm" color="#000000"/>' +
-      '<hh:rightBorder type="' + lineType + '" width="0.12 mm" color="#000000"/>' +
-      '<hh:topBorder type="' + lineType + '" width="0.12 mm" color="#000000"/>' +
-      '<hh:bottomBorder type="' + lineType + '" width="0.12 mm" color="#000000"/>' +
+  var makeBorderFill = function(id, lineType, fillColor, sides) {
+    var lt = (sides && sides.left) ? sides.left : lineType;
+    var rt = (sides && sides.right) ? sides.right : lineType;
+    var tt = (sides && sides.top) ? sides.top : lineType;
+    var bt = (sides && sides.bottom) ? sides.bottom : lineType;
+    var b = '<hh:leftBorder type="' + lt + '" width="0.12 mm" color="#000000"/>' +
+      '<hh:rightBorder type="' + rt + '" width="0.12 mm" color="#000000"/>' +
+      '<hh:topBorder type="' + tt + '" width="0.12 mm" color="#000000"/>' +
+      '<hh:bottomBorder type="' + bt + '" width="0.12 mm" color="#000000"/>' +
       '<hh:diagonal type="SOLID" width="0.1 mm" color="#000000"/>';
     var fill = fillColor
       ? '<hc:fillBrush><hc:winBrush faceColor="' + fillColor + '" hatchColor="#999999" alpha="0"/></hc:fillBrush>'
@@ -19831,12 +20215,14 @@ function buildHwpxHeaderXml() {
       b + fill + '</hh:borderFill>';
   };
 
-  var borderFillsXml = '<hh:borderFills itemCnt="5">' +
+  var borderFillsXml = '<hh:borderFills itemCnt="7">' +
     makeBorderFill(1, 'NONE', null) +
     makeBorderFill(2, 'NONE', 'none') +
     makeBorderFill(3, 'SOLID', null) +
     makeBorderFill(4, 'SOLID', '#F0F0F0') +
     makeBorderFill(5, 'SOLID', '#BBBBBB') +
+    makeBorderFill(6, 'SOLID', null, { right: 'NONE' }) +
+    makeBorderFill(7, 'SOLID', null, { left: 'NONE' }) +
     '</hh:borderFills>';
 
   var charSpecs = [
@@ -19937,7 +20323,8 @@ function buildHwpxFromWorkbook(model) {
   var getCellText = function(cell) {
     if (!cell || cell.t === 'empty') return '';
     if (cell.t === 'n') return String(cell.v);
-    if (cell.t === 's') return sharedStrings[cell.v] != null ? String(sharedStrings[cell.v]) : '';
+    // 붙여넣은 글 속 탭 문자(\t)는 한글 XML 텍스트 노드에서 공백으로 안전하게 치환
+    if (cell.t === 's') return sharedStrings[cell.v] != null ? String(sharedStrings[cell.v]).replace(/\t/g, ' ') : '';
     return '';
   };
 
@@ -19970,6 +20357,35 @@ function buildHwpxFromWorkbook(model) {
       '</hp:pic>';
   };
 
+  var buildFloatingPicXml = function(binId, drawW, drawH, horzOff, vertOff, zOrder, labelName) {
+    var w = Math.max(200, Math.round(drawW));
+    var h = Math.max(200, Math.round(drawH));
+    var pid = genId();
+    var instId = genId();
+    return '<hp:pic id="' + pid + '" zOrder="' + zOrder + '" numberingType="PICTURE" textWrap="IN_FRONT_OF_TEXT" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="' + instId + '" reverse="0">' +
+      '<hp:offset x="0" y="0"/>' +
+      '<hp:orgSz width="' + w + '" height="' + h + '"/>' +
+      '<hp:curSz width="' + w + '" height="' + h + '"/>' +
+      '<hp:flip horizontal="0" vertical="0"/>' +
+      '<hp:rotationInfo angle="0" centerX="0" centerY="0" rotateimage="1"/>' +
+      '<hp:renderingInfo>' +
+        '<hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>' +
+        '<hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>' +
+        '<hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>' +
+      '</hp:renderingInfo>' +
+      '<hc:img binaryItemIDRef="' + xmlEsc(binId) + '" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/>' +
+      '<hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="' + w + '" y="0"/><hc:pt2 x="' + w + '" y="' + h + '"/><hc:pt3 x="0" y="' + h + '"/></hp:imgRect>' +
+      '<hp:imgClip left="0" right="0" top="0" bottom="0"/>' +
+      '<hp:inMargin left="0" right="0" top="0" bottom="0"/>' +
+      '<hp:imgDim dimwidth="0" dimheight="0"/>' +
+      '<hp:effects/>' +
+      '<hp:sz width="' + w + '" widthRelTo="ABSOLUTE" height="' + h + '" heightRelTo="ABSOLUTE" protect="0"/>' +
+      '<hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="0" allowOverlap="1" holdAnchorAndSO="0" vertRelTo="PAPER" horzRelTo="PAPER" vertAlign="TOP" horzAlign="LEFT" vertOffset="' + Math.max(0, Math.round(vertOff)) + '" horzOffset="' + Math.max(0, Math.round(horzOff)) + '"/>' +
+      '<hp:outMargin left="0" right="0" top="0" bottom="0"/>' +
+      '<hp:shapeComment>' + xmlEsc(labelName || binId) + '</hp:shapeComment>' +
+      '</hp:pic>';
+  };
+
   // A4 세로 (210mm x 297mm = 59528 x 84186 HWPUNIT), 여백 좌우상하 10mm (2835)
   // 본문 가용 폭 = 53858, 본문 가용 높이 = 78516
   var PAGE_W = 59528;
@@ -19977,7 +20393,7 @@ function buildHwpxFromWorkbook(model) {
   var MARGIN_LR = 2835;
   var MARGIN_TB = 2835;
   var TABLE_W = 53000;
-  var MAX_PAGE_TABLE_H = 74800; // A4 한 쪽 안전 높이 상한 (약 748pt)
+  var MAX_PAGE_TABLE_H = 72200; // A4 한 쪽 안전 높이 상한 (6공종·긴 글 줄바꿈 시 다음 쪽 밀림 방지 여유 포함)
 
   var pageTablesXml = [];
   var previewLines = [];
@@ -20084,10 +20500,15 @@ function buildHwpxFromWorkbook(model) {
       });
       var tableTotalH = rowHeightsHu.reduce(function(a, b) { return a + b; }, 0);
 
-      // 4) 이미지들을 소유자 앵커 셀에 매핑
+      // 4) 이미지들을 소유자 앵커 셀에 매핑 (작업계획서 떠 있는 서명은 본문 문단에 PAPER 좌표로 별도 배치)
       var cellImagesMap = {}; // "anchorR,anchorC" -> [im...]
+      var pageFloatingImgs = [];
       (ws.images || []).forEach(function(im) {
         if (im.r1 < rStart || im.r1 > rEnd) return;
+        if (im.mode === 'floatingOverlay') {
+          pageFloatingImgs.push(im);
+          return;
+        }
         var owner = coveredMap[im.r1 + ',' + im.c1];
         var ar = owner ? owner.r1 : im.r1;
         var ac = owner ? owner.c1 : im.c1;
@@ -20257,7 +20678,39 @@ function buildHwpxFromWorkbook(model) {
           '<hp:inMargin left="0" right="0" top="0" bottom="0"/>' +
           trXmlList.join('') +
           '</hp:tbl>';
-        pageTablesXml.push(tblXml);
+
+        // 작업계획서 떠 있는 도장/서명: 표 칸을 밀지 않고 용지(PAPER) 절대 좌표로 '(서명 또는 인)' 중심에 겹치기
+        var floatingXmls = [];
+        if (pageFloatingImgs.length > 0) {
+          var tableLeftX = Math.round((PAGE_W - TABLE_W) / 2);
+          var tableTopY = MARGIN_TB;
+          var HWPUNIT_PER_MM = 283.46457;
+          pageFloatingImgs.forEach(function(im, fIdx) {
+            var binId = mediaIdMap[im.mediaFilename];
+            if (!binId) return;
+            var meta = mediaMetaMap[im.mediaFilename] || { width: 0, height: 0 };
+            var ratio = (meta.width > 0 && meta.height > 0) ? (meta.width / meta.height) : 1;
+            var drawH = Math.max(200, Math.round((im.targetHeightMm || WP_STAMP_HEIGHT_MM) * HWPUNIT_PER_MM));
+            var drawW = Math.max(200, Math.round(drawH * ratio));
+            var xStart = tableLeftX;
+            for (var xc = 1; xc < im.c1; xc++) xStart += colWidthsHu[xc - 1] || 0;
+            var spanW = 0;
+            for (var xsc = im.c1; xsc <= im.c2; xsc++) spanW += colWidthsHu[xsc - 1] || 0;
+            var cx = xStart + spanW / 2;
+            var kIdx = origRowToKeptIdx[im.r1];
+            if (kIdx === undefined) return;
+            var yStart = tableTopY;
+            for (var yr = 0; yr < kIdx; yr++) yStart += rowHeightsHu[yr] || 0;
+            var curRowH = rowHeightsHu[kIdx] || 2400;
+            var cy = (im.vMode === 'bottom')
+              ? (yStart + curRowH - 45 - 450)
+              : (yStart + curRowH / 2);
+            var hOff = Math.round(cx - drawW / 2);
+            var vOff = Math.round(cy - drawH / 2);
+            floatingXmls.push(buildFloatingPicXml(binId, drawW, drawH, hOff, vOff, 10 + fIdx, im.mediaFilename));
+          });
+        }
+        pageTablesXml.push({ tblXml: tblXml, floatingXml: floatingXmls.join('') });
       }
     }
   });
@@ -20301,17 +20754,18 @@ function buildHwpxFromWorkbook(model) {
       '<hp:run charPrIDRef="0">' + secPrXml + '</hp:run><hp:run charPrIDRef="0"><hp:t/></hp:run></hp:p>'
     );
   } else {
-    pageTablesXml.forEach(function(tblXml, idx) {
+    pageTablesXml.forEach(function(pageObj, idx) {
+      var tblAndPics = pageObj.tblXml + (pageObj.floatingXml || '');
       if (idx === 0) {
         bodyParagraphs.push(
           '<hp:p id="' + genId() + '" paraPrIDRef="6" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">' +
           '<hp:run charPrIDRef="0">' + secPrXml + '</hp:run>' +
-          '<hp:run charPrIDRef="0">' + tblXml + '<hp:t/></hp:run></hp:p>'
+          '<hp:run charPrIDRef="0">' + tblAndPics + '<hp:t/></hp:run></hp:p>'
         );
       } else {
         bodyParagraphs.push(
           '<hp:p id="' + genId() + '" paraPrIDRef="6" styleIDRef="0" pageBreak="1" columnBreak="0" merged="0">' +
-          '<hp:run charPrIDRef="0">' + tblXml + '<hp:t/></hp:run></hp:p>'
+          '<hp:run charPrIDRef="0">' + tblAndPics + '<hp:t/></hp:run></hp:p>'
         );
       }
     });
@@ -20412,7 +20866,7 @@ function downloadHwpx() {
   if (uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
     syncAllAutoFieldsForEasy();
   }
-  var runDownload = function() {
+  var execDownload = function() {
     var bytes = generateHwpxBytes();
     var blob = new Blob([bytes], { type: 'application/hwp+zip' });
     var url = URL.createObjectURL(blob);
@@ -20425,6 +20879,13 @@ function downloadHwpx() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 500);
+  };
+  var runDownload = function() {
+    if (hasPendingWorkPlanTransparentSigs()) {
+      prepareWorkPlanTransparentSigs().then(execDownload);
+    } else {
+      execDownload();
+    }
   };
   var missing = getOutputMissingItems();
   if (missing.length === 0) {
@@ -20440,7 +20901,7 @@ function downloadXlsx() {
   if (uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
     syncAllAutoFieldsForEasy();
   }
-  var runDownload = function() {
+  var execDownload = function() {
     var bytes = generateExcelBytes();
     var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     var url = URL.createObjectURL(blob);
@@ -20453,6 +20914,13 @@ function downloadXlsx() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 500);
+  };
+  var runDownload = function() {
+    if (hasPendingWorkPlanTransparentSigs()) {
+      prepareWorkPlanTransparentSigs().then(execDownload);
+    } else {
+      execDownload();
+    }
   };
   var missing = getOutputMissingItems();
   if (missing.length === 0) {
@@ -29051,6 +29519,7 @@ loadState().then(function() {
   } catch (e) {}
   currentEasyStep = isEasySetupComplete() ? 2 : 1;
   renderAllInputs();
+  prepareWorkPlanTransparentSigs();
   setUiMode(savedMode, { skipSaveMode: true });
   renderMigrationGuide();
   renderBackupReminderBanners();
@@ -29074,6 +29543,9 @@ window.__SAFETY_APP__ = {
   setState: function(next) { state = mergeLoadedState(next); renderAllInputs(); },
   mergeLoadedState: mergeLoadedState,
   processStampImageFile: processStampImageFile,
+  removeStampBackgroundOnCanvas: removeStampBackgroundOnCanvas,
+  prepareWorkPlanTransparentSigs: prepareWorkPlanTransparentSigs,
+  getWorkPlanSignSpec: getWorkPlanSignSpec,
   generateExcelBytes: generateExcelBytes,
   makeXlsxFilename: makeXlsxFilename,
   generateHwpxBytes: generateHwpxBytes,
