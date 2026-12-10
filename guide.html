@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1f5fc8">
-<title>건설현장 안전일지 생성기 사용설명서 (v1.5)</title>
+<title>건설현장 안전일지 생성기 사용설명서 (v1.6)</title>
 <style>
 *, *::before, *::after {
   box-sizing: border-box;
@@ -331,7 +331,7 @@ th {
 <body id="top">
 <header class="guide-header">
   <div class="guide-header-inner">
-    <h1 class="guide-title">건설현장 안전일지 생성기 사용설명서 (v1.5)</h1>
+    <h1 class="guide-title">건설현장 안전일지 생성기 사용설명서 (v1.6)</h1>
     <a class="app-open-btn" id="btnTopOpenApp" href="./">← 앱 열기</a>
   </div>
 </header>
@@ -447,6 +447,20 @@ th {
 </ul>
 <h3>2) <code>③ 사람·서명</code></h3>
 <ul>
+<li><strong>참석 서명 받을 사람 (화면 맨 위 버튼 2개):</strong> 현장에서 서명을 누구까지 받을지 고릅니다.
+<ul>
+<li><strong><code>① 교육한 공종만</code> (기본):</strong> 오늘 공정별 안전교육을 한 공종의 근로자만 참석자 명단과 서명 대상에 넣습니다.
+</li>
+<li><strong><code>② 그날 일한 근로자 전원</code>:</strong> TBM(작업 전 안전교육) 참석 서명까지 모든 근로자에게 받을 때 고릅니다. 교육이 없는 날에도 참석자 명단이 나오고 TBM 일지에 <code>※ 참석자명단 별첨</code>이 붙으며, 교육한 공종과 안 한 공종이 섞인 날은 명단 교육구분에 <code>TBM + 교육</code>이 함께 적힙니다.
+</li>
+<li>법령상 근로자 서명 의무는 없지만(교육 사실 기록이 의무), 발주처나 회사에서 전원 서명을 요구할 때 <strong><code>② 그날 일한 근로자 전원</code></strong>을 고르세요.
+</li>
+<li><strong><code>②</code>에서 <code>①</code>로 바꿀 때:</strong> 이미 받은 비교육 공종 근로자 서명이 있으면 <strong><code>[서명 지우기]</code></strong> / <strong><code>[그대로 두기]</code></strong> 선택 창이 뜹니다.
+</li>
+<li><strong>폰·PC 자료 합치기:</strong> 두 기기 중 한쪽이라도 <strong><code>②</code></strong>로 되어 있으면 서명이 빠지지 않도록 <strong><code>②</code></strong>로 자동 맞춰집니다.
+</li>
+</ul>
+</li>
 <li><strong>작업책임자 줄:</strong> 공종 카드마다 맨 위에 <strong><code>책임자</code></strong> 줄이 따로 보입니다. 여기서 <strong><code>남</code> / <code>여</code></strong> 성별을 고르고 <strong><code>[서명]</code></strong>(서명 후 <strong><code>[다시 서명]</code></strong>) 버튼으로 그날 본인 손서명을 받습니다.
 </li>
 <li><strong>근로자 추가 (4가지 방법 중 선택):</strong>
@@ -811,7 +825,7 @@ th {
 </li>
 </ul>
 <ul>
-<li><strong>화면 맨 아래 표시:</strong> <code>안전일지 생성기 v1.5 · 2026-12-10 · 제작 NOPPAKKU</code> / <code>© 2026 NOPPAKKU. 무단 수정·재배포를 금합니다.</code>가 보입니다. (화면 확인용이며 PDF·엑셀 서류에는 나오지 않습니다.)
+<li><strong>화면 맨 아래 표시:</strong> <code>안전일지 생성기 v1.6 · 2026-12-10 · 제작 NOPPAKKU</code> / <code>© 2026 NOPPAKKU. 무단 수정·재배포를 금합니다.</code>가 보입니다. (화면 확인용이며 PDF·엑셀 서류에는 나오지 않습니다.)
 </li>
 </ul>
 <h3>3) 새 버전 안내</h3>
