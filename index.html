@@ -4745,6 +4745,335 @@ body.mode-detail .easy-only { display: none !important; }
   .easy-tab-btn { font-size: 11.3px; letter-spacing: -0.05em; padding: 6px 1px; }
   .easy-tab-done-mark { font-size: 10px; padding: 0 2px; }
 }
+
+/* ===== 제작자 비밀 작업실 테마 6종 (입력 화면 전용 · 출력/서명 칸 격리) ===== */
+html[data-theme="ivory"] {
+  --primary: #141413;
+  --primary-hover: #30302e;
+  --primary-soft: #e8e6dc;
+  --on-primary: #faf9f5;
+  --ink: #141413;
+  --ink-muted: #5e5d59;
+  --ink-subtle: #87867f;
+  --canvas: #f5f4ed;
+  --surface-1: #faf9f5;
+  --surface-2: #e8e6dc;
+  --hairline: #dedcd1;
+  --success: #3d6b4c;
+  --success-soft: #e6efe8;
+  --danger: #b85d3b;
+  --danger-soft: #f7efe8;
+  --warning: #9a5b13;
+  --warning-soft: #f7efe2;
+  --radius: 12px;
+  --font-ui: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif;
+}
+html[data-theme="ivory"] .app-header { background: #faf9f5; border-bottom-color: #dedcd1; }
+html[data-theme="ivory"] .app-title,
+html[data-theme="ivory"] .card-title,
+html[data-theme="ivory"] .easy-step-title { font-family: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif; }
+html[data-theme="ivory"] .btn { border-radius: 9999px; }
+html[data-theme="ivory"] .btn-primary { background: #141413; border-color: #141413; color: #faf9f5; }
+html[data-theme="ivory"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="ivory"] select,
+html[data-theme="ivory"] textarea { background: #faf9f5; border-color: #c2c0b6; }
+
+html[data-theme="bento"] {
+  --primary: #151515;
+  --primary-hover: #2b2b2e;
+  --primary-soft: #dceefe;
+  --on-primary: #ffffff;
+  --ink: #212123;
+  --ink-muted: #4a4a4a;
+  --ink-subtle: #6e6e73;
+  --canvas: #ffffff;
+  --surface-1: #f5f5f5;
+  --surface-2: #ebebeb;
+  --hairline: #e6e6e6;
+  --success: #175447;
+  --success-soft: #b9e8de;
+  --danger: #c63759;
+  --danger-soft: #fde8ee;
+  --warning: #9a6200;
+  --warning-soft: #f7e5c6;
+  --radius: 16px;
+  --font-ui: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="bento"] .app-title,
+html[data-theme="bento"] .card-title,
+html[data-theme="bento"] .easy-step-title { font-family: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif; }
+html[data-theme="bento"] .app-header { background: rgba(255,255,255,0.95); }
+html[data-theme="bento"] .card,
+html[data-theme="bento"] .easy-card,
+html[data-theme="bento"] .modal-box { border-radius: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); }
+html[data-theme="bento"] .btn { border-radius: 9999px; }
+html[data-theme="bento"] .btn-primary {
+  background: linear-gradient(180deg, #2b2b2e 0%, #111112 100%);
+  border-color: #000000;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(252,122,155,0.22), 0 4px 12px rgba(180,126,238,0.24);
+}
+
+html[data-theme="console2001"] {
+  --primary: #f68d1f;
+  --primary-hover: #d9760c;
+  --primary-soft: #ffe5c2;
+  --on-primary: #ffffff;
+  --ink: #21242e;
+  --ink-muted: #3d4f97;
+  --ink-subtle: #5a5f8c;
+  --canvas: #ffffff;
+  --surface-1: #7a8aba;
+  --surface-2: #9fbee7;
+  --hairline: #3d4f97;
+  --success: #206479;
+  --success-soft: #c0d5e6;
+  --danger: #e60012;
+  --danger-soft: #ffd9dc;
+  --warning: #9e5b00;
+  --warning-soft: #fff0c2;
+  --radius: 4px;
+  --font-ui: 'Galmuri11', 'Gulim', '굴림', 'Malgun Gothic', sans-serif;
+}
+html[data-theme="console2001"] body {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+    #7a8aba;
+}
+html[data-theme="console2001"] .app-header {
+  background:
+    radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px) 0 0 / 4px 4px,
+    #21242e;
+  border-bottom: 3px solid #3d4f97;
+}
+html[data-theme="console2001"] .app-title { color: #ffffff; }
+html[data-theme="console2001"] .save-status { color: #ecab37; }
+html[data-theme="console2001"] .tab-bar,
+html[data-theme="console2001"] .easy-tab-bar { background: #9fbee7; border-top-color: #3d4f97; }
+html[data-theme="console2001"] .tab-btn,
+html[data-theme="console2001"] .easy-tab-btn { color: #21242e; }
+html[data-theme="console2001"] .tab-btn.active,
+html[data-theme="console2001"] .easy-tab-btn.active { background: #ecab37; color: #21242e; border-bottom-color: #e60012; }
+html[data-theme="console2001"] .card,
+html[data-theme="console2001"] .easy-card {
+  background: #f2f5fc;
+  border: 2px solid #3d4f97;
+  box-shadow: inset 1px 1px 0 #ffffff, 0 2px 0 #21242e;
+}
+html[data-theme="console2001"] .btn {
+  background: linear-gradient(180deg, #f8cc68 0%, #ecab37 100%);
+  color: #21242e;
+  border-top: 2px solid #ffe7a8; border-left: 2px solid #ffe7a8;
+  border-right: 2px solid #966408; border-bottom: 2px solid #966408;
+}
+html[data-theme="console2001"] .btn-primary {
+  background: linear-gradient(180deg, #ffa94a 0%, #f68d1f 100%);
+  color: #ffffff;
+  border-top-color: #ffd39c; border-left-color: #ffd39c;
+  border-right-color: #9e4f00; border-bottom-color: #9e4f00;
+}
+html[data-theme="console2001"] .app-footer { background: #21242e; color: #c7d1eb; border-top: 3px solid #3d4f97; }
+html[data-theme="console2001"] .app-footer-version-text,
+html[data-theme="console2001"] .app-footer-copyright,
+html[data-theme="console2001"] .app-footer-official { color: #c7d1eb; }
+
+html[data-theme="flatblue"] {
+  --primary: #0f62fe;
+  --primary-hover: #0043ce;
+  --primary-soft: #edf5ff;
+  --on-primary: #ffffff;
+  --ink: #161616;
+  --ink-muted: #525252;
+  --ink-subtle: #6f6f6f;
+  --canvas: #ffffff;
+  --surface-1: #f4f4f4;
+  --surface-2: #e0e0e0;
+  --hairline: #d0d0d0;
+  --success: #24a148;
+  --success-soft: #defbe6;
+  --danger: #da1e28;
+  --danger-soft: #fff1f1;
+  --warning: #8e6a00;
+  --warning-soft: #fcf4d6;
+  --radius: 0px;
+  --font-ui: 'IBM Plex Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="flatblue"] .card,
+html[data-theme="flatblue"] .easy-card,
+html[data-theme="flatblue"] .btn,
+html[data-theme="flatblue"] .modal-box,
+html[data-theme="flatblue"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="flatblue"] select,
+html[data-theme="flatblue"] textarea { border-radius: 0 !important; }
+html[data-theme="flatblue"] .app-header { background: #161616; border-bottom: 2px solid #0f62fe; }
+html[data-theme="flatblue"] .app-title { color: #ffffff; }
+html[data-theme="flatblue"] .save-status { color: #c6c6c6; }
+html[data-theme="flatblue"] .app-header .btn { background: #262626; color: #ffffff; border-color: #525252; }
+html[data-theme="flatblue"] .app-header .btn-primary { background: #0f62fe; border-color: #0f62fe; }
+html[data-theme="flatblue"] .tab-bar,
+html[data-theme="flatblue"] .easy-tab-bar { background: #ffffff; }
+
+html[data-theme="dark"] {
+  --primary: #ffffff;
+  --primary-hover: #e4e6eb;
+  --primary-soft: #22262f;
+  --on-primary: #0a0a0a;
+  --ink: #f2f3f5;
+  --ink-muted: #b4b8c2;
+  --ink-subtle: #888d99;
+  --canvas: #121316;
+  --surface-1: #0a0a0a;
+  --surface-2: #1c1e24;
+  --hairline: #2a2d35;
+  --success: #4ade80;
+  --success-soft: #12261c;
+  --danger: #f87171;
+  --danger-soft: #2b1416;
+  --warning: #fbbf24;
+  --warning-soft: #292111;
+  --radius: 12px;
+  --font-ui: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="dark"] .save-status,
+html[data-theme="dark"] .app-footer-version-text {
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, 'Pretendard Variable', sans-serif;
+}
+html[data-theme="dark"] body { background: #0a0a0a; color: #f2f3f5; }
+html[data-theme="dark"] .app-header,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .easy-card,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .row-item,
+html[data-theme="dark"] .easy-trade-tile,
+html[data-theme="dark"] .easy-worker-card,
+html[data-theme="dark"] .doc-check-item,
+html[data-theme="dark"] .roster-scope-btn,
+html[data-theme="dark"] .guide-banner-box,
+html[data-theme="dark"] .easy-progress-wrap {
+  background: #121316 !important;
+  color: #f2f3f5 !important;
+  border-color: #2a2d35 !important;
+}
+html[data-theme="dark"] .guide-banner-box *,
+html[data-theme="dark"] .easy-progress-wrap { color: #e2e6ef; }
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #181a20 !important;
+  color: #f2f3f5 !important;
+  border-color: #343844 !important;
+}
+html[data-theme="dark"] .btn {
+  background: #1a1c22;
+  color: #f2f3f5;
+  border-color: rgba(255,255,255,0.22);
+  border-radius: 9999px;
+}
+html[data-theme="dark"] .btn-primary {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+  border-color: #ffffff !important;
+}
+html[data-theme="dark"] .easy-trade-tile.selected,
+html[data-theme="dark"] .roster-scope-btn.is-active {
+  background: #22262f !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .tab-btn.active,
+html[data-theme="dark"] .easy-tab-btn.active {
+  background: #1c1e24;
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+html[data-theme="dark"] .app-footer { background: #0a0a0a; border-top-color: #212327; }
+
+/* 서명 캔버스 및 출력 미리보기는 어떤 테마에서도 흰 종이 + 검정 잉크 불변 유지 */
+html[data-theme] canvas.sig-canvas,
+html[data-theme] #sigCanvas,
+html[data-theme] #batchSigCanvas,
+html[data-theme] #reviewerRegSigCanvas,
+html[data-theme] .sig-preview-img,
+html[data-theme] .a4-page,
+html[data-theme] .print-preview-area,
+html[data-theme] #printArea {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+@media print {
+  html[data-theme], html[data-theme] body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
+
+/* 제작자 비밀공간 · PIN 모달 */
+.secret-pin-box { max-width: 340px; text-align: center; }
+.secret-pin-desc { margin: 4px 0 14px; font-size: 13.5px; color: var(--ink-muted); }
+.secret-pin-input {
+  width: 100%; max-width: 200px; margin: 0 auto 14px; display: block;
+  text-align: center; font-size: 26px; font-weight: 700; letter-spacing: 0.45em;
+  padding: 10px 12px; border: 2px solid var(--hairline); border-radius: 10px;
+}
+.secret-pin-actions { display: flex; justify-content: center; gap: 8px; }
+
+.secret-studio-box { max-width: 560px; }
+.secret-studio-hero {
+  background: linear-gradient(155deg, #15171d 0%, #232733 100%);
+  color: #f8f5ec;
+  border: 1px solid rgba(230, 194, 120, 0.34);
+  border-radius: 12px;
+  padding: 18px 18px 15px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.secret-studio-eyebrow {
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em;
+  color: #e6c278; margin-bottom: 10px;
+}
+.secret-studio-quote-box {
+  border-top: 1px solid rgba(230, 194, 120, 0.42);
+  border-bottom: 1px solid rgba(230, 194, 120, 0.42);
+  padding: 11px 6px;
+  margin-bottom: 10px;
+}
+.secret-studio-quote {
+  margin: 0;
+  font-family: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif;
+  font-size: 17px; font-weight: 700; line-height: 1.45;
+  color: #fff8e7; letter-spacing: -0.02em;
+}
+.secret-studio-title {
+  margin: 0; font-size: 12.5px; font-weight: 600; color: #d6cbb5;
+}
+.secret-studio-meta { margin-top: 7px; font-size: 11px; color: #8c93a3; }
+.secret-theme-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+}
+.secret-theme-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  padding: 12px; border-radius: 10px;
+  border: 2px solid var(--hairline); background: var(--canvas); color: var(--ink);
+  text-align: left; cursor: pointer; font-family: inherit;
+}
+.secret-theme-card.is-active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.secret-theme-swatches { display: flex; gap: 5px; align-items: center; }
+.secret-swatch {
+  width: 18px; height: 18px; border-radius: 9999px;
+  border: 1px solid rgba(128,128,128,0.45); display: inline-block;
+}
+.secret-theme-name { font-size: 14px; font-weight: 700; }
+.secret-theme-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.35; }
+.secret-studio-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.secret-studio-note { font-size: 12px; color: var(--ink-muted); }
+@media (max-width: 480px) {
+  .secret-theme-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body class="mode-easy">
@@ -6099,6 +6428,45 @@ body.mode-detail .easy-only { display: none !important; }
     <div class="changelog-list" id="changelogList"></div>
     <div class="changelog-modal-foot">
       <button type="button" class="btn btn-sm btn-primary" id="btnCloseChangelogModalBottom">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 제작자 비밀공간 진입 암호 모달 -->
+<div class="modal-backdrop modal-top" id="secretPinModal" role="dialog" aria-modal="true" aria-labelledby="secretPinTitle">
+  <div class="modal-box secret-pin-box">
+    <div class="modal-head">
+      <h3 id="secretPinTitle">제작자 확인</h3>
+      <button type="button" class="btn btn-sm" id="btnCloseSecretPin">닫기</button>
+    </div>
+    <p class="secret-pin-desc">4자리 숫자를 입력해 주세요.</p>
+    <input type="password" id="secretPinInput" class="secret-pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4자리 숫자">
+    <div class="secret-pin-actions">
+      <button type="button" class="btn btn-sm" id="btnCancelSecretPin">취소</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnConfirmSecretPin">열기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 제작자 비밀 작업실 (테마 선택 모달) -->
+<div class="modal-backdrop modal-top" id="secretStudioModal" role="dialog" aria-modal="true" aria-labelledby="secretStudioTitle">
+  <div class="modal-box secret-studio-box">
+    <div class="modal-head">
+      <h3 id="secretStudioTitle">비밀 작업실</h3>
+      <button type="button" class="btn btn-sm" id="btnCloseSecretStudio">닫기</button>
+    </div>
+    <div class="secret-studio-hero">
+      <div class="secret-studio-eyebrow">CREATOR SECRET ROOM · SINCE 2026</div>
+      <div class="secret-studio-quote-box">
+        <p class="secret-studio-quote">“현장은 소장이, 서류는 기술이.”</p>
+      </div>
+      <h4 class="secret-studio-title">— NOPPAKKU K소장의 비밀 작업실</h4>
+      <div class="secret-studio-meta">이 기기 화면에만 적용됩니다 · 백업 파일과 PDF·엑셀·한글 출력에는 영향 없음</div>
+    </div>
+    <div class="secret-theme-grid" id="secretThemeGrid"></div>
+    <div class="secret-studio-foot">
+      <button type="button" class="btn btn-sm" id="btnResetSecretTheme">기본 화면으로 되돌리기</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnCloseSecretStudioBottom">닫기</button>
     </div>
   </div>
 </div>
@@ -30279,7 +30647,9 @@ function renderAppFooter() {
   line1.className = 'app-footer-version';
   var verSpan = document.createElement('span');
   verSpan.className = 'app-footer-version-text';
+  verSpan.id = 'appFooterVersionText';
   verSpan.textContent = '안전일지 생성기 ' + versionLabel + ' · ' + APP_RELEASE_DATE + ' · 제작 ' + APP_AUTHOR;
+  verSpan.addEventListener('click', handleSecretVersionTap);
   var logBtn = document.createElement('button');
   logBtn.type = 'button';
   logBtn.id = 'btnOpenChangelog';
@@ -30880,7 +31250,211 @@ window.addEventListener('appinstalled', function() {
   showAppToast('홈 화면에 안전일지 앱이 추가되었습니다.');
 });
 
+// ===== 제작자 비밀 작업실 (숨겨진 테마 선택 · 이 기기 전용) =====
+var STORAGE_KEY_SECRET_THEME = 'safety_log_secret_theme_v1';
+var SECRET_PIN_HASH = 'b1288695-bc3cde4f';
+var SECRET_THEMES = [
+  { id: 'default', name: '기본 블루', desc: '일반 사용자 기본 업무 화면 (외부 통신 없음)', swatches: ['#f4f5f7', '#ffffff', '#1f5fc8'], themeColor: '#1f5fc8', fontUrls: [] },
+  { id: 'ivory', name: '아이보리 종이', desc: '따뜻한 종이 톤 · 명조 글꼴 에디토리얼', swatches: ['#faf9f5', '#e8e6dc', '#141413'], themeColor: '#faf9f5', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap'] },
+  { id: 'bento', name: '소프트 벤토', desc: '둥근 벤토 카드 · 명조 제목 + 깔끔한 고딕', swatches: ['#f5f5f5', '#fc7a9b', '#151515'], themeColor: '#f5f5f5', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'] },
+  { id: 'console2001', name: '콘솔 크롬 2001', desc: '페리윙클 금속 패널 · 도트 픽셀 복고 글꼴', swatches: ['#7a8aba', '#21242e', '#f68d1f'], themeColor: '#21242e', fontUrls: ['https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css'] },
+  { id: 'flatblue', name: '평면 각진 블루', desc: '완전 직각 · 엔지니어링 산세리프 글꼴', swatches: ['#f4f4f4', '#161616', '#0f62fe'], themeColor: '#161616', fontUrls: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap'] },
+  { id: 'dark', name: '미니멀 다크', desc: '순검정 바탕 · 깔끔한 산세리프 + 고정폭 숫자', swatches: ['#0a0a0a', '#121316', '#ffffff'], themeColor: '#0a0a0a', fontUrls: ['https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css', 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap'] }
+];
+
+function ensureSecretThemeFonts(item) {
+  if (!item || !Array.isArray(item.fontUrls) || !item.fontUrls.length) return;
+  var head = document.head || document.getElementsByTagName('head')[0];
+  if (!head) return;
+  for (var i = 0; i < item.fontUrls.length; i++) {
+    var url = item.fontUrls[i];
+    if (document.querySelector('link[data-secret-font-url="' + url + '"]')) continue;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    link.setAttribute('data-secret-font-url', url);
+    head.appendChild(link);
+  }
+}
+var currentSecretTheme = 'default';
+var secretTapTimes = [];
+
+function hashSecretPin(pin) {
+  var s1 = 'NOPPAKKU::safety-log::' + String(pin || '');
+  var s2 = 'K-sojang::studio::' + String(pin || '');
+  var h1 = 2166136261 >>> 0;
+  for (var i = 0; i < s1.length; i++) {
+    h1 ^= s1.charCodeAt(i);
+    h1 = Math.imul(h1, 16777619) >>> 0;
+  }
+  var h2 = 5381 >>> 0;
+  for (var j = 0; j < s2.length; j++) {
+    h2 = (((h2 << 5) + h2) ^ s2.charCodeAt(j)) >>> 0;
+  }
+  return h1.toString(16) + '-' + h2.toString(16);
+}
+
+function getSecretThemeById(id) {
+  for (var i = 0; i < SECRET_THEMES.length; i++) {
+    if (SECRET_THEMES[i].id === id) return SECRET_THEMES[i];
+  }
+  return SECRET_THEMES[0];
+}
+
+function getCurrentSecretTheme() {
+  return currentSecretTheme;
+}
+
+function applySecretTheme(themeId, opts) {
+  var item = getSecretThemeById(themeId);
+  currentSecretTheme = item.id;
+  if (item.id === 'default') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', item.id);
+    ensureSecretThemeFonts(item);
+  }
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', item.themeColor);
+  if (!opts || !opts.skipSave) {
+    try {
+      if (item.id === 'default') localStorage.removeItem(STORAGE_KEY_SECRET_THEME);
+      else localStorage.setItem(STORAGE_KEY_SECRET_THEME, item.id);
+    } catch (e) {}
+  }
+  renderSecretThemeGrid();
+  return item.id;
+}
+
+function loadSavedSecretTheme() {
+  var saved = 'default';
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY_SECRET_THEME);
+    if (raw) saved = getSecretThemeById(raw).id;
+  } catch (e) {}
+  applySecretTheme(saved, { skipSave: true });
+}
+
+function handleSecretVersionTap() {
+  var now = Date.now();
+  secretTapTimes = secretTapTimes.filter(function(t) { return now - t <= 3000; });
+  secretTapTimes.push(now);
+  if (secretTapTimes.length >= 5) {
+    secretTapTimes = [];
+    openSecretPinModal();
+  }
+}
+
+function openSecretPinModal() {
+  var modal = document.getElementById('secretPinModal');
+  var input = document.getElementById('secretPinInput');
+  if (!modal || !input) return;
+  input.value = '';
+  modal.classList.add('open');
+  setTimeout(function() { try { input.focus(); } catch (e) {} }, 20);
+}
+
+function closeSecretPinModal() {
+  var modal = document.getElementById('secretPinModal');
+  var input = document.getElementById('secretPinInput');
+  if (input) input.value = '';
+  if (modal) modal.classList.remove('open');
+}
+
+function submitSecretPin() {
+  var input = document.getElementById('secretPinInput');
+  var val = input ? String(input.value || '').trim() : '';
+  closeSecretPinModal();
+  if (val.length === 4 && hashSecretPin(val) === SECRET_PIN_HASH) {
+    openSecretStudioModal();
+  }
+}
+
+function renderSecretThemeGrid() {
+  var grid = document.getElementById('secretThemeGrid');
+  if (!grid) return;
+  grid.textContent = '';
+  for (var i = 0; i < SECRET_THEMES.length; i++) {
+    (function(theme) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'secret-theme-card' + (currentSecretTheme === theme.id ? ' is-active' : '');
+      btn.setAttribute('data-secret-theme', theme.id);
+      var swWrap = document.createElement('div');
+      swWrap.className = 'secret-theme-swatches';
+      for (var s = 0; s < theme.swatches.length; s++) {
+        var dot = document.createElement('span');
+        dot.className = 'secret-swatch';
+        dot.style.background = theme.swatches[s];
+        swWrap.appendChild(dot);
+      }
+      var nm = document.createElement('div');
+      nm.className = 'secret-theme-name';
+      nm.textContent = theme.name + (currentSecretTheme === theme.id ? ' (사용 중)' : '');
+      var ds = document.createElement('div');
+      ds.className = 'secret-theme-desc';
+      ds.textContent = theme.desc;
+      btn.appendChild(swWrap);
+      btn.appendChild(nm);
+      btn.appendChild(ds);
+      btn.addEventListener('click', function() {
+        applySecretTheme(theme.id);
+        showAppToast('테마 적용됨: ' + theme.name);
+      });
+      grid.appendChild(btn);
+    })(SECRET_THEMES[i]);
+  }
+}
+
+function openSecretStudioModal() {
+  renderSecretThemeGrid();
+  var modal = document.getElementById('secretStudioModal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeSecretStudioModal() {
+  var modal = document.getElementById('secretStudioModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function bindSecretStudioEvents() {
+  var pinClose = document.getElementById('btnCloseSecretPin');
+  var pinCancel = document.getElementById('btnCancelSecretPin');
+  var pinConfirm = document.getElementById('btnConfirmSecretPin');
+  var pinInput = document.getElementById('secretPinInput');
+  var pinModal = document.getElementById('secretPinModal');
+  var studioClose = document.getElementById('btnCloseSecretStudio');
+  var studioCloseBot = document.getElementById('btnCloseSecretStudioBottom');
+  var studioReset = document.getElementById('btnResetSecretTheme');
+  var studioModal = document.getElementById('secretStudioModal');
+  if (pinClose) pinClose.addEventListener('click', closeSecretPinModal);
+  if (pinCancel) pinCancel.addEventListener('click', closeSecretPinModal);
+  if (pinConfirm) pinConfirm.addEventListener('click', submitSecretPin);
+  if (pinInput) {
+    pinInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitSecretPin(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeSecretPinModal(); }
+    });
+  }
+  if (pinModal) {
+    pinModal.addEventListener('click', function(e) { if (e.target === pinModal) closeSecretPinModal(); });
+  }
+  if (studioClose) studioClose.addEventListener('click', closeSecretStudioModal);
+  if (studioCloseBot) studioCloseBot.addEventListener('click', closeSecretStudioModal);
+  if (studioReset) {
+    studioReset.addEventListener('click', function() {
+      applySecretTheme('default');
+      showAppToast('기본 블루 화면으로 되돌렸습니다.');
+    });
+  }
+  if (studioModal) {
+    studioModal.addEventListener('click', function(e) { if (e.target === studioModal) closeSecretStudioModal(); });
+  }
+}
+
 // 앱 시작
+loadSavedSecretTheme();
+bindSecretStudioEvents();
 renderInAppBrowserBanner();
 renderUnofficialBanner();
 renderAppFooter();
@@ -31029,6 +31603,12 @@ window.__SAFETY_APP__ = {
   shouldShowUnofficialBanner: shouldShowUnofficialBanner,
   renderUnofficialBanner: renderUnofficialBanner,
   renderAppFooter: renderAppFooter,
+  applySecretTheme: applySecretTheme,
+  getCurrentSecretTheme: getCurrentSecretTheme,
+  SECRET_THEMES: SECRET_THEMES,
+  hashSecretPin: hashSecretPin,
+  openSecretPinModal: openSecretPinModal,
+  openSecretStudioModal: openSecretStudioModal,
   getGuideUrl: getGuideUrl,
   renderGuideLinks: renderGuideLinks,
   TRADE_GROUPS: TRADE_GROUPS,
