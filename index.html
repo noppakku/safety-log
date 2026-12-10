@@ -2090,7 +2090,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
     margin: 0 !important;
     padding: 0 !important;
   }
-  .unofficial-origin-banner, .inapp-browser-banner, .sw-update-banner, .save-error-banner, .past-config-notice, .migration-guide-box, .backup-remind-box, .pwa-install-box, .json-drop-overlay, .easy-quickstart-box, .pdf-save-guide, .app-header, .app-main, .easy-main, .easy-tab-bar, .easy-progress-wrap, .app-footer, .modal-backdrop, .batch-sig-overlay { display: none !important; }
+  .unofficial-origin-banner, .inapp-browser-banner, .sw-update-banner, .save-error-banner, .past-config-notice, .migration-guide-box, .backup-remind-box, .pwa-install-box, .json-drop-overlay, .easy-quickstart-box, .pdf-save-guide, .guide-banner-box, .app-footer-guide, .app-header, .app-main, .easy-main, .easy-tab-bar, .easy-progress-wrap, .app-footer, .modal-backdrop, .batch-sig-overlay { display: none !important; }
   #print-root { display: block !important; }
   #print-root .doc-sheet {
     width: 100% !important;
@@ -3433,6 +3433,68 @@ body.mode-detail .easy-only { display: none !important; }
   }
 }
 
+/* ===== 사용설명서 버튼 (1단계 + 화면 하단 · 인쇄 제외) ===== */
+.guide-banner-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: #f0f5ff;
+  border: 1px solid #c7d7fb;
+  max-width: 100%;
+}
+.guide-banner-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #163d82;
+  line-height: 1.45;
+  word-break: keep-all;
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.guide-open-btn {
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.app-footer-guide {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6px 16px 2px;
+  text-align: center;
+}
+.app-guide-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #c7d7fb;
+  background: #f5f8ff;
+  color: #174ea6;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app-guide-link-btn:hover, .app-guide-link-btn:focus-visible {
+  background: #e6efff;
+  border-color: #1f5fc8;
+}
+@media (max-width: 420px) {
+  .guide-banner-box {
+    padding: 9px 11px;
+  }
+  .guide-banner-text {
+    font-size: 13.5px;
+  }
+}
+
 /* ===== A1~A7: 저장 상태·실패 배너 · 다시 서명 필요 · 모달 · 옛 자료 안내 ===== */
 .save-status.is-error {
   color: var(--danger);
@@ -4353,6 +4415,10 @@ body.mode-detail .easy-only { display: none !important; }
   <section class="easy-step-panel active" id="easy-step-1">
     <div id="easyMigrationGuide" class="migration-guide-box" hidden></div>
     <div id="easyBackupRemindStep1" class="backup-remind-box" hidden></div>
+    <div class="guide-banner-box" id="easyStep1GuideBox">
+      <span class="guide-banner-text">처음 쓰시거나 사용법이 궁금하신가요?</span>
+      <a class="btn easy-btn-lg guide-open-btn" id="btnEasyStep1Guide" data-guide-link="1" href="https://noppakku.github.io/safety-log/guide.html" target="_blank" rel="noopener noreferrer">사용설명서</a>
+    </div>
     <div id="easySetupCollapsedBox" class="easy-setup-summary" style="display:none;">
       <div class="easy-setup-summary-text" id="easySetupSummaryText"></div>
       <div class="btn-row">
@@ -4540,6 +4606,10 @@ body.mode-detail .easy-only { display: none !important; }
   <section class="step-panel active" id="step-1">
     <div id="detailMigrationGuide" class="migration-guide-box" hidden></div>
     <div id="detailBackupRemindStep1" class="backup-remind-box" hidden></div>
+    <div class="guide-banner-box" id="detailStep1GuideBox">
+      <span class="guide-banner-text">처음 쓰시거나 사용법이 궁금하신가요?</span>
+      <a class="btn guide-open-btn" id="btnDetailStep1Guide" data-guide-link="1" href="https://noppakku.github.io/safety-log/guide.html" target="_blank" rel="noopener noreferrer">사용설명서</a>
+    </div>
     <div class="card">
       <h2 class="card-title">현장 기본정보 (현장마다 한 번 입력)</h2>
       <p class="card-desc">한 번 저장하면 브라우저에 남아 다음 날에도 자동으로 채워집니다. 모든 자료는 내 기기에만 저장되며 외부로 전송되지 않습니다.</p>
@@ -5001,6 +5071,9 @@ body.mode-detail .easy-only { display: none !important; }
   </section>
 </main>
 
+<div class="app-footer-guide" id="appFooterGuide">
+  <a class="app-guide-link-btn" id="btnFooterGuide" data-guide-link="1" href="https://noppakku.github.io/safety-log/guide.html" target="_blank" rel="noopener noreferrer">사용설명서</a>
+</div>
 <footer class="app-footer" id="appFooter"></footer>
 
 <!-- 인쇄 전용 영역 -->
@@ -25890,6 +25963,21 @@ function renderAppFooter() {
   el.appendChild(line2);
 }
 
+function getGuideUrl(href) {
+  return shouldShowUnofficialBanner(href) ? (APP_OFFICIAL_URL + 'guide.html') : './guide.html';
+}
+
+function renderGuideLinks(href) {
+  var url = getGuideUrl(href);
+  var links = document.querySelectorAll('[data-guide-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute('href', url);
+    links[i].setAttribute('target', '_blank');
+    links[i].setAttribute('rel', 'noopener noreferrer');
+  }
+  return url;
+}
+
 // A7: 저장 대기·진행 중 새로고침·닫기 시 즉시 동기 경량 저장(성공 여부 확인) + IndexedDB 저장 시도
 function triggerEmergencySaveOnUnload() {
   var hadQueued = !!(saveTimer || hasPendingSave);
@@ -26452,6 +26540,7 @@ window.addEventListener('appinstalled', function() {
 renderInAppBrowserBanner();
 renderUnofficialBanner();
 renderAppFooter();
+renderGuideLinks();
 injectPwaLinksIfEligible();
 bindEvents();
 bindEasyEvents();
@@ -26574,6 +26663,8 @@ window.__SAFETY_APP__ = {
   shouldShowUnofficialBanner: shouldShowUnofficialBanner,
   renderUnofficialBanner: renderUnofficialBanner,
   renderAppFooter: renderAppFooter,
+  getGuideUrl: getGuideUrl,
+  renderGuideLinks: renderGuideLinks,
   TRADE_GROUPS: TRADE_GROUPS,
   TRADE_LIST: TRADE_LIST,
   LEGACY_TRADE_NAME_MAP: LEGACY_TRADE_NAME_MAP,
