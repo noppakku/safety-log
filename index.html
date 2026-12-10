@@ -43,6 +43,7 @@ html, body {
   line-height: 1.65;
   word-break: keep-all;
   -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
 }
 
 /* ===== 상단 바 및 탭 ===== */
@@ -699,6 +700,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   align-items: center;
   justify-content: center;
   padding: 12px;
+  overscroll-behavior-y: none;
 }
 .modal-backdrop.open { display: flex; }
 .modal-backdrop.modal-top { z-index: 1500; }
@@ -739,6 +741,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   border: 2px solid var(--ink);
   background: #ffffff;
   touch-action: none;
+  overscroll-behavior: none;
   margin-bottom: 12px;
 }
 .sig-canvas-wrap canvas {
@@ -746,6 +749,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   width: 100%;
   height: 220px;
   cursor: crosshair;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 .edu-box-head {
   display: flex;
@@ -900,18 +905,43 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   table-layout: fixed;
   width: auto;
   flex-shrink: 0;
+  overflow: visible;
 }
 .approval-table th, .approval-table td {
   border: 1px solid #000000;
   text-align: center;
   vertical-align: middle;
   font-size: 8.5pt;
-  padding: 2px 4px;
+  padding: 2px 3px;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
-.approval-table .appr-label { width: 24px; background: #f0f0f0; font-weight: 700; }
-.approval-table .appr-col { width: 64px; }
-.approval-table .appr-sign-cell { height: 46px; position: relative; padding: 2px; }
-.approval-table .appr-sign-cell img { max-height: 42px; max-width: 58px; object-fit: contain; mix-blend-mode: multiply; display: block; margin: 0 auto; }
+.approval-table .appr-label { width: 6.5mm; background: #f0f0f0; font-weight: 700; }
+.approval-table .appr-col { width: 19.5mm; }
+.approval-table .appr-sign-cell { height: 72px; position: relative; padding: 0; overflow: visible; }
+.appr-sign-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 72px;
+  padding: 2px;
+  overflow: visible;
+  box-sizing: border-box;
+}
+.appr-sign-name {
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+.appr-sign-wrap .wp-stamp-overlay--stamp {
+  top: 50%;
+}
+.appr-sign-wrap .wp-stamp-overlay--sig {
+  top: 50%;
+}
 
 .doc-sig-img { max-height: 28px; max-width: 78px; object-fit: contain; vertical-align: middle; mix-blend-mode: multiply; }
 .wp-sig-img { max-height: 26px; max-width: 68px; object-fit: contain; vertical-align: middle; display: block; mix-blend-mode: multiply; }
@@ -1065,6 +1095,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   display: none;
   flex-direction: column;
   overflow: hidden;
+  overscroll-behavior-y: none;
   padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
 }
 .batch-sig-overlay.open { display: flex; }
@@ -1262,6 +1293,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   border-radius: var(--radius);
   background: #ffffff;
   touch-action: none;
+  overscroll-behavior: none;
   overflow: hidden;
 }
 .batch-sig-watermark {
@@ -1285,6 +1317,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   height: 100%;
   cursor: crosshair;
   touch-action: none;
+  overscroll-behavior: none;
 }
 .batch-sig-actions {
   flex: 0 0 auto;
@@ -1370,15 +1403,22 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
     padding: 0 6px;
   }
 }
-.doc-check-table { font-size: 8.2pt; }
-.doc-check-table th, .doc-check-table td { padding: 2.1px 4px; line-height: 1.2; }
+.doc-check-table { font-size: 8.7pt; }
+.doc-check-table th, .doc-check-table td {
+  padding: 4.0px 5px;
+  line-height: 1.32;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.doc-check-table td.chk-item-cell { padding-left: 7px; }
+.chk-no-appr .doc-check-table th, .chk-no-appr .doc-check-table td { padding: 4.8px 5px; }
 .chk-meta-line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
   font-size: 9.5pt;
-  margin: 4px 0 6px;
+  margin: 6px 0 9px;
 }
 .chk-site-underline {
   border-bottom: 1px solid #000000;
@@ -1397,13 +1437,14 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   color: #000000;
 }
 .edu-outer-box {
-  border: 2px solid #000000;
-  padding: 1.5px;
+  border: none;
+  padding: 0;
 }
 .edu-main-table {
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+  border: 1.5px solid #000000;
   color: #000000;
   font-size: 9.5pt;
 }
@@ -1411,7 +1452,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   border: 1px solid #000000;
   padding: 4px 6px;
   vertical-align: middle;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .edu-main-table .edu-lbl {
   text-align: center;
@@ -1449,7 +1491,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   font-size: 1em;
 }
 .edu-photo-box {
-  height: 106mm;
+  height: 96mm;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1458,44 +1500,46 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   background: #ffffff;
 }
 .edu-sheet.is-normal-edu .edu-photo-box {
-  height: 100mm;
-}
-.edu-sheet.is-dense-edu .edu-photo-box {
   height: 92mm;
 }
+.edu-sheet.is-dense-edu .edu-photo-box {
+  height: 86mm;
+}
 .edu-sheet.is-very-dense-edu .edu-photo-box {
-  height: 82mm;
+  height: 78mm;
 }
 .edu-sheet.is-ultra-dense-edu .edu-photo-box {
-  height: 70mm;
+  height: 68mm;
 }
 .edu-sheet.is-max-dense-edu .edu-photo-box {
   height: 62mm;
 }
 .edu-photo-box img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
 .edu-trade-big {
-  font-size: 13pt;
+  font-size: 12pt;
   font-weight: 700;
   text-align: center;
   line-height: 1.25;
   word-break: keep-all;
   overflow-wrap: break-word;
-  padding: 3px 4px !important;
+  padding: 3px 3px !important;
 }
 .edu-trade-big.edu-trade-md {
-  font-size: 11pt;
+  font-size: 9.5pt;
   line-height: 1.24;
 }
 .edu-trade-big.edu-trade-sm {
-  font-size: 9.5pt;
+  font-size: 8.6pt;
   line-height: 1.22;
 }
 .edu-trade-big.edu-trade-xs {
-  font-size: 8.2pt;
+  font-size: 7.8pt;
   line-height: 1.18;
 }
 .edu-trade-big.edu-trade-xxs {
@@ -1551,9 +1595,9 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
 }
 .edu-main-table td.edu-content-cell.edu-content-xl {
   height: auto;
-  min-height: 94mm;
-  font-size: 7.5pt;
-  line-height: 1.3;
+  min-height: 86mm;
+  font-size: 8pt;
+  line-height: 1.32;
   padding: 4px 6px !important;
 }
 .edu-main-table td.edu-content-cell.edu-content-xxl {
@@ -1613,10 +1657,10 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
 .tbm-meta-line { display: flex; gap: 6px; }
 .tbm-meta-lbl { min-width: 66px; font-weight: 700; flex-shrink: 0; }
 .tbm-sheet .approval-table .appr-sign-cell {
-  height: 40px;
+  height: 72px;
 }
-.tbm-sheet .approval-table .appr-sign-cell img {
-  max-height: 36px;
+.tbm-sheet .approval-table .appr-sign-wrap {
+  min-height: 72px;
 }
 .tbm-sheet .doc-sec-title {
   font-size: 9.8pt;
@@ -1641,11 +1685,11 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
 }
 .tbm-sheet .doc-table {
   font-size: 8.6pt;
-  line-height: 1.25;
+  line-height: 1.32;
 }
 .tbm-sheet .doc-table th,
 .tbm-sheet .doc-table td {
-  padding: 2.5px 4px;
+  padding: 3.5px 5px;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1692,8 +1736,9 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   line-height: 1.12;
 }
 .tbm-sheet .tbm-risk-table td { height: 21px; }
-.tbm-sheet .tbm-risk-table th.tbm-app-col {
-  padding: 2.5px 2px;
+.tbm-sheet .doc-table.tbm-risk-table th.tbm-app-col {
+  padding-left: 2px;
+  padding-right: 2px;
   white-space: nowrap;
 }
 .tbm-risk-note {
@@ -1721,68 +1766,93 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
 .tbm-sheet.tbm-relaxed .tbm-meta-lines { font-size: 9.8pt; line-height: 1.6; }
 .tbm-sheet.tbm-relaxed .doc-sec-title { font-size: 10pt; margin: 7px 0 3px; }
 .tbm-sheet.tbm-relaxed .tbm-sec-head { margin: 7px 0 3px; }
-.tbm-sheet.tbm-relaxed .doc-table { font-size: 9.2pt; line-height: 1.32; }
+.tbm-sheet.tbm-relaxed .doc-table { font-size: 9.2pt; line-height: 1.38; }
 .tbm-sheet.tbm-relaxed .doc-table th,
-.tbm-sheet.tbm-relaxed .doc-table td { padding: 3.5px 5px; }
+.tbm-sheet.tbm-relaxed .doc-table td { padding: 5px 6px; }
+.tbm-sheet.tbm-relaxed .doc-table.tbm-risk-table th.tbm-app-col { padding: 5px 2px; }
 .tbm-sheet.tbm-relaxed .tbm-attend-table td { height: 26px; }
-.tbm-sheet.tbm-relaxed .tbm-ps-table td { height: 24px; }
-.tbm-sheet.tbm-relaxed .tbm-edu-table td { height: 24px; }
-.tbm-sheet.tbm-relaxed .tbm-risk-table td { height: 25px; }
-.tbm-sheet.tbm-relaxed .tbm-notice-lines { min-height: 52px; font-size: 9.2pt; }
+.tbm-sheet.tbm-relaxed .tbm-ps-table td { height: 25px; }
+.tbm-sheet.tbm-relaxed .tbm-edu-table td { height: 26px; }
+.tbm-sheet.tbm-relaxed .tbm-risk-table td { height: 27px; }
+.tbm-sheet.tbm-relaxed .tbm-notice-lines { min-height: 96px; font-size: 9.2pt; }
+.tbm-sheet.tbm-relaxed.tbm-no-appr .tbm-notice-lines { min-height: 136px; }
 
-.tbm-sheet.tbm-compact .tbm-title { font-size: 14.5pt; margin: 0 0 3px; }
+.tbm-sheet.tbm-compact .tbm-title { font-size: 15pt; margin: 0 0 2px; }
 .tbm-sheet.tbm-compact .tbm-top-row { margin-bottom: 2px; }
-.tbm-sheet.tbm-compact .tbm-meta-lines { font-size: 8.6pt; line-height: 1.38; padding-top: 0; }
-.tbm-sheet.tbm-compact .approval-table th { height: 18px; font-size: 8pt; padding: 1.5px 3px; }
-.tbm-sheet.tbm-compact .approval-table .appr-sign-cell { height: 32px; }
-.tbm-sheet.tbm-compact .approval-table .appr-sign-cell img { max-height: 29px; }
-.tbm-sheet.tbm-compact .doc-sec-title { font-size: 9pt; margin: 4px 0 1.5px; }
-.tbm-sheet.tbm-compact .tbm-sec-head { margin: 4px 0 1.5px; }
-.tbm-sheet.tbm-compact .doc-sub-note { font-size: 7.4pt; margin: 1.5px 0 2.5px; line-height: 1.18; }
+.tbm-sheet.tbm-compact .tbm-meta-lines { font-size: 8.5pt; line-height: 1.36; padding-top: 0; }
+.tbm-sheet.tbm-compact .doc-sec-title { font-size: 8.8pt; margin: 3.5px 0 1px; }
+.tbm-sheet.tbm-compact .tbm-sec-head { margin: 3.5px 0 1px; }
+.tbm-sheet.tbm-compact .doc-sub-note { font-size: 7.4pt; margin: 1px 0 2px; line-height: 1.15; }
 .tbm-sheet.tbm-compact .tbm-law-note { font-size: 7.4pt; }
-.tbm-sheet.tbm-compact .doc-table { font-size: 7.8pt; line-height: 1.18; }
+.tbm-sheet.tbm-compact .doc-table { font-size: 8pt; line-height: 1.22; }
 .tbm-sheet.tbm-compact .doc-table th,
-.tbm-sheet.tbm-compact .doc-table td { padding: 1.8px 3.5px; }
-.tbm-sheet.tbm-compact .tbm-attend-table td { height: 19px; }
-.tbm-sheet.tbm-compact .tbm-ps-table td { height: 18px; }
-.tbm-sheet.tbm-compact .tbm-edu-table td { height: 17px; }
-.tbm-sheet.tbm-compact .tbm-risk-table td { height: 17px; }
-.tbm-sheet.tbm-compact .tbm-notice-lines { min-height: 26px; padding: 3px 4px; font-size: 8pt; line-height: 1.25; }
+.tbm-sheet.tbm-compact .doc-table td { padding: 2.0px 4px; }
+.tbm-sheet.tbm-compact .tbm-attend-table td { height: 18px; }
+.tbm-sheet.tbm-compact .tbm-ps-table td { height: 17px; }
+.tbm-sheet.tbm-compact .tbm-edu-table td { height: 16px; }
+.tbm-sheet.tbm-compact .tbm-risk-table td { height: 16px; }
+.tbm-sheet.tbm-compact .tbm-notice-lines { min-height: 20px; padding: 2.5px 4px; font-size: 8pt; line-height: 1.22; }
 
-.tbm-sheet.tbm-dense .tbm-title { font-size: 13.5pt; margin: 0 0 2px; }
+.tbm-sheet.tbm-dense .tbm-title { font-size: 15pt; margin: 0 0 2px; }
 .tbm-sheet.tbm-dense .tbm-top-row { margin-bottom: 1.5px; }
-.tbm-sheet.tbm-dense .tbm-meta-lines { font-size: 8pt; line-height: 1.26; padding-top: 0; }
-.tbm-sheet.tbm-dense .approval-table th { height: 16px; font-size: 7.5pt; padding: 1px 2px; }
-.tbm-sheet.tbm-dense .approval-table .appr-sign-cell { height: 27px; }
-.tbm-sheet.tbm-dense .approval-table .appr-sign-cell img { max-height: 24px; }
-.tbm-sheet.tbm-dense .doc-sec-title { font-size: 8.4pt; margin: 2.5px 0 1px; }
-.tbm-sheet.tbm-dense .tbm-sec-head { margin: 2.5px 0 1px; }
-.tbm-sheet.tbm-dense .doc-sub-note { font-size: 7pt; margin: 1px 0 2px; line-height: 1.14; }
-.tbm-sheet.tbm-dense .tbm-law-note { font-size: 7pt; }
-.tbm-sheet.tbm-dense .doc-table { font-size: 7.2pt; line-height: 1.13; }
+.tbm-sheet.tbm-dense .tbm-meta-lines { font-size: 8.2pt; line-height: 1.28; padding-top: 0; }
+.tbm-sheet.tbm-dense .doc-sec-title { font-size: 8.6pt; margin: 2px 0 1px; }
+.tbm-sheet.tbm-dense .tbm-sec-head { margin: 2px 0 1px; }
+.tbm-sheet.tbm-dense .doc-sub-note { font-size: 7.2pt; margin: 1px 0 1.5px; line-height: 1.14; }
+.tbm-sheet.tbm-dense .tbm-law-note { font-size: 7.2pt; }
+.tbm-sheet.tbm-dense .doc-table { font-size: 8pt; line-height: 1.2; }
 .tbm-sheet.tbm-dense .doc-table th,
-.tbm-sheet.tbm-dense .doc-table td { padding: 1.2px 3px; }
+.tbm-sheet.tbm-dense .doc-table td { padding: 1.8px 3.5px; }
 .tbm-sheet.tbm-dense .tbm-edu-table td.tbm-edu-work-cell,
 .tbm-sheet.tbm-dense .tbm-edu-table td.tbm-note-cell,
-.tbm-sheet.tbm-dense .tbm-risk-table td.tbm-note-cell { font-size: 7pt; line-height: 1.12; padding: 1.2px 2.5px; }
+.tbm-sheet.tbm-dense .tbm-risk-table td.tbm-note-cell { font-size: 8pt; line-height: 1.18; padding: 1.6px 3px; }
 .tbm-sheet.tbm-dense .tbm-attend-table td { height: 17px; }
 .tbm-sheet.tbm-dense .tbm-ps-table td { height: 16px; }
 .tbm-sheet.tbm-dense .tbm-edu-table td,
 .tbm-sheet.tbm-dense .tbm-risk-table td { height: auto; }
-.tbm-sheet.tbm-dense .tbm-notice-lines { min-height: 22px; padding: 2px 4px; font-size: 7.4pt; line-height: 1.2; }
+.tbm-sheet.tbm-dense .tbm-notice-lines { min-height: 20px; padding: 2.5px 4px; font-size: 8pt; line-height: 1.24; }
+
+/* TBM 2쪽 이상 분할 전용: 안쪽 여백 1.2mm+·줄간격 1.38 확보, 2쪽 머리부 하단 간격 분리 */
+.tbm-sheet.tbm-split .tbm-title { font-size: 16.5pt; margin: 0 0 6px; }
+.tbm-sheet.tbm-split .tbm-top-row { margin-bottom: 6px; }
+.tbm-sheet.tbm-split .tbm-meta-lines { font-size: 9pt; line-height: 1.48; padding-top: 2px; }
+.tbm-sheet.tbm-split .tbm-cont-meta {
+  display: block;
+  flex: none;
+  font-size: 9pt;
+  line-height: 1.45;
+  margin: 2px 0 12px;
+  padding: 2px 0 5px;
+  border-bottom: 1px solid #cfcfcf;
+}
+.tbm-sheet.tbm-split .doc-sec-title { font-size: 9.5pt; margin: 8px 0 3px; }
+.tbm-sheet.tbm-split .tbm-sec-head { margin: 8px 0 3px; }
+.tbm-sheet.tbm-split .doc-sub-note { font-size: 8pt; margin: 3px 0 5px; line-height: 1.28; }
+.tbm-sheet.tbm-split .tbm-law-note { font-size: 8pt; }
+.tbm-sheet.tbm-split .doc-table { font-size: 8.4pt; line-height: 1.38; }
+.tbm-sheet.tbm-split .doc-table th,
+.tbm-sheet.tbm-split .doc-table td { padding: 4.5px 5px; }
+.tbm-sheet.tbm-split .tbm-edu-table td.tbm-edu-work-cell,
+.tbm-sheet.tbm-split .tbm-edu-table td.tbm-note-cell,
+.tbm-sheet.tbm-split .tbm-risk-table td.tbm-note-cell { line-height: 1.3; padding: 4px 4px; }
+.tbm-sheet.tbm-split .tbm-attend-table td { height: 22px; }
+.tbm-sheet.tbm-split .tbm-ps-table td { height: 21px; }
+.tbm-sheet.tbm-split .tbm-edu-table td,
+.tbm-sheet.tbm-split .tbm-risk-table td { height: auto; }
+.tbm-sheet.tbm-split .tbm-notice-lines { min-height: 36px; padding: 6px 6px; font-size: 8.6pt; line-height: 1.4; }
 
 /* ===== 사진대지 (실사용 예시: 공종명 머리 + 위 4칸 띠 + 큰 사진 2장 세로) ===== */
 .photo-doc-title {
   text-align: center;
   font-size: 18pt;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: 2px;
   margin: 2px 0 6px;
 }
 .photo-trade-head {
   font-size: 9.5pt;
   line-height: 1.3;
-  margin: 0 0 6px 4px;
+  margin: 0 0 9px 4px;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -1797,7 +1867,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   border-collapse: collapse;
   table-layout: fixed;
   font-size: 9.5pt;
-  margin-bottom: 4px;
+  margin-bottom: 0;
 }
 .photo-bar-table th, .photo-bar-table td {
   border: 1px solid #000000;
@@ -1811,17 +1881,24 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
 }
 .photo-big-frame {
   width: 100%;
-  height: 95mm;
+  height: 103mm;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 3.5mm;
+  box-sizing: border-box;
+  border: 1px solid #000000;
+  border-top: none;
   overflow: hidden;
   background: #ffffff;
 }
 .photo-big-frame.is-empty {
-  border: 1px dashed #999999;
+  border: 1px solid #000000;
+  border-top: none;
 }
 .photo-big-frame img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -1872,7 +1949,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   vertical-align: middle;
   padding: 1px 3px;
   line-height: 1.15;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .roster-2col-table th {
   background: #ffffff;
@@ -1982,14 +2060,19 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   font-weight: 600;
 }
 .roster-confirm-edu-cell {
-  height: 12.5mm;
+  height: 20mm;
   text-align: center;
   font-weight: 600;
 }
 .roster-confirm-sig-cell {
-  height: 12.5mm;
+  height: 20mm;
   text-align: center;
-  padding: 1px 4px !important;
+  position: relative;
+  padding: 0 !important;
+  overflow: visible;
+}
+.roster-confirm-sig-cell .appr-sign-wrap {
+  min-height: 20mm;
 }
 .roster-confirm-sig-img {
   max-height: 11mm;
@@ -6025,11 +6108,27 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.13';
-var APP_RELEASE_DATE = '2026-12-10';
+var APP_VERSION = 'v1.14';
+var APP_RELEASE_DATE = '2026-12-11';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
 var APP_CHANGELOG = [
+  {
+    version: 'v1.14',
+    date: '2026-12-11',
+    items: [
+      '안전교육 일지·일일안전점검표·TBM일지 결재칸에 이름이 함께 나오고 그 위에 도장(18mm)·서명(7.7mm)이 겹쳐 찍힙니다.',
+      '결재칸 높이를 알맞게 키우고 PDF·엑셀·한글 모두 같은 크기와 위치로 맞춰 위쪽 직책과 아래쪽 날짜 글자를 가리지 않습니다.',
+      '엑셀·한글의 일일안전점검표·교육일지·TBM일지 결재칸 폭과 표 모양·제목 크기를 PDF와 똑같이 맞춰 도장과 긴 손서명이 옆 칸을 넘지 않습니다.',
+      '내용이 많은 교육일지·TBM일지도 결재칸을 줄이거나 본문을 너무 작게 만들지 않고 행 단위로 깔끔하게 쪽을 나눕니다.',
+      '참석자 명단 교육 실시자 서명란에도 이름 위에 도장(18mm)을 겹쳐 찍고, 여러 줄 표 여백과 쪽 나눔 시 빈 공간·머리부 간격을 다듬었습니다.',
+      '작업계획서 긴 서명 칸 폭 맞춤, 엑셀·한글 공종명 줄바꿈, 긴 교육일지·TBM의 3형식 글자 크기·쪽 나눔 위치·서식 모양을 PDF 기준으로 통일했습니다.',
+      'PDF·엑셀·한글의 낱말 중간 줄바꿈을 없애고, 한글 표 여백·줄 간격, 엑셀 교육일지 사진·글자 크기, TBM 머리부·사진대지·점검표 비율을 하나로 맞췄습니다.',
+      '엑셀 교육일지·사진대지 사진의 가로세로 비율을 원본 그대로 유지하고, 세 출력의 사진 크기·표 상하 여백·머리부 글씨 굵기를 통일했습니다.',
+      '엑셀 기본 교육일지 교육내용 상하 여백, 한글 긴 TBM 표 안쪽 여백, PDF TBM 위험성평가 머리글 칸 폭을 다듬었습니다.',
+      '모바일에서 서명할 때 선이 튀거나 화면이 새로고침되는 현상을 줄였습니다.'
+    ]
+  },
   {
     version: 'v1.13',
     date: '2026-12-10',
@@ -12818,8 +12917,8 @@ function getEffectiveReviewerSignature(cfgOverride, dailyOverride) {
 function getApprovalImage(apprItem, cfgOverride) {
   if (!apprItem) return '';
   var cfg = cfgOverride || getOutputConfig();
-  if (apprItem.useMyStamp && cfg.mySignature) {
-    return cfg.mySignature;
+  if (apprItem.useMyStamp) {
+    return cfg.mySignature || '';
   }
   if (apprItem.stampImage) {
     return apprItem.stampImage;
@@ -13969,7 +14068,7 @@ function renderApprovals() {
           '<input type="text" data-appr-role="' + idx + '" value="' + escHtml(item.role) + '" placeholder="예) 담당, 현장대리인, 소장">' +
         '</div>' +
         '<div class="field" style="margin-bottom:0;">' +
-          '<label>이름 (선택, 도장 없을 때 표시)</label>' +
+          '<label>이름 (선택, 도장과 함께 표시)</label>' +
           '<input type="text" data-appr-name="' + idx + '" value="' + escHtml(item.name || '') + '" placeholder="예) 이호연">' +
         '</div>' +
         '<div class="btn-row" style="justify-content:space-between;">' +
@@ -15495,6 +15594,11 @@ function collectWorkPlanSigUrls() {
   var ocfg = getOutputConfig();
   if (ocfg && ocfg.applySigAuthor && ocfg.mySignature) pushUrl(ocfg.mySignature);
   pushUrl(getEffectiveReviewerSignature());
+  var approvals = (ocfg && Array.isArray(ocfg.approvals)) ? ocfg.approvals : [];
+  approvals.forEach(function(a) {
+    var apprSig = getApprovalImage(a, ocfg);
+    if (apprSig) pushUrl(apprSig);
+  });
   var cards = getOutputActiveCards();
   (cards || []).forEach(function(c) {
     var handMgrSig = c ? getHandSignatureOnly(c.managerSignature) : '';
@@ -15774,7 +15878,7 @@ function runGuardedPhotoRotate(kind, targetId, opts) {
    5. 화면 서명 패드 모달 (PC 마우스 + 모바일 터치)
    ========================================================= */
 
-var sigContext = { mode: null, workerIndex: -1, drawing: false, hasStroke: false };
+var sigContext = { mode: null, workerIndex: -1, drawing: false, activePointerId: null, hasStroke: false };
 var sigCanvas = document.getElementById('sigCanvas');
 var sigCtx = sigCanvas.getContext('2d');
 
@@ -15784,6 +15888,8 @@ function resetSigCanvas() {
   sigCtx.lineWidth = 4.2;
   sigCtx.lineCap = 'round';
   sigCtx.lineJoin = 'round';
+  sigContext.drawing = false;
+  sigContext.activePointerId = null;
   sigContext.hasStroke = false;
 }
 
@@ -15843,44 +15949,77 @@ function openSigModal(mode, targetIndex, titleText) {
 }
 
 function closeSigModal() {
+  sigContext.drawing = false;
+  sigContext.activePointerId = null;
   document.getElementById('sigModal').classList.remove('open');
 }
 
 function getSigPos(evt) {
   var rect = sigCanvas.getBoundingClientRect();
-  var clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-  var clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+  var src = (evt.touches && evt.touches.length > 0) ? evt.touches[0] : evt;
   return {
-    x: (clientX - rect.left) * (sigCanvas.width / rect.width),
-    y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+    x: (src.clientX - rect.left) * (sigCanvas.width / rect.width),
+    y: (src.clientY - rect.top) * (sigCanvas.height / rect.height)
   };
 }
 
+// 첫 손가락(주 입력)만 받아 획을 시작한 포인터만 이어 그림
 function startSigDraw(evt) {
+  if (evt.isPrimary === false) return;
+  if (sigContext.drawing && sigContext.activePointerId !== null && evt.pointerId != null && evt.pointerId !== sigContext.activePointerId) return;
+  if (sigContext.drawing && evt.touches && evt.touches.length > 1) return;
   evt.preventDefault();
+  if (sigCanvas.setPointerCapture && evt.pointerId != null) {
+    try { sigCanvas.setPointerCapture(evt.pointerId); } catch (e) { /* 무시 */ }
+  }
   sigContext.drawing = true;
+  sigContext.activePointerId = (evt.pointerId != null) ? evt.pointerId : null;
   sigContext.hasStroke = true;
   var p = getSigPos(evt);
   sigCtx.beginPath();
   sigCtx.moveTo(p.x, p.y);
+  sigCtx.lineTo(p.x + 0.1, p.y + 0.1);
+  sigCtx.stroke();
 }
 function moveSigDraw(evt) {
   if (!sigContext.drawing) return;
+  if (evt.isPrimary === false) return;
+  if (sigContext.activePointerId !== null && evt.pointerId != null && evt.pointerId !== sigContext.activePointerId) return;
   evt.preventDefault();
   var p = getSigPos(evt);
   sigCtx.lineTo(p.x, p.y);
   sigCtx.stroke();
 }
-function endSigDraw() {
+function endSigDraw(evt) {
+  if (!sigContext.drawing) return;
+  if (evt && evt.isPrimary === false) return;
+  if (evt && sigContext.activePointerId !== null && evt.pointerId != null && evt.pointerId !== sigContext.activePointerId) return;
+  if (sigCanvas.releasePointerCapture && sigContext.activePointerId !== null) {
+    try {
+      if (!sigCanvas.hasPointerCapture || sigCanvas.hasPointerCapture(sigContext.activePointerId)) {
+        sigCanvas.releasePointerCapture(sigContext.activePointerId);
+      }
+    } catch (e) { /* 무시 */ }
+  }
   sigContext.drawing = false;
+  sigContext.activePointerId = null;
 }
 
-sigCanvas.addEventListener('pointerdown', startSigDraw);
-sigCanvas.addEventListener('pointermove', moveSigDraw);
-window.addEventListener('pointerup', endSigDraw);
-sigCanvas.addEventListener('touchstart', startSigDraw, { passive: false });
-sigCanvas.addEventListener('touchmove', moveSigDraw, { passive: false });
-sigCanvas.addEventListener('touchend', endSigDraw);
+// PointerEvent 지원 시 포인터 이벤트만 등록(터치 중복 처리 방지), 미지원 시 마우스·터치 분리
+if (window.PointerEvent) {
+  sigCanvas.addEventListener('pointerdown', startSigDraw);
+  sigCanvas.addEventListener('pointermove', moveSigDraw);
+  window.addEventListener('pointerup', endSigDraw);
+  window.addEventListener('pointercancel', endSigDraw);
+} else {
+  sigCanvas.addEventListener('mousedown', startSigDraw);
+  sigCanvas.addEventListener('mousemove', moveSigDraw);
+  window.addEventListener('mouseup', endSigDraw);
+  sigCanvas.addEventListener('touchstart', startSigDraw, { passive: false });
+  sigCanvas.addEventListener('touchmove', moveSigDraw, { passive: false });
+  sigCanvas.addEventListener('touchend', endSigDraw);
+  sigCanvas.addEventListener('touchcancel', endSigDraw);
+}
 
 function trimAndFitCanvasToPng(srcCanvas, outW, outH) {
   var sw = srcCanvas.width;
@@ -15935,6 +16074,7 @@ var batchSigState = {
   actions: [],
   index: 0,
   drawing: false,
+  activePointerId: null,
   hasStroke: false,
   savedCount: 0,
   skippedCount: 0,
@@ -16143,6 +16283,8 @@ function configureBatchSigCtx() {
 function clearBatchSigCanvas() {
   batchSigCtx.clearRect(0, 0, batchSigCanvas.width, batchSigCanvas.height);
   configureBatchSigCtx();
+  batchSigState.drawing = false;
+  batchSigState.activePointerId = null;
   batchSigState.hasStroke = false;
   var box = document.getElementById('batchSigCanvasBox');
   if (box) box.classList.remove('has-stroke');
@@ -16239,6 +16381,7 @@ function openBatchSignSession(queue) {
   batchSigState.savedCount = 0;
   batchSigState.skippedCount = 0;
   batchSigState.drawing = false;
+  batchSigState.activePointerId = null;
   batchSigState.hasStroke = false;
   document.body.style.overflow = 'hidden';
   document.getElementById('batchSigOverlay').classList.add('open');
@@ -16251,6 +16394,7 @@ function closeBatchSignSession(showSummary) {
   recalcBatchSignCounts();
   batchSigState.open = false;
   batchSigState.drawing = false;
+  batchSigState.activePointerId = null;
   document.getElementById('batchSigOverlay').classList.remove('open');
   document.body.style.overflow = '';
   renderWorkers();
@@ -16346,12 +16490,17 @@ function getBatchSigPos(evt) {
   };
 }
 
+// 첫 손가락(주 입력)만 받아 획을 시작한 포인터만 이어 그림
 function startBatchSigDraw(evt) {
+  if (evt.isPrimary === false) return;
+  if (batchSigState.drawing && batchSigState.activePointerId !== null && evt.pointerId != null && evt.pointerId !== batchSigState.activePointerId) return;
+  if (batchSigState.drawing && evt.touches && evt.touches.length > 1) return;
   evt.preventDefault();
   if (batchSigCanvas.setPointerCapture && evt.pointerId != null) {
     try { batchSigCanvas.setPointerCapture(evt.pointerId); } catch (e) { /* 무시 */ }
   }
   batchSigState.drawing = true;
+  batchSigState.activePointerId = (evt.pointerId != null) ? evt.pointerId : null;
   batchSigState.hasStroke = true;
   document.getElementById('batchSigCanvasBox').classList.add('has-stroke');
   document.getElementById('batchSigMsg').textContent = '';
@@ -16364,14 +16513,27 @@ function startBatchSigDraw(evt) {
 
 function moveBatchSigDraw(evt) {
   if (!batchSigState.drawing) return;
+  if (evt.isPrimary === false) return;
+  if (batchSigState.activePointerId !== null && evt.pointerId != null && evt.pointerId !== batchSigState.activePointerId) return;
   evt.preventDefault();
   var p = getBatchSigPos(evt);
   batchSigCtx.lineTo(p.x, p.y);
   batchSigCtx.stroke();
 }
 
-function endBatchSigDraw() {
+function endBatchSigDraw(evt) {
+  if (!batchSigState.drawing) return;
+  if (evt && evt.isPrimary === false) return;
+  if (evt && batchSigState.activePointerId !== null && evt.pointerId != null && evt.pointerId !== batchSigState.activePointerId) return;
+  if (batchSigCanvas.releasePointerCapture && batchSigState.activePointerId !== null) {
+    try {
+      if (!batchSigCanvas.hasPointerCapture || batchSigCanvas.hasPointerCapture(batchSigState.activePointerId)) {
+        batchSigCanvas.releasePointerCapture(batchSigState.activePointerId);
+      }
+    } catch (e) { /* 무시 */ }
+  }
   batchSigState.drawing = false;
+  batchSigState.activePointerId = null;
 }
 
 if (window.PointerEvent) {
@@ -16386,6 +16548,7 @@ if (window.PointerEvent) {
   batchSigCanvas.addEventListener('touchstart', startBatchSigDraw, { passive: false });
   batchSigCanvas.addEventListener('touchmove', moveBatchSigDraw, { passive: false });
   batchSigCanvas.addEventListener('touchend', endBatchSigDraw);
+  batchSigCanvas.addEventListener('touchcancel', endBatchSigDraw);
 }
 
 var batchResizeTimer = null;
@@ -16403,31 +16566,66 @@ window.addEventListener('orientationchange', handleBatchSigViewportChange);
    6. 공문서 HTML 렌더링 (미리보기 + PDF 인쇄 공용)
    ========================================================= */
 
-function buildApprovalTableHtml() {
-  var ocfg = getOutputConfig();
-  var appr = ocfg.approvals || [
+function getOutputApprovals(ocfg) {
+  var cfg = ocfg || getOutputConfig();
+  if (cfg && Array.isArray(cfg.approvals)) {
+    return cfg.approvals.slice(0, 4);
+  }
+  return [
     { role: '담당', name: '', stampImage: '', useMyStamp: false },
     { role: '현장대리인', name: '', stampImage: '', useMyStamp: true }
   ];
+}
+
+function buildApprovalSignCellContentHtml(apprItem, ocfg, cellWidthMm) {
+  var nameHtml = (apprItem && apprItem.name)
+    ? '<span class="appr-sign-name">' + escHtml(apprItem.name) + '</span>'
+    : '';
+  var imgUrl = sanitizeImageDataUrl(getApprovalImage(apprItem, ocfg), MAX_SIG_DATAURL_BYTES);
+  var overlayHtml = '';
+  if (imgUrl) {
+    var safeSig = resolveWorkPlanExportSig(imgUrl);
+    var spec = getWorkPlanSignSpec(safeSig);
+    if (spec && spec.kind === 'signature' && cellWidthMm > 0) {
+      var maxSigW = Math.max(10, cellWidthMm - 1.5);
+      if (spec.widthMm > maxSigW && spec.ratio > 0) {
+        var fitH = Math.max(2.0, maxSigW / spec.ratio);
+        overlayHtml = buildSafeImgHtml(safeSig, {
+          className: 'wp-stamp-overlay wp-stamp-overlay--sig',
+          style: 'height:' + fitH.toFixed(2) + 'mm;',
+          alt: '결재 도장/서명',
+          directSrc: true,
+          maxBytes: MAX_SIG_DATAURL_BYTES
+        });
+      } else {
+        overlayHtml = buildWorkPlanOverlayImgHtml(imgUrl, '결재 도장/서명');
+      }
+    } else {
+      overlayHtml = buildWorkPlanOverlayImgHtml(imgUrl, '결재 도장/서명');
+    }
+  }
+  return '<div class="appr-sign-wrap">' + nameHtml + overlayHtml + '</div>';
+}
+
+function buildApprovalTableHtml() {
+  var ocfg = getOutputConfig();
+  var appr = getOutputApprovals(ocfg);
+  if (appr.length === 0) return '';
+  var cellW = 19.5;
+  var tblW = (6.5 + appr.length * cellW).toFixed(1);
   var ths = '';
   var tds = '';
   appr.forEach(function(a) {
     ths += '<th class="appr-col">' + escHtml(a.role || '결재') + '</th>';
-    var imgUrl = sanitizeImageDataUrl(getApprovalImage(a, ocfg), MAX_SIG_DATAURL_BYTES);
-    var content = '';
-    if (imgUrl) {
-      content = buildSafeImgHtml(imgUrl, { alt: '결재 도장/서명', directSrc: true, maxBytes: MAX_SIG_DATAURL_BYTES });
-    } else if (a.name) {
-      content = '<span>' + escHtml(a.name) + '</span>';
-    }
-    tds += '<td class="appr-sign-cell">' + content + '</td>';
+    tds += '<td class="appr-sign-cell">' + buildApprovalSignCellContentHtml(a, ocfg, cellW) + '</td>';
   });
-  return '<table class="approval-table"><tr><th rowspan="2" class="appr-label">결<br>재</th>' + ths + '</tr><tr>' + tds + '</tr></table>';
+  return '<table class="approval-table" style="width:' + tblW + 'mm;"><tr><th rowspan="2" class="appr-label">결<br>재</th>' + ths + '</tr><tr>' + tds + '</tr></table>';
 }
 
 var WP_STAMP_HEIGHT_MM = 18.0;
 var WP_SIG_HEIGHT_MM = 7.7;
 var WP_SIG_ASPECT_THRESHOLD = 1.65;
+var APPR_STAMP_V_RATIO = 0.50;
 
 function getWorkPlanSignSpec(sigDataUrl) {
   var safeSig = sanitizeImageDataUrl(sigDataUrl, MAX_SIG_DATAURL_BYTES);
@@ -16458,14 +16656,20 @@ function getHandSignatureOnly(sigDataUrl) {
   return safeSig;
 }
 
-function buildWorkPlanOverlayImgHtml(sigDataUrl, altText) {
+function buildWorkPlanOverlayImgHtml(sigDataUrl, altText, maxWidthMm) {
   var safeSig = resolveWorkPlanExportSig(sigDataUrl);
   if (!safeSig) return '';
   var spec = getWorkPlanSignSpec(safeSig);
   var kindCls = (spec && spec.kind === 'signature') ? 'wp-stamp-overlay--sig' : 'wp-stamp-overlay--stamp';
+  var styleStr = '';
+  if (spec && spec.kind === 'signature' && maxWidthMm > 0 && spec.widthMm > maxWidthMm && spec.ratio > 0) {
+    var clampedH = Math.round((maxWidthMm / spec.ratio) * 100) / 100;
+    styleStr = 'width:' + (Math.round(maxWidthMm * 100) / 100) + 'mm;height:' + clampedH + 'mm;';
+  }
   return buildSafeImgHtml(safeSig, {
     className: 'wp-stamp-overlay ' + kindCls,
     alt: altText || '서명',
+    style: styleStr,
     directSrc: true,
     maxBytes: MAX_SIG_DATAURL_BYTES
   });
@@ -16476,7 +16680,7 @@ function buildWorkPlanSignHtml(name, sigDataUrl, altText) {
     '<span>' + escHtml(name || '') + '</span>' +
     '<span class="wp-sign-wrap">' +
       '<span class="wp-sign-tag">(서명 또는 인)</span>' +
-      buildWorkPlanOverlayImgHtml(sigDataUrl, altText) +
+      buildWorkPlanOverlayImgHtml(sigDataUrl, altText, 22.0) +
     '</span>' +
   '</div>';
 }
@@ -16683,7 +16887,7 @@ function buildWorkPlanPagesHtml() {
                   '<span>' + escHtml(mgr) + '</span>' +
                   '<span class="wp-sign-wrap">' +
                     '<span class="wp-sign-tag">(서명 또는 인)</span>' +
-                    buildWorkPlanOverlayImgHtml(mgrSig, '작업책임자 서명') +
+                    buildWorkPlanOverlayImgHtml(mgrSig, '작업책임자 서명', 20.5) +
                   '</span>' +
                 '</div>' +
               '</div>' +
@@ -16772,6 +16976,69 @@ function formatZeroDash(n) {
   return n > 0 ? String(n) : '-';
 }
 
+function getEduCardContentText(c) {
+  var contentText = (c && c.eduContent ? c.eduContent : '').trim();
+  if (!contentText && c) {
+    var cardRows = (state.daily.eduRows || []).filter(function(r) {
+      return r.cardId === c.id && (r.content || '').trim();
+    });
+    contentText = cardRows.map(function(r, i) { return (i + 1) + '. ' + r.content.trim(); }).join('\n');
+  }
+  return contentText;
+}
+
+function splitTextByVisualLineBudget(text, cpl, firstBudget, nextBudget) {
+  var lines = String(text || '').split(/\r?\n/);
+  var chunks = [];
+  var cur = [];
+  var curUsed = 0;
+  var budget = firstBudget;
+  for (var i = 0; i < lines.length; i++) {
+    var ln = lines[i];
+    var need = Math.max(1, estimateWrappedVisualLines(ln, cpl));
+    if (cur.length > 0 && curUsed + need > budget) {
+      chunks.push(cur.join('\n'));
+      cur = [ln];
+      curUsed = need;
+      budget = nextBudget;
+    } else {
+      cur.push(ln);
+      curUsed += need;
+    }
+  }
+  if (cur.length > 0 || chunks.length === 0) {
+    chunks.push(cur.join('\n'));
+  }
+  return chunks;
+}
+
+function planEduCardPages(c) {
+  var contentText = getEduCardContentText(c);
+  var estLinesRelaxed = estimateWrappedVisualLines(contentText, 34);
+  var estLinesNormal = estimateWrappedVisualLines(contentText, 36);
+  var estLinesMd = estimateWrappedVisualLines(contentText, 38);
+  var estLinesLg = estimateWrappedVisualLines(contentText, 40);
+  var estLinesXl = estimateWrappedVisualLines(contentText, 41);
+  if (!contentText || estLinesRelaxed <= 11) {
+    return { contentCls: 'edu-content-cell edu-content-relaxed', sheetDensityCls: '', pages: [contentText] };
+  }
+  if (estLinesNormal <= 14) {
+    return { contentCls: 'edu-content-cell', sheetDensityCls: ' is-normal-edu', pages: [contentText] };
+  }
+  if (estLinesMd <= 18) {
+    return { contentCls: 'edu-content-cell edu-content-md', sheetDensityCls: ' is-dense-edu', pages: [contentText] };
+  }
+  if (estLinesLg <= 22) {
+    return { contentCls: 'edu-content-cell edu-content-lg', sheetDensityCls: ' is-very-dense-edu', pages: [contentText] };
+  }
+  if (estLinesXl <= 28) {
+    return { contentCls: 'edu-content-cell edu-content-xl', sheetDensityCls: ' is-max-dense-edu', pages: [contentText] };
+  }
+  // 8pt로 1장에 안 들어가면 억지로 줄이지 않고 줄(행) 단위로 깔끔하게 쪽 분할 (1쪽·2쪽 최대한 채워 빈 공간 최소화)
+  var chunks = splitTextByVisualLineBudget(contentText, 40, 28, 55);
+  return { contentCls: 'edu-content-cell edu-content-lg', sheetDensityCls: ' is-ultra-dense-edu', pages: chunks };
+}
+
 function buildEduPagesHtml() {
   var ocfg = getOutputConfig();
   var siteName = ocfg.siteName || '';
@@ -16798,43 +17065,15 @@ function buildEduPagesHtml() {
     var durationText = (c.eduDuration || '').trim() || reqInfo.defaultText;
     var topicText = (c.eduTopic || '').trim() || buildLawEduTopic(eduType, c.eduSpecialNo);
 
-    var contentText = (c.eduContent || '').trim();
-    if (!contentText) {
-      var cardRows = (state.daily.eduRows || []).filter(function(r) {
-        return r.cardId === c.id && (r.content || '').trim();
-      });
-      contentText = cardRows.map(function(r, i) { return (i + 1) + '. ' + r.content.trim(); }).join('\n');
-    }
-
     var topicCls = 'edu-topic-cell';
     if (topicText.length > 42) topicCls += ' edu-topic-xs';
     else if (topicText.length > 20) topicCls += ' edu-topic-sm';
 
-    var contentCls = 'edu-content-cell';
-    var sheetDensityCls = '';
-    // 교육내용 칸 폭(표의 약 86%, ~163mm) 기준으로 실제 줄 수를 산정해 아래 빈 여백을 글자·행 높이로 채움(최소 7pt 유지)
-    var estLinesRelaxed = estimateWrappedVisualLines(contentText, 41);
-    var estLinesNormal = estimateWrappedVisualLines(contentText, 44);
-    var estLinesMd = estimateWrappedVisualLines(contentText, 48);
-    var estLinesLg = estimateWrappedVisualLines(contentText, 52);
-    var estLinesXl = estimateWrappedVisualLines(contentText, 57);
-    if (!contentText || estLinesRelaxed <= 11) {
-      contentCls += ' edu-content-relaxed';
-    } else if (estLinesNormal <= 15) {
-      sheetDensityCls = ' is-normal-edu';
-    } else if (estLinesMd <= 19) {
-      contentCls += ' edu-content-md';
-      sheetDensityCls = ' is-dense-edu';
-    } else if (estLinesLg <= 24) {
-      contentCls += ' edu-content-lg';
-      sheetDensityCls = ' is-very-dense-edu';
-    } else if (estLinesXl <= 31) {
-      contentCls += ' edu-content-xl';
-      sheetDensityCls = ' is-ultra-dense-edu';
-    } else {
-      contentCls += ' edu-content-xxl';
-      sheetDensityCls = ' is-max-dense-edu';
-    }
+    var eduPlan = planEduCardPages(c);
+    var contentCls = eduPlan.contentCls;
+    var sheetDensityCls = eduPlan.sheetDensityCls;
+    var contentPages = eduPlan.pages;
+    var eduPageCount = contentPages.length;
 
     var tradeVisualW = calcRosterVisualWidth(tradeLabel);
     var tradeCellCls = 'edu-trade-big';
@@ -16849,128 +17088,159 @@ function buildEduPagesHtml() {
     }
 
     var photoUrl = (c.eduPhoto && c.eduPhoto.dataUrl) ? sanitizeImageDataUrl(c.eduPhoto.dataUrl, MAX_PHOTO_DATAURL_BYTES) : '';
-    var appr = ocfg.approvals || [
-      { role: '담당', name: '', stampImage: '', useMyStamp: false },
-      { role: '현장대리인', name: '', stampImage: '', useMyStamp: true }
-    ];
-    var apprInnerCols = '';
-    var apprInnerCells = '';
-    appr.forEach(function(a) {
-      apprInnerCols += '<th style="border-top:none;border-bottom:1px solid #000;border-right:1px solid #000;height:22px;font-size:8.5pt;background:#fff;">' + escHtml(a.role || '결재') + '</th>';
-      var imgUrl = sanitizeImageDataUrl(getApprovalImage(a, ocfg), MAX_SIG_DATAURL_BYTES);
-      var cellVal = imgUrl
-        ? buildSafeImgHtml(imgUrl, { style: 'max-height:42px;max-width:60px;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto;', alt: '결재', directSrc: true, maxBytes: MAX_SIG_DATAURL_BYTES })
-        : (a.name ? '<span>' + escHtml(a.name) + '</span>' : '');
-      apprInnerCells += '<td style="border-bottom:none;border-right:1px solid #000;height:46px;text-align:center;vertical-align:middle;padding:2px;">' + cellVal + '</td>';
-    });
-    var apprEmbedTable = '<table style="width:100%;height:100%;border-collapse:collapse;table-layout:fixed;">' +
-      '<tr><th rowspan="2" style="width:28px;border:none;border-right:1px solid #000;text-align:center;font-size:9pt;background:#fff;">결재</th>' + apprInnerCols + '</tr>' +
-      '<tr>' + apprInnerCells + '</tr>' +
-    '</table>';
+    var appr = getOutputApprovals(ocfg);
+    var eduCellWidthMm = appr.length > 0 ? (91.4 / appr.length) : 0;
+    var topHeadRowHtml = '';
+    if (appr.length > 0) {
+      var apprInnerCols = '';
+      var apprInnerCells = '';
+      appr.forEach(function(a, aIdx) {
+        var rightBorder = (aIdx < appr.length - 1) ? '1px solid #000' : 'none';
+        apprInnerCols += '<th style="border:none;border-bottom:1px solid #000;border-right:' + rightBorder + ';height:22px;font-size:8.5pt;background:#fff;word-break:break-word;overflow-wrap:anywhere;">' + escHtml(a.role || '결재') + '</th>';
+        apprInnerCells += '<td class="appr-sign-cell" style="border:none;border-right:' + rightBorder + ';height:74px;text-align:center;vertical-align:middle;padding:0;position:relative;overflow:visible;">' + buildApprovalSignCellContentHtml(a, ocfg, eduCellWidthMm) + '</td>';
+      });
+      var apprEmbedTable = '<table style="width:100%;border-collapse:collapse;table-layout:fixed;overflow:visible;">' +
+        '<tr><th rowspan="2" style="width:28px;border:none;border-right:1px solid #000;text-align:center;font-size:9pt;background:#fff;">결재</th>' + apprInnerCols + '</tr>' +
+        '<tr>' + apprInnerCells + '</tr>' +
+      '</table>';
+      topHeadRowHtml =
+        '<td colspan="4" class="' + eduTypeListCls + '">' +
+          '<span class="edu-type-item' + (isType1 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType1 ? '■' : '□') + '</span> 1. ' + escHtml(eduHead.label1) + '</span>' +
+          '<span class="edu-type-item' + (isType2 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType2 ? '■' : '□') + '</span> 2. ' + escHtml(eduHead.label2) + '</span>' +
+          '<span class="edu-type-item' + (isType3 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType3 ? '■' : '□') + '</span> 3. ' + escHtml(eduHead.label3) + '</span>' +
+        '</td>' +
+        '<td colspan="4" style="padding:0;vertical-align:top;overflow:visible;">' + apprEmbedTable + '</td>';
+    } else {
+      topHeadRowHtml =
+        '<td colspan="8" class="' + eduTypeListCls + '">' +
+          '<span class="edu-type-item' + (isType1 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType1 ? '■' : '□') + '</span> 1. ' + escHtml(eduHead.label1) + '</span>' +
+          '<span class="edu-type-item' + (isType2 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType2 ? '■' : '□') + '</span> 2. ' + escHtml(eduHead.label2) + '</span>' +
+          '<span class="edu-type-item' + (isType3 ? ' is-selected' : '') + '"><span class="edu-type-mark">' + (isType3 ? '■' : '□') + '</span> 3. ' + escHtml(eduHead.label3) + '</span>' +
+        '</td>';
+    }
 
-    html += '<div class="doc-sheet sheet-daily edu-sheet' + sheetDensityCls + '" data-doc="edu">' +
-      '<div class="edu-doc-title">안전교육 일지 (공정별)</div>' +
-      '<div class="edu-outer-box">' +
-        '<table class="edu-main-table">' +
-          '<colgroup>' +
-            '<col style="width:9%;">' +
-            '<col style="width:16%;">' +
-            '<col style="width:13%;">' +
-            '<col style="width:10%;">' +
-            '<col style="width:9%;">' +
-            '<col style="width:17%;">' +
-            '<col style="width:12%;">' +
-            '<col style="width:14%;">' +
-          '</colgroup>' +
-          '<tr>' +
-            '<td colspan="4" class="' + eduTypeListCls + '">' +
-              '<span class="edu-type-item' + (isType1 ? ' is-selected' : '') + '">' +
-                '<span class="edu-type-mark">' + (isType1 ? '■' : '□') + '</span> 1. ' +
-                escHtml(eduHead.label1) +
-              '</span>' +
-              '<span class="edu-type-item' + (isType2 ? ' is-selected' : '') + '">' +
-                '<span class="edu-type-mark">' + (isType2 ? '■' : '□') + '</span> 2. ' +
-                escHtml(eduHead.label2) +
-              '</span>' +
-              '<span class="edu-type-item' + (isType3 ? ' is-selected' : '') + '">' +
-                '<span class="edu-type-mark">' + (isType3 ? '■' : '□') + '</span> 3. ' +
-                escHtml(eduHead.label3) +
-              '</span>' +
-            '</td>' +
-            '<td colspan="4" style="padding:0;vertical-align:top;">' + apprEmbedTable + '</td>' +
-          '</tr>' +
-          '<tr style="height:28px;">' +
-            '<td class="edu-lbl">현장명</td>' +
-            '<td colspan="3">' + escHtml(siteName) + '</td>' +
-            '<td class="edu-lbl">일자</td>' +
-            '<td style="text-align:center;white-space:nowrap;" colspan="1">' + escHtml(dateKor) + '</td>' +
-            '<td class="edu-lbl">교육시간</td>' +
-            '<td style="text-align:center;white-space:nowrap;">' + escHtml(durationText) + '</td>' +
-          '</tr>' +
-          '<tr>' +
-            '<td class="edu-lbl">교육<br>사진</td>' +
-            '<td colspan="7" style="padding:0;">' +
-              '<div class="edu-photo-box">' +
-                (photoUrl
-                  ? buildSafeImgHtml(photoUrl, { alt: '공정별 교육사진', directSrc: true, maxBytes: MAX_PHOTO_DATAURL_BYTES })
-                  : '<span style="color:#888;font-size:9.5pt;">(교육사진 미첨부 · 2단계 공종 카드 또는 6단계에서 첨부)</span>') +
-              '</div>' +
-            '</td>' +
-          '</tr>' +
-          '<tr style="height:24px;">' +
-            '<td rowspan="4" class="edu-lbl">교육<br>인원</td>' +
-            '<td colspan="2" class="edu-lbl">구분</td>' +
-            '<td colspan="2" class="edu-lbl">계</td>' +
-            '<td class="edu-lbl">남</td>' +
-            '<td class="edu-lbl">여</td>' +
-            '<td class="edu-lbl">교육대상공종</td>' +
-          '</tr>' +
-          '<tr style="height:24px;text-align:center;">' +
-            '<td colspan="2">교육대상 근로자수</td>' +
-            '<td colspan="2">' + formatZeroDash(st.total) + '</td>' +
-            '<td>' + formatZeroDash(st.totalM) + '</td>' +
-            '<td>' + formatZeroDash(st.totalF) + '</td>' +
-            '<td rowspan="3" class="' + tradeCellCls + '">' + tradeCellHtml + '</td>' +
-          '</tr>' +
-          '<tr style="height:24px;text-align:center;">' +
-            '<td colspan="2">교육실시 근로자수</td>' +
-            '<td colspan="2">' + formatZeroDash(st.att) + '</td>' +
-            '<td>' + formatZeroDash(st.attM) + '</td>' +
-            '<td>' + formatZeroDash(st.attF) + '</td>' +
-          '</tr>' +
-          '<tr style="height:24px;text-align:center;">' +
-            '<td colspan="2">교육미실시 근로자수</td>' +
-            '<td colspan="2">' + formatZeroDash(st.abs) + '</td>' +
-            '<td>' + formatZeroDash(st.absM) + '</td>' +
-            '<td>' + formatZeroDash(st.absF) + '</td>' +
-          '</tr>' +
-          '<tr style="height:24px;">' +
-            '<td rowspan="2" class="edu-lbl">교육<br>내용</td>' +
-            '<td class="edu-lbl">교육주제</td>' +
-            '<td colspan="5" class="edu-lbl">교육내용</td>' +
-            '<td class="edu-lbl">교육방법</td>' +
-          '</tr>' +
-          '<tr>' +
-            '<td class="' + topicCls + '">' + nl2br(topicText) + '</td>' +
-            '<td colspan="5" class="' + contentCls + '">' + (contentText ? nl2br(contentText) : '&nbsp;') + '</td>' +
-            '<td style="text-align:center;">' + escHtml(c.eduMethod || '강의식') + '</td>' +
-          '</tr>' +
-          '<tr style="height:24px;">' +
-            '<td rowspan="2" class="edu-lbl">강사<br>및<br>장소</td>' +
-            '<td class="edu-lbl">직위(직책)</td>' +
-            '<td colspan="2" class="edu-lbl">성명</td>' +
-            '<td colspan="2" class="edu-lbl">교육장소</td>' +
-            '<td colspan="2" class="edu-lbl">비고</td>' +
-          '</tr>' +
-          '<tr style="height:26px;text-align:center;">' +
-            '<td>' + escHtml(instTitle) + '</td>' +
-            '<td colspan="2">' + escHtml(instName) + '</td>' +
-            '<td colspan="2">' + escHtml(eduPlace) + '</td>' +
-            '<td colspan="2">' + escHtml(c.eduNote || '') + '</td>' +
-          '</tr>' +
-        '</table>' +
-      '</div>' +
-    '</div>';
+    var colgroupHtml =
+      '<colgroup>' +
+        '<col style="width:9%;"><col style="width:16%;"><col style="width:13%;"><col style="width:10%;">' +
+        '<col style="width:9%;"><col style="width:17%;"><col style="width:12%;"><col style="width:14%;">' +
+      '</colgroup>';
+    var instRowsHtml =
+      '<tr style="height:24px;">' +
+        '<td rowspan="2" class="edu-lbl">강사<br>및<br>장소</td>' +
+        '<td class="edu-lbl">직위(직책)</td>' +
+        '<td colspan="2" class="edu-lbl">성명</td>' +
+        '<td colspan="2" class="edu-lbl">교육장소</td>' +
+        '<td colspan="2" class="edu-lbl">비고</td>' +
+      '</tr>' +
+      '<tr style="height:26px;text-align:center;">' +
+        '<td>' + escHtml(instTitle) + '</td>' +
+        '<td colspan="2">' + escHtml(instName) + '</td>' +
+        '<td colspan="2">' + escHtml(eduPlace) + '</td>' +
+        '<td colspan="2">' + escHtml(c.eduNote || '') + '</td>' +
+      '</tr>';
+
+    for (var epIdx = 0; epIdx < eduPageCount; epIdx++) {
+      var pageTitleSuffix = eduPageCount > 1 ? (' (' + (epIdx + 1) + '/' + eduPageCount + ')') : '';
+      var pageContent = contentPages[epIdx] || '';
+      var isLastEduPage = (epIdx === eduPageCount - 1);
+      if (epIdx === 0) {
+        html += '<div class="doc-sheet sheet-daily edu-sheet' + sheetDensityCls + '" data-doc="edu">' +
+          '<div class="edu-doc-title">안전교육 일지 (공정별)' + pageTitleSuffix + '</div>' +
+          '<div class="edu-outer-box">' +
+            '<table class="edu-main-table">' +
+              colgroupHtml +
+              '<tr>' + topHeadRowHtml + '</tr>' +
+              '<tr style="height:28px;">' +
+                '<td class="edu-lbl">현장명</td>' +
+                '<td colspan="3">' + escHtml(siteName) + '</td>' +
+                '<td class="edu-lbl">일자</td>' +
+                '<td style="text-align:center;white-space:nowrap;" colspan="1">' + escHtml(dateKor) + '</td>' +
+                '<td class="edu-lbl">교육시간</td>' +
+                '<td style="text-align:center;white-space:nowrap;">' + escHtml(durationText) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="edu-lbl">교육<br>사진</td>' +
+                '<td colspan="7" style="padding:0;">' +
+                  '<div class="edu-photo-box">' +
+                    (photoUrl
+                      ? buildSafeImgHtml(photoUrl, { alt: '공정별 교육사진', directSrc: true, maxBytes: MAX_PHOTO_DATAURL_BYTES })
+                      : '<span style="color:#888;font-size:9.5pt;">(교육사진 미첨부 · 2단계 공종 카드 또는 6단계에서 첨부)</span>') +
+                  '</div>' +
+                '</td>' +
+              '</tr>' +
+              '<tr style="height:24px;">' +
+                '<td rowspan="4" class="edu-lbl">교육<br>인원</td>' +
+                '<td colspan="2" class="edu-lbl">구분</td>' +
+                '<td colspan="2" class="edu-lbl">계</td>' +
+                '<td class="edu-lbl">남</td>' +
+                '<td class="edu-lbl">여</td>' +
+                '<td class="edu-lbl">교육대상공종</td>' +
+              '</tr>' +
+              '<tr style="height:24px;text-align:center;">' +
+                '<td colspan="2">교육대상 근로자수</td>' +
+                '<td colspan="2">' + formatZeroDash(st.total) + '</td>' +
+                '<td>' + formatZeroDash(st.totalM) + '</td>' +
+                '<td>' + formatZeroDash(st.totalF) + '</td>' +
+                '<td rowspan="3" class="' + tradeCellCls + '">' + tradeCellHtml + '</td>' +
+              '</tr>' +
+              '<tr style="height:24px;text-align:center;">' +
+                '<td colspan="2">교육실시 근로자수</td>' +
+                '<td colspan="2">' + formatZeroDash(st.att) + '</td>' +
+                '<td>' + formatZeroDash(st.attM) + '</td>' +
+                '<td>' + formatZeroDash(st.attF) + '</td>' +
+              '</tr>' +
+              '<tr style="height:24px;text-align:center;">' +
+                '<td colspan="2">교육미실시 근로자수</td>' +
+                '<td colspan="2">' + formatZeroDash(st.abs) + '</td>' +
+                '<td>' + formatZeroDash(st.absM) + '</td>' +
+                '<td>' + formatZeroDash(st.absF) + '</td>' +
+              '</tr>' +
+              '<tr style="height:24px;">' +
+                '<td rowspan="2" class="edu-lbl">교육<br>내용</td>' +
+                '<td class="edu-lbl">교육주제</td>' +
+                '<td colspan="5" class="edu-lbl">교육내용</td>' +
+                '<td class="edu-lbl">교육방법</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="' + topicCls + '">' + nl2br(topicText) + '</td>' +
+                '<td colspan="5" class="' + contentCls + '"' + (eduPageCount > 1 ? ' style="min-height:auto;"' : '') + '>' + (pageContent ? nl2br(pageContent) : '&nbsp;') + '</td>' +
+                '<td style="text-align:center;">' + escHtml(c.eduMethod || '강의식') + '</td>' +
+              '</tr>' +
+              (isLastEduPage ? instRowsHtml : '') +
+            '</table>' +
+          '</div>' +
+        '</div>';
+      } else {
+        html += '<div class="doc-sheet sheet-daily edu-sheet' + sheetDensityCls + '" data-doc="edu">' +
+          '<div class="edu-doc-title">안전교육 일지 (공정별)' + pageTitleSuffix + '</div>' +
+          '<div class="edu-outer-box">' +
+            '<table class="edu-main-table">' +
+              colgroupHtml +
+              '<tr style="height:24px;">' +
+                '<td class="edu-lbl">현장명</td>' +
+                '<td colspan="3">' + escHtml(siteName) + '</td>' +
+                '<td class="edu-lbl">일자</td>' +
+                '<td style="text-align:center;white-space:nowrap;">' + escHtml(dateKor) + '</td>' +
+                '<td class="edu-lbl">대상공종</td>' +
+                '<td style="text-align:center;">' + escHtml(tradeLabel) + '</td>' +
+              '</tr>' +
+              '<tr style="height:24px;">' +
+                '<td rowspan="2" class="edu-lbl">교육<br>내용<br>(계속)</td>' +
+                '<td class="edu-lbl">교육주제</td>' +
+                '<td colspan="5" class="edu-lbl">교육내용 (계속)</td>' +
+                '<td class="edu-lbl">교육방법</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td class="' + topicCls + '">' + nl2br(topicText) + '</td>' +
+                '<td colspan="5" class="' + contentCls + '" style="min-height:auto;">' + (pageContent ? nl2br(pageContent) : '&nbsp;') + '</td>' +
+                '<td style="text-align:center;">' + escHtml(c.eduMethod || '강의식') + '</td>' +
+              '</tr>' +
+              (isLastEduPage ? instRowsHtml : '') +
+            '</table>' +
+          '</div>' +
+        '</div>';
+      }
+    }
   });
 
   return html;
@@ -17009,14 +17279,15 @@ function buildChecklistPageHtml() {
     var noteStyle = c.status === '해당없음' ? 'text-align:center;color:#333;' : '';
     return '<tr>' +
       catTd +
-      '<td>- ' + escHtml(item.text) + '</td>' +
+      '<td class="chk-item-cell">- ' + escHtml(item.text) + '</td>' +
       '<td style="text-align:center;font-weight:700;font-size:10pt;">' + okCell + '</td>' +
       '<td style="text-align:center;font-weight:700;font-size:10pt;">' + badCell + '</td>' +
       '<td style="' + noteStyle + '">' + escHtml(noteOut) + '</td>' +
     '</tr>';
   }).join('');
 
-  return '<div class="doc-sheet sheet-daily" data-doc="check">' +
+  var chkNoApprCls = getOutputApprovals(getOutputConfig()).length === 0 ? ' chk-no-appr' : '';
+  return '<div class="doc-sheet sheet-daily' + chkNoApprCls + '" data-doc="check">' +
     '<div class="doc-header-row" style="margin-bottom:4px;align-items:center;">' +
       '<div style="flex:1;text-align:center;"><div class="doc-main-title" style="font-size:18pt;letter-spacing:5px;">일 일 안 전 점 검 표</div></div>' +
       buildApprovalTableHtml() +
@@ -17159,33 +17430,198 @@ function fitTbmPdfWorkCell(workText, isMerged, content1, content2) {
   };
 }
 
+// 엑셀(XLSX)·한글(HWPX) 공용 한글 어절 줄바꿈 전처리기 (작업계획서 제외)
+// - 띄어쓰기·쉼표·괄호·가운뎃점 등 안전한 경계에서만 줄을 나누어 낱말·숫자 중간 끊김과 한 글자 줄바꿈 방지
+function splitOversizedKoreanToken(tok, maxUnits) {
+  if (calcRosterVisualWidth(tok) <= maxUnits) return [tok];
+  var pieces = [];
+  var cur = '';
+  for (var i = 0; i < tok.length; i++) {
+    var ch = tok.charAt(i);
+    var nextCh = i + 1 < tok.length ? tok.charAt(i + 1) : '';
+    if (ch === '(' || ch === '[') {
+      if (cur && cur.charAt(cur.length - 1) !== '(' && cur.charAt(cur.length - 1) !== '[') {
+        pieces.push(cur);
+        cur = '';
+      }
+      cur += ch;
+      continue;
+    }
+    cur += ch;
+    if (ch === '·' || ch === '/' || ch === ',' || ch === '→' || ch === '·') {
+      if (nextCh && !/^[\)\]·\/,\.~]$/.test(nextCh)) {
+        pieces.push(cur);
+        cur = '';
+      }
+    } else if (ch === ')' || ch === ']') {
+      if (nextCh && !/^[\)\]·\/,\.~]$/.test(nextCh)) {
+        pieces.push(cur);
+        cur = '';
+      }
+    }
+  }
+  if (cur) pieces.push(cur);
+  // 2차 병합: 닫는 기호 단독 조각 방지 및 maxUnits 안에 들어가는 인접 조각 결합
+  var merged = [];
+  for (var k = 0; k < pieces.length; k++) {
+    var p = pieces[k];
+    if (merged.length > 0 && /^[\)\]·\/,\.~]+$/.test(p)) {
+      merged[merged.length - 1] += p;
+    } else if (merged.length > 0 && calcRosterVisualWidth(merged[merged.length - 1] + p) <= maxUnits) {
+      merged[merged.length - 1] += p;
+    } else {
+      merged.push(p);
+    }
+  }
+  return merged.length > 0 ? merged : [tok];
+}
+
+function wrapKoreanExcelParagraph(para, maxUnits, opts) {
+  var s = String(para == null ? '' : para).replace(/[ \t]+/g, ' ').trim();
+  if (!s) return '';
+  var lim = Math.max(4, Number(maxUnits) || 20);
+  if (calcRosterVisualWidth(s) <= lim) return s;
+
+  // 쉼표 우선 모드 (작업공종 · 사진대지 공종명 등 공종 나열용)
+  if (opts && opts.commaFirst && s.indexOf(',') !== -1) {
+    var rawItems = s.split(/,\s*/);
+    var cLines = [];
+    var cCur = '';
+    for (var ci = 0; ci < rawItems.length; ci++) {
+      var item = rawItems[ci].trim();
+      if (!item) continue;
+      var suffix = (ci < rawItems.length - 1) ? ',' : '';
+      var piece = item + suffix;
+      if (!cCur) {
+        if (calcRosterVisualWidth(piece) > lim) {
+          var subWrapped = wrapKoreanExcelParagraph(piece, lim, null).split('\n');
+          for (var sw = 0; sw < subWrapped.length - 1; sw++) cLines.push(subWrapped[sw]);
+          cCur = subWrapped[subWrapped.length - 1];
+        } else {
+          cCur = piece;
+        }
+      } else {
+        var cand = cCur + ' ' + piece;
+        if (calcRosterVisualWidth(cand) <= lim) {
+          cCur = cand;
+        } else {
+          cLines.push(cCur);
+          if (calcRosterVisualWidth(piece) > lim) {
+            var subW2 = wrapKoreanExcelParagraph(piece, lim, null).split('\n');
+            for (var sw2 = 0; sw2 < subW2.length - 1; sw2++) cLines.push(subW2[sw2]);
+            cCur = subW2[subW2.length - 1];
+          } else {
+            cCur = piece;
+          }
+        }
+      }
+    }
+    if (cCur) cLines.push(cCur);
+    return cLines.join('\n');
+  }
+
+  var words = s.split(' ').filter(Boolean);
+  var tokens = [];
+  for (var wi = 0; wi < words.length; wi++) {
+    var wd = words[wi];
+    if (calcRosterVisualWidth(wd) > lim) {
+      var subs = splitOversizedKoreanToken(wd, lim);
+      for (var si = 0; si < subs.length; si++) {
+        tokens.push({ text: subs[si], joinSpace: si === 0 && wi > 0 });
+      }
+    } else {
+      tokens.push({ text: wd, joinSpace: wi > 0 });
+    }
+  }
+
+  var lineToks = [];
+  var curToks = [];
+  var curW = 0;
+  for (var ti = 0; ti < tokens.length; ti++) {
+    var tk = tokens[ti];
+    var tw = calcRosterVisualWidth(tk.text);
+    if (curToks.length === 0) {
+      curToks.push(tk);
+      curW = tw;
+    } else {
+      var spW = tk.joinSpace ? 0.55 : 0;
+      if (curW + spW + tw <= lim) {
+        curToks.push(tk);
+        curW += spW + tw;
+      } else {
+        lineToks.push(curToks);
+        curToks = [tk];
+        curW = tw;
+      }
+    }
+  }
+  if (curToks.length > 0) lineToks.push(curToks);
+
+  var joinLine = function(arr) {
+    var out = '';
+    for (var i = 0; i < arr.length; i++) {
+      if (i > 0 && arr[i].joinSpace) out += ' ';
+      out += arr[i].text;
+    }
+    return out;
+  };
+
+  // 마지막 줄이 1글자 수준(시각 폭 <= 1.7)으로 외롭게 떨어지면 앞 줄 마지막 어절을 내려 균형 유지
+  if (lineToks.length >= 2) {
+    var lastArr = lineToks[lineToks.length - 1];
+    var prevArr = lineToks[lineToks.length - 2];
+    if (prevArr.length >= 2 && calcRosterVisualWidth(joinLine(lastArr)) <= 1.7) {
+      var moved = prevArr[prevArr.length - 1];
+      var trialLast = [moved].concat(lastArr);
+      if (calcRosterVisualWidth(joinLine(trialLast)) <= lim) {
+        prevArr.pop();
+        lineToks[lineToks.length - 1] = trialLast;
+      }
+    }
+  }
+
+  return lineToks.map(joinLine).join('\n');
+}
+
+function wrapKoreanExcelText(text, maxUnits, opts) {
+  var raw = String(text == null ? '' : text);
+  if (!raw) return '';
+  return raw.split(/\r?\n/).map(function(line) {
+    if (!line.trim()) return line;
+    return wrapKoreanExcelParagraph(line, maxUnits, opts);
+  }).join('\n');
+}
+
 function fitTbmExcelWorkCell(workText, isMerged, baseH) {
   var clean = normalizeRosterInlineText(workText);
   if (!clean) return { text: '', style: 5, needH: baseH };
   var stages = isMerged ? [
-    { style: 5, charsPerLine: 12.0, lineH: 13.0, maxLines: Math.max(3, Math.floor((baseH + 4) / 13.0)) },
-    { style: 15, charsPerLine: 14.5, lineH: 11.0, maxLines: Math.max(4, Math.floor((baseH + 10) / 11.0)) },
-    { style: 18, charsPerLine: 17.5, lineH: 9.5, maxLines: Math.max(5, Math.floor((baseH + 14) / 9.5)) }
+    { style: 5, charsPerLine: 9.6, lineH: 13.8, maxLines: Math.max(3, Math.floor((baseH + 4) / 13.8)) },
+    { style: 15, charsPerLine: 10.6, lineH: 12.8, maxLines: Math.max(4, Math.floor((baseH + 10) / 12.8)) },
+    { style: 18, charsPerLine: 13.2, lineH: 10.8, maxLines: Math.max(5, Math.floor((baseH + 14) / 10.8)) }
   ] : [
-    { style: 5, charsPerLine: 12.0, lineH: 13.0, maxLines: Math.max(2, Math.floor((baseH + 8) / 13.0)) },
-    { style: 15, charsPerLine: 14.5, lineH: 11.0, maxLines: Math.max(3, Math.floor((baseH + 14) / 11.0)) },
-    { style: 18, charsPerLine: 17.5, lineH: 9.5, maxLines: Math.max(4, Math.floor((baseH + 18) / 9.5)) }
+    { style: 5, charsPerLine: 9.6, lineH: 13.8, maxLines: Math.max(2, Math.floor((baseH + 8) / 13.8)) },
+    { style: 15, charsPerLine: 10.6, lineH: 12.8, maxLines: Math.max(3, Math.floor((baseH + 14) / 12.8)) },
+    { style: 18, charsPerLine: 13.2, lineH: 10.8, maxLines: Math.max(4, Math.floor((baseH + 18) / 10.8)) }
   ];
   for (var i = 0; i < stages.length; i++) {
     var st = stages[i];
-    var lines = estimateTbmWorkLines(clean, st.charsPerLine);
+    var wrapped = wrapKoreanExcelText(clean, st.charsPerLine);
+    var lines = wrapped.split('\n').length;
     if (lines <= st.maxLines) {
-      var reqH = Math.ceil(lines * st.lineH + 6);
-      return { text: clean, style: st.style, needH: Math.max(baseH, reqH) };
+      var reqH = Math.ceil(lines * st.lineH + (lines >= 3 ? 13 : 8));
+      return { text: wrapped, style: st.style, needH: Math.max(baseH, reqH), lines: lines };
     }
   }
   var last = stages[stages.length - 1];
   var cutText = truncateTbmWorkToLines(clean, last.charsPerLine, last.maxLines);
-  var cutLines = Math.max(1, estimateTbmWorkLines(cutText, last.charsPerLine));
+  var wrappedCut = wrapKoreanExcelText(cutText, last.charsPerLine);
+  var cutLines = Math.max(1, wrappedCut.split('\n').length);
   return {
-    text: cutText,
+    text: wrappedCut,
     style: last.style,
-    needH: Math.max(baseH, Math.ceil(cutLines * last.lineH + 6))
+    needH: Math.max(baseH, Math.ceil(cutLines * last.lineH + (cutLines >= 3 ? 13 : 8))),
+    lines: cutLines
   };
 }
 
@@ -17366,13 +17802,13 @@ function fitTbmExcelNoteCell(noteText, isMerged, baseH) {
   var clean = normalizeRosterInlineText(noteText);
   if (!clean) return { text: '', style: 5, needH: baseH };
   var stages = isMerged ? [
-    { style: 5, charsPerLine: 8.0, lineH: 13.0, maxLines: Math.max(3, Math.floor((baseH + 4) / 13.0)) },
-    { style: 15, charsPerLine: 9.5, lineH: 11.0, maxLines: Math.max(4, Math.floor((baseH + 8) / 11.0)) },
-    { style: 18, charsPerLine: 11.5, lineH: 9.5, maxLines: Math.max(5, Math.floor((baseH + 10) / 9.5)) }
+    { style: 5, charsPerLine: 6.2, lineH: 13.0, maxLines: Math.max(3, Math.floor((baseH + 4) / 13.0)) },
+    { style: 15, charsPerLine: 7.5, lineH: 11.0, maxLines: Math.max(4, Math.floor((baseH + 8) / 11.0)) },
+    { style: 18, charsPerLine: 9.0, lineH: 9.5, maxLines: Math.max(5, Math.floor((baseH + 10) / 9.5)) }
   ] : [
-    { style: 5, charsPerLine: 8.0, lineH: 13.0, maxLines: Math.max(3, Math.floor((baseH + 14) / 13.0)) },
-    { style: 15, charsPerLine: 9.5, lineH: 11.0, maxLines: Math.max(3, Math.floor((baseH + 16) / 11.0)) },
-    { style: 18, charsPerLine: 11.5, lineH: 9.5, maxLines: Math.max(4, Math.floor((baseH + 18) / 9.5)) }
+    { style: 5, charsPerLine: 6.2, lineH: 13.0, maxLines: Math.max(3, Math.floor((baseH + 14) / 13.0)) },
+    { style: 15, charsPerLine: 7.5, lineH: 11.0, maxLines: Math.max(3, Math.floor((baseH + 16) / 11.0)) },
+    { style: 18, charsPerLine: 9.0, lineH: 9.5, maxLines: Math.max(4, Math.floor((baseH + 18) / 9.5)) }
   ];
   for (var i = 0; i < stages.length; i++) {
     var st = stages[i];
@@ -17406,6 +17842,128 @@ function fitTbmExcelNoteCell(noteText, isMerged, baseH) {
   };
 }
 
+function buildTbmEduGroups(eduPlan) {
+  var groups = [];
+  for (var i = 0; i < eduPlan.length; i++) {
+    var ep = eduPlan[i];
+    if (ep.workSpan === 2 && i + 1 < eduPlan.length && eduPlan[i + 1].workSpan === 0) {
+      groups.push([ep, eduPlan[i + 1]]);
+      i++;
+    } else {
+      groups.push([ep]);
+    }
+  }
+  return groups;
+}
+
+function buildTbmSplitPlan(eduPlan, riskSrc) {
+  var minRiskRows = Math.max(5, riskSrc.length);
+  var trades = getAllTradesJoined();
+  var partners = getAllPartnersJoined();
+  var notice = String(state.daily.tbmNotice || '').trim();
+  var hasEduAttach = shouldOutputRoster();
+
+  // .tbm-split (8.4pt, line-height 1.38, padding 4.5px 5px, 결재칸 72px) 실측 기준
+  var pageBudget = 1025; // A4 280mm - 상하 20mm 기준 1쪽 하단 빈 공간 10% 이내 채움 + 안전 여유
+  var contHeaderH = 74; // 제목(28) + 실시일자·구분선(34) + 여백(12)
+  var secEduHeadH = 48; // 3절 소제목 + 표 머리행
+  var secRiskHeadH = 50; // 4절 소제목 + 표 머리행
+  var lineH = 15.6;
+  var rowPad = 10.5;
+  var minRowH = 26;
+
+  var p1FixedH = 382; // 제목 + 메타/결재(72px) + 1절 + 2절 + 3절 소제목·머리행
+  if (!hasEduAttach) p1FixedH -= 16;
+  var trLines = Math.max(1, estimateWrappedVisualLines(trades, 36));
+  var ptLines = Math.max(1, estimateWrappedVisualLines(partners, 36));
+  if (trLines > 1) p1FixedH += (trLines - 1) * 16.5;
+  if (ptLines > 1) p1FixedH += (ptLines - 1) * 16.5;
+
+  var eduGroups = buildTbmEduGroups(eduPlan);
+  var eduGroupHeights = eduGroups.map(function(grp) {
+    var sum = 0;
+    for (var k = 0; k < grp.length; k++) {
+      var lns = Math.max(1, estimateWrappedVisualLines(grp[k].content, 40));
+      var wLns = Math.max(1, estimateWrappedVisualLines(grp[k].work, 12));
+      var rowLns = (grp.length === 1) ? Math.max(lns, wLns) : lns;
+      sum += Math.max(minRowH, rowLns * lineH + rowPad);
+    }
+    return Math.round(sum);
+  });
+
+  var riskHeights = [];
+  for (var ri = 0; ri < minRiskRows; ri++) {
+    var rr = riskSrc[ri];
+    var rH = rr ? (rr.hazard || '') : '';
+    var rM = rr ? (rr.measure || '') : '';
+    var rLines = Math.max(1, estimateWrappedVisualLines(rH, 21), estimateWrappedVisualLines(rM, 23));
+    riskHeights.push(Math.round(Math.max(minRowH, rLines * lineH + rowPad)));
+  }
+
+  var noticeLines = notice ? estimateWrappedVisualLines(notice, 48) : 1;
+  var riskFootH = 22;
+  var noticeBlockH = 68 + Math.max(0, noticeLines - 2) * 16;
+
+  var pages = [{ isFirst: true, blocks: [] }];
+  var curPage = pages[0];
+  var curH = p1FixedH;
+
+  // 1) 3절 안전교육 행 묶음을 현재 쪽에 최대한 채움
+  var eduBlock = { type: 'edu', continued: false, groups: [] };
+  curPage.blocks.push(eduBlock);
+  for (var gi = 0; gi < eduGroups.length; gi++) {
+    var gh = eduGroupHeights[gi];
+    if (eduBlock.groups.length > 0 && curH + gh > pageBudget) {
+      curPage = { isFirst: false, blocks: [] };
+      pages.push(curPage);
+      curH = contHeaderH + secEduHeadH;
+      eduBlock = { type: 'edu', continued: true, groups: [] };
+      curPage.blocks.push(eduBlock);
+    }
+    eduBlock.groups.push(eduGroups[gi]);
+    curH += gh;
+  }
+
+  // 2) 4절 위험성평가: 현재 쪽 남은 공간에 제목·머리행 + 1행 이상 들어가면 바로 이어 채움
+  var firstRiskNeed = secRiskHeadH + (riskHeights[0] || minRowH);
+  var riskBlock;
+  if (curH + firstRiskNeed <= pageBudget) {
+    curH += secRiskHeadH;
+    riskBlock = { type: 'risk', continued: false, indices: [], withFooter: false };
+    curPage.blocks.push(riskBlock);
+  } else {
+    curPage = { isFirst: false, blocks: [] };
+    pages.push(curPage);
+    curH = contHeaderH + secRiskHeadH;
+    riskBlock = { type: 'risk', continued: false, indices: [], withFooter: false };
+    curPage.blocks.push(riskBlock);
+  }
+  for (var rIdx = 0; rIdx < minRiskRows; rIdx++) {
+    var rh = riskHeights[rIdx];
+    var extraFoot = (rIdx === minRiskRows - 1) ? riskFootH : 0;
+    if (riskBlock.indices.length > 0 && curH + rh + extraFoot > pageBudget) {
+      curPage = { isFirst: false, blocks: [] };
+      pages.push(curPage);
+      curH = contHeaderH + secRiskHeadH;
+      riskBlock = { type: 'risk', continued: true, indices: [], withFooter: false };
+      curPage.blocks.push(riskBlock);
+    }
+    riskBlock.indices.push(rIdx);
+    curH += rh;
+  }
+  riskBlock.withFooter = true;
+  curH += riskFootH;
+
+  // 3) 5절 공지사항: 현재 쪽에 들어가면 붙이고, 안 들어가면 다음 쪽에 배치
+  if (curH + noticeBlockH > pageBudget) {
+    curPage = { isFirst: false, blocks: [] };
+    pages.push(curPage);
+  }
+  curPage.blocks.push({ type: 'notice' });
+
+  return pages;
+}
+
 function planTbmLayout(eduPlanOpt, riskSrcOpt) {
   var eduSrc = getOutputTbmEduRows();
   var eduPlan = Array.isArray(eduPlanOpt) ? eduPlanOpt : buildTbmEduRowPlan(eduSrc, 7);
@@ -17416,11 +17974,12 @@ function planTbmLayout(eduPlanOpt, riskSrcOpt) {
   var notice = String(state.daily.tbmNotice || '').trim();
   var hasEduAttach = shouldOutputRoster();
 
+  // 결재칸 높이(72px)는 줄이지 않고 본문 최소 8pt(tbm-compact·tbm-dense)까지만 1장 맞춤 시도, 넘치면 행 단위 동적 분할
   var stages = [
-    { cls: 'tbm-relaxed', fixedH: 500, lineH: 16.0, eduCpl: 35, riskHCpl: 19, riskMCpl: 21, metaCpl: 36, padRow: 8, minRowH: 24, maxH: 980, relaxedOnly: true },
-    { cls: '',            fixedH: 465, lineH: 14.5, eduCpl: 38, riskHCpl: 21, riskMCpl: 23, metaCpl: 39, padRow: 6, minRowH: 20, maxH: 1015 },
-    { cls: 'tbm-compact', fixedH: 390, lineH: 12.6, eduCpl: 43, riskHCpl: 24, riskMCpl: 26, metaCpl: 44, padRow: 4.5, minRowH: 17, maxH: 1020 },
-    { cls: 'tbm-dense',   fixedH: 345, lineH: 11.2, eduCpl: 47, riskHCpl: 26, riskMCpl: 28.5, metaCpl: 48, padRow: 3.2, minRowH: 14, maxH: 1038 }
+    { cls: 'tbm-relaxed', fixedH: 562, lineH: 17.0, eduCpl: 35, riskHCpl: 19, riskMCpl: 21, metaCpl: 36, padRow: 11, minRowH: 27, maxH: 980, relaxedOnly: true },
+    { cls: '',            fixedH: 472, lineH: 14.8, eduCpl: 38, riskHCpl: 21, riskMCpl: 23, metaCpl: 39, padRow: 7, minRowH: 21, maxH: 1015 },
+    { cls: 'tbm-compact', fixedH: 410, lineH: 12.6, eduCpl: 44, riskHCpl: 23, riskMCpl: 25, metaCpl: 44, padRow: 5.5, minRowH: 18, maxH: 1035 },
+    { cls: 'tbm-dense',   fixedH: 392, lineH: 12.2, eduCpl: 44, riskHCpl: 23, riskMCpl: 25, metaCpl: 45, padRow: 4.8, minRowH: 16, maxH: 1142 }
   ];
 
   var lastEst = 0;
@@ -17457,7 +18016,61 @@ function planTbmLayout(eduPlanOpt, riskSrcOpt) {
       return { densityCls: st.cls, splitPages: false, pageCount: 1, estH: lastEst };
     }
   }
-  return { densityCls: 'tbm-dense', splitPages: true, pageCount: 2, estH: lastEst };
+  var splitPlan = buildTbmSplitPlan(eduPlan, riskSrc);
+  return { densityCls: 'tbm-split', splitPages: true, pageCount: splitPlan.length, estH: lastEst, splitPlan: splitPlan };
+}
+
+function renderTbmEduGroupHtml(grp) {
+  if (grp.length === 2) {
+    var ep = grp[0];
+    var nextEp = grp[1];
+    var wfMerged = fitTbmPdfWorkCell(ep.work, true, ep.content, nextEp.content || '');
+    var wClsM = 'tbm-edu-work-cell' + (wfMerged.cls ? (' ' + wfMerged.cls) : '');
+    var workCellHtml = '<td rowspan="2" class="' + wClsM + '">' + escHtml(wfMerged.text) + '</td>';
+    var note1 = String(ep.note || '').trim();
+    var note2 = String(nextEp.note || '').trim();
+    if (note1 === note2 || !note2) {
+      var nc1Lines = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
+      var nc2Lines = Math.max(1, estimateTbmWorkLines(nextEp.content, 37.5));
+      var noteAvailH = Math.max(20, nc1Lines * 14.5 + 5) + Math.max(20, nc2Lines * 14.5 + 5);
+      var nfMerged = fitTbmPdfNoteCell(ep.note, true, noteAvailH);
+      var nClsM = 'tbm-note-cell' + (nfMerged.cls ? (' ' + nfMerged.cls) : '');
+      return '<tr>' + workCellHtml + '<td>' + escHtml(ep.content) + '</td><td rowspan="2" class="' + nClsM + '">' + nfMerged.html + '</td></tr>' +
+        '<tr><td>' + escHtml(nextEp.content) + '</td></tr>';
+    }
+    var nc1S = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
+    var nfSingle1 = fitTbmPdfNoteCell(ep.note, false, Math.max(20, nc1S * 14.5 + 5));
+    var nClsS1 = 'tbm-note-cell' + (nfSingle1.cls ? (' ' + nfSingle1.cls) : '');
+    var nc2S = Math.max(1, estimateTbmWorkLines(nextEp.content, 37.5));
+    var nfSingle2 = fitTbmPdfNoteCell(nextEp.note, false, Math.max(20, nc2S * 14.5 + 5));
+    var nClsS2 = 'tbm-note-cell' + (nfSingle2.cls ? (' ' + nfSingle2.cls) : '');
+    return '<tr>' + workCellHtml + '<td>' + escHtml(ep.content) + '</td><td class="' + nClsS1 + '">' + nfSingle1.html + '</td></tr>' +
+      '<tr><td>' + escHtml(nextEp.content) + '</td><td class="' + nClsS2 + '">' + nfSingle2.html + '</td></tr>';
+  }
+  var epS = grp[0];
+  var wfSingle = fitTbmPdfWorkCell(epS.work, false, epS.content, '');
+  var wClsS = 'tbm-edu-work-cell' + (wfSingle.cls ? (' ' + wfSingle.cls) : '');
+  var ncS = Math.max(1, estimateTbmWorkLines(epS.content, 37.5));
+  var nfSingle = fitTbmPdfNoteCell(epS.note, false, Math.max(20, ncS * 14.5 + 5));
+  var nClsS = 'tbm-note-cell' + (nfSingle.cls ? (' ' + nfSingle.cls) : '');
+  return '<tr><td class="' + wClsS + '">' + escHtml(wfSingle.text) + '</td><td>' + escHtml(epS.content) + '</td><td class="' + nClsS + '">' + nfSingle.html + '</td></tr>';
+}
+
+function renderTbmRiskRowHtml(rr) {
+  var rCard = rr && rr.cardId ? findCardById(rr.cardId) : null;
+  var rCardLbl = rCard ? getCardTradeLabel(rCard) : '';
+  var appMark = rr ? (rr.applicable === 'X' ? 'X' : (rr.applicable ? 'O' : '')) : '';
+  var rHazText = rr ? (rr.hazard || '') : '';
+  var rMeaText = rr ? (rr.measure || '') : '';
+  var rRowEstLines = Math.max(1, estimateTbmWorkLines(rHazText, 21), estimateTbmWorkLines(rMeaText, 23));
+  var rNoteFit = fitTbmPdfNoteCell(rr ? (rr.note || rCardLbl) : '', false, Math.max(21, rRowEstLines * 14.5 + 5));
+  var rNoteCls = 'tbm-note-cell' + (rNoteFit.cls ? (' ' + rNoteFit.cls) : '');
+  return '<tr>' +
+    '<td>' + escHtml(rHazText) + '</td>' +
+    '<td>' + escHtml(rMeaText) + '</td>' +
+    '<td style="text-align:center;font-weight:700;">' + escHtml(appMark) + '</td>' +
+    '<td class="' + rNoteCls + '">' + rNoteFit.html + '</td>' +
+  '</tr>';
 }
 
 function buildTbmPageHtml() {
@@ -17480,82 +18093,8 @@ function buildTbmPageHtml() {
   var eduPlan = buildTbmEduRowPlan(eduSrc, 7);
   var riskSrc = getOutputTbmRiskRows();
   var tbmLayout = planTbmLayout(eduPlan, riskSrc);
-  var eduRowsHtml = '';
-  var skipNextNote = false;
-  for (var ei = 0; ei < eduPlan.length; ei++) {
-    var ep = eduPlan[ei];
-    var workCellHtml = '';
-    var noteCellHtml = '';
-    if (ep.workSpan === 2) {
-      var nextEp = eduPlan[ei + 1];
-      var wfMerged = fitTbmPdfWorkCell(ep.work, true, ep.content, nextEp ? nextEp.content : '');
-      var wClsM = 'tbm-edu-work-cell' + (wfMerged.cls ? (' ' + wfMerged.cls) : '');
-      workCellHtml = '<td rowspan="2" class="' + wClsM + '">' + escHtml(wfMerged.text) + '</td>';
-      var note1 = String(ep.note || '').trim();
-      var note2 = nextEp ? String(nextEp.note || '').trim() : '';
-      if (nextEp && nextEp.workSpan === 0 && (note1 === note2 || !note2)) {
-        skipNextNote = true;
-        var nc1Lines = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
-        var nc2Lines = Math.max(1, estimateTbmWorkLines(nextEp.content, 37.5));
-        var noteAvailH = Math.max(20, nc1Lines * 14.5 + 5) + Math.max(20, nc2Lines * 14.5 + 5);
-        var nfMerged = fitTbmPdfNoteCell(ep.note, true, noteAvailH);
-        var nClsM = 'tbm-note-cell' + (nfMerged.cls ? (' ' + nfMerged.cls) : '');
-        noteCellHtml = '<td rowspan="2" class="' + nClsM + '">' + nfMerged.html + '</td>';
-      } else {
-        skipNextNote = false;
-        var nc1S = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
-        var nfSingle1 = fitTbmPdfNoteCell(ep.note, false, Math.max(20, nc1S * 14.5 + 5));
-        var nClsS1 = 'tbm-note-cell' + (nfSingle1.cls ? (' ' + nfSingle1.cls) : '');
-        noteCellHtml = '<td class="' + nClsS1 + '">' + nfSingle1.html + '</td>';
-      }
-    } else if (ep.workSpan === 1) {
-      var wfSingle = fitTbmPdfWorkCell(ep.work, false, ep.content, '');
-      var wClsS = 'tbm-edu-work-cell' + (wfSingle.cls ? (' ' + wfSingle.cls) : '');
-      workCellHtml = '<td class="' + wClsS + '">' + escHtml(wfSingle.text) + '</td>';
-      skipNextNote = false;
-      var ncS = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
-      var nfSingle2 = fitTbmPdfNoteCell(ep.note, false, Math.max(20, ncS * 14.5 + 5));
-      var nClsS2 = 'tbm-note-cell' + (nfSingle2.cls ? (' ' + nfSingle2.cls) : '');
-      noteCellHtml = '<td class="' + nClsS2 + '">' + nfSingle2.html + '</td>';
-    } else {
-      if (skipNextNote) {
-        skipNextNote = false;
-        noteCellHtml = '';
-      } else {
-        var ncS3 = Math.max(1, estimateTbmWorkLines(ep.content, 37.5));
-        var nfSingle3 = fitTbmPdfNoteCell(ep.note, false, Math.max(20, ncS3 * 14.5 + 5));
-        var nClsS3 = 'tbm-note-cell' + (nfSingle3.cls ? (' ' + nfSingle3.cls) : '');
-        noteCellHtml = '<td class="' + nClsS3 + '">' + nfSingle3.html + '</td>';
-      }
-    }
-    eduRowsHtml += '<tr>' +
-      workCellHtml +
-      '<td>' + escHtml(ep.content) + '</td>' +
-      noteCellHtml +
-    '</tr>';
-  }
 
-  var minRiskRows = Math.max(5, riskSrc.length);
-  var riskRowsHtml = '';
-  for (var ri = 0; ri < minRiskRows; ri++) {
-    var rr = riskSrc[ri];
-    var rCard = rr && rr.cardId ? findCardById(rr.cardId) : null;
-    var rCardLbl = rCard ? getCardTradeLabel(rCard) : '';
-    var appMark = rr ? (rr.applicable === 'X' ? 'X' : (rr.applicable ? 'O' : '')) : '';
-    var rHazText = rr ? (rr.hazard || '') : '';
-    var rMeaText = rr ? (rr.measure || '') : '';
-    var rRowEstLines = Math.max(1, estimateTbmWorkLines(rHazText, 21), estimateTbmWorkLines(rMeaText, 23));
-    var rNoteFit = fitTbmPdfNoteCell(rr ? (rr.note || rCardLbl) : '', false, Math.max(21, rRowEstLines * 14.5 + 5));
-    var rNoteCls = 'tbm-note-cell' + (rNoteFit.cls ? (' ' + rNoteFit.cls) : '');
-    riskRowsHtml += '<tr>' +
-      '<td>' + escHtml(rHazText) + '</td>' +
-      '<td>' + escHtml(rMeaText) + '</td>' +
-      '<td style="text-align:center;font-weight:700;">' + escHtml(appMark) + '</td>' +
-      '<td class="' + rNoteCls + '">' + rNoteFit.html + '</td>' +
-    '</tr>';
-  }
-
-  var partTopAndEdu =
+  var partTop12 =
     '<div class="tbm-top-row">' +
       '<div class="tbm-meta-lines">' +
         '<div class="tbm-meta-line"><span class="tbm-meta-lbl">협력업체 :</span><span>' + escHtml(partners) + '</span></div>' +
@@ -17584,52 +18123,70 @@ function buildTbmPageHtml() {
       '<thead><tr><th>확인사항</th><th>판정</th><th>특이사항</th></tr></thead>' +
       '<tbody>' + psRows + '</tbody>' +
     '</table>' +
-    '<div class="doc-sub-note">※ 1) 작업에 적합한 보호구를 착용하였는지 여부. &nbsp;2) 몸살 감기 등의 증상이나 기타 증상 여부 &nbsp;3) 숙취 등 전일 음주의 영향 여부</div>' +
+    '<div class="doc-sub-note">※ 1) 작업에 적합한 보호구를 착용하였는지 여부. &nbsp;2) 몸살 감기 등의 증상이나 기타 증상 여부 &nbsp;3) 숙취 등 전일 음주의 영향 여부</div>';
 
-    '<div class="tbm-sec-head">' +
-      '<div class="doc-sec-title">3. 안전교육 사항</div>' +
-      '<div class="tbm-law-note">[건설기술 진흥법 시행령 제103조 안전교육 사항]</div>' +
-    '</div>' +
-    '<table class="doc-table tbm-edu-table">' +
-      '<colgroup><col style="width:21%;"><col style="width:65.5%;"><col style="width:13.5%;"></colgroup>' +
-      '<thead><tr><th>작업사항</th><th>교육 내용</th><th>비고</th></tr></thead>' +
-      '<tbody>' + eduRowsHtml + '</tbody>' +
-    '</table>';
-
-  var partRiskAndNotice =
-    '<div class="doc-sec-title">4. 위험성평가 상등급 전파</div>' +
-    '<table class="doc-table tbm-risk-table">' +
-      '<colgroup><col style="width:38%;"><col style="width:41%;"><col style="width:7.5%;"><col style="width:13.5%;"></colgroup>' +
-      '<thead><tr><th>작업명/위험요소</th><th>작업대책</th><th class="tbm-app-col">해당여부</th><th>비고</th></tr></thead>' +
-      '<tbody>' + riskRowsHtml + '</tbody>' +
-    '</table>' +
-    '<div class="doc-sub-note tbm-risk-note">※ 사전 위험성 평가 내용 중 해당하는 내용 사항 사전 기입 후 금일 해당여부에 O/X</div>' +
-
+  var noticeHtml =
     '<div class="tbm-notice-block">' +
       '<div class="doc-sec-title">5. 공지사항 및 건의사항</div>' +
       '<div class="tbm-notice-lines">' + (state.daily.tbmNotice ? nl2br(state.daily.tbmNotice) : '&nbsp;') + '</div>' +
     '</div>';
 
+  var buildEduTableHtml = function(groups, continued) {
+    return '<div class="tbm-sec-head">' +
+        '<div class="doc-sec-title">3. 안전교육 사항' + (continued ? ' (계속)' : '') + '</div>' +
+        '<div class="tbm-law-note">[건설기술 진흥법 시행령 제103조 안전교육 사항]</div>' +
+      '</div>' +
+      '<table class="doc-table tbm-edu-table">' +
+        '<colgroup><col style="width:21%;"><col style="width:65.5%;"><col style="width:13.5%;"></colgroup>' +
+        '<thead><tr><th>작업사항</th><th>교육 내용</th><th>비고</th></tr></thead>' +
+        '<tbody>' + groups.map(renderTbmEduGroupHtml).join('') + '</tbody>' +
+      '</table>';
+  };
+
+  var buildRiskTableHtml = function(indices, continued, withFooter) {
+    return '<div class="doc-sec-title">4. 위험성평가 상등급 전파' + (continued ? ' (계속)' : '') + '</div>' +
+      '<table class="doc-table tbm-risk-table">' +
+        '<colgroup><col style="width:37.5%;"><col style="width:40%;"><col style="width:9%;"><col style="width:13.5%;"></colgroup>' +
+        '<thead><tr><th>작업명/위험요소</th><th>작업대책</th><th class="tbm-app-col">해당여부</th><th>비고</th></tr></thead>' +
+        '<tbody>' + indices.map(function(i) { return renderTbmRiskRowHtml(riskSrc[i]); }).join('') + '</tbody>' +
+      '</table>' +
+      (withFooter ? '<div class="doc-sub-note tbm-risk-note">※ 사전 위험성 평가 내용 중 해당하는 내용 사항 사전 기입 후 금일 해당여부에 O/X</div>' : '');
+  };
+
   var densityCls = tbmLayout.densityCls ? (' ' + tbmLayout.densityCls) : '';
+  var tbmNoApprCls = getOutputApprovals(getOutputConfig()).length === 0 ? ' tbm-no-appr' : '';
   if (!tbmLayout.splitPages) {
-    return '<div class="doc-sheet sheet-daily tbm-sheet' + densityCls + '" data-doc="tbm">' +
+    var allEduGroups = buildTbmEduGroups(eduPlan);
+    var minRiskRows = Math.max(5, riskSrc.length);
+    var allRiskIdx = [];
+    for (var ri0 = 0; ri0 < minRiskRows; ri0++) allRiskIdx.push(ri0);
+    return '<div class="doc-sheet sheet-daily tbm-sheet' + densityCls + tbmNoApprCls + '" data-doc="tbm">' +
       '<div class="tbm-title">TBM 일지</div>' +
-      partTopAndEdu +
-      partRiskAndNotice +
+      partTop12 +
+      buildEduTableHtml(allEduGroups, false) +
+      buildRiskTableHtml(allRiskIdx, false, true) +
+      noticeHtml +
     '</div>';
   }
-  var page1Cls = eduPlan.length >= 10 ? 'tbm-dense' : 'tbm-compact';
-  return '<div class="doc-sheet sheet-daily tbm-sheet ' + page1Cls + '" data-doc="tbm">' +
-      '<div class="tbm-title">TBM 일지 (1/2)</div>' +
-      partTopAndEdu +
-    '</div>' +
-    '<div class="doc-sheet sheet-daily tbm-sheet tbm-compact" data-doc="tbm">' +
-      '<div class="tbm-title">TBM 일지 (2/2)</div>' +
-      '<div class="tbm-meta-lines" style="margin-bottom:4px;">' +
+
+  var splitPages = tbmLayout.splitPlan || buildTbmSplitPlan(eduPlan, riskSrc);
+  var totalP = splitPages.length;
+  return splitPages.map(function(pg, pIdx) {
+    var inner = '<div class="tbm-title">TBM 일지 (' + (pIdx + 1) + '/' + totalP + ')</div>';
+    if (pg.isFirst) {
+      inner += partTop12;
+    } else {
+      inner += '<div class="tbm-cont-meta">' +
         '<div class="tbm-meta-line"><span class="tbm-meta-lbl">실시일자 :</span><span>' + escHtml(dateKor) + '</span></div>' +
-      '</div>' +
-      partRiskAndNotice +
-    '</div>';
+      '</div>';
+    }
+    pg.blocks.forEach(function(blk) {
+      if (blk.type === 'edu') inner += buildEduTableHtml(blk.groups, blk.continued);
+      else if (blk.type === 'risk') inner += buildRiskTableHtml(blk.indices, blk.continued, blk.withFooter);
+      else if (blk.type === 'notice') inner += noticeHtml;
+    });
+    return '<div class="doc-sheet sheet-daily tbm-sheet tbm-split" data-doc="tbm">' + inner + '</div>';
+  }).join('');
 }
 
 function getTbmPhotosForPhotoSheet() {
@@ -18122,9 +18679,12 @@ function buildRosterPagesHtml() {
   }).join('');
   var statText = formatRosterStatText(st);
   var safeEduSig = sanitizeImageDataUrl(educator.sigUrl, MAX_SIG_DATAURL_BYTES);
-  var eduSigHtml = safeEduSig
-    ? buildSafeImgHtml(safeEduSig, { className: 'roster-confirm-sig-img', alt: '교육 실시자 서명', directSrc: true, maxBytes: MAX_SIG_DATAURL_BYTES })
-    : '';
+  var educatorSignName = educator.name || educator.display || '';
+  var eduSigHtml = buildApprovalSignCellContentHtml(
+    { name: educatorSignName, stampImage: safeEduSig, useMyStamp: false },
+    ocfg,
+    44.6
+  );
   var confirmHtml =
     '<table class="roster-confirm-table">' +
       '<colgroup>' +
@@ -18214,7 +18774,7 @@ function getDocPageCounts() {
   var eduCards = getEduEnabledCards();
   var hasRoster = shouldOutputRoster();
   var planPages = buildWorkPlanPageChunks().length;
-  var eduPages = eduCards.length;
+  var eduPages = eduCards.reduce(function(acc, c) { return acc + planEduCardPages(c).pages.length; }, 0);
   var checkPages = 1;
   var tbmPages = planTbmLayout().pageCount;
   var photoList = getTbmPhotosForPhotoSheet();
@@ -18375,11 +18935,20 @@ function renderPreviewAndValidation() {
     btn.disabled = isDisabled;
   });
 
-  var html = buildAllDocsHtml();
   var prev = document.getElementById('previewContainer');
-  prev.innerHTML = html;
-  hydrateSafeImages(prev);
-  applyPreviewFilter();
+  var renderPrevNow = function() {
+    var html = buildAllDocsHtml();
+    prev.innerHTML = html;
+    hydrateSafeImages(prev);
+    applyPreviewFilter();
+  };
+  if (hasPendingWorkPlanTransparentSigs()) {
+    var seq = (renderPreviewAndValidation._seq = (renderPreviewAndValidation._seq || 0) + 1);
+    return prepareWorkPlanTransparentSigs().then(function() {
+      if (renderPreviewAndValidation._seq === seq) renderPrevNow();
+    });
+  }
+  renderPrevNow();
 }
 
 function applyPreviewFilter() {
@@ -18591,12 +19160,15 @@ function triggerPrint(mode) {
     syncAllAutoFieldsForEasy();
   }
   var printRoot = document.getElementById('print-root');
-  printRoot.innerHTML = buildAllDocsHtml();
-  hydrateSafeImages(printRoot);
+  var renderPrintRoot = function() {
+    printRoot.innerHTML = buildAllDocsHtml();
+    hydrateSafeImages(printRoot);
+  };
   document.body.classList.remove('print-only-daily', 'print-only-plan');
   if (mode === 'daily') document.body.classList.add('print-only-daily');
   if (mode === 'plan') document.body.classList.add('print-only-plan');
-  var runPrint = function() {
+  var execPrint = function() {
+    renderPrintRoot();
     setTimeout(function() {
       window.print();
       setTimeout(function() {
@@ -18604,10 +19176,20 @@ function triggerPrint(mode) {
       }, 300);
     }, 80);
   };
+  var runPrint = function() {
+    if (hasPendingWorkPlanTransparentSigs()) {
+      prepareWorkPlanTransparentSigs().then(execPrint);
+    } else {
+      execPrint();
+    }
+  };
   var missing = getOutputMissingItems();
   if (missing.length === 0) {
     runPrint();
     return;
+  }
+  if (hasPendingWorkPlanTransparentSigs()) {
+    prepareWorkPlanTransparentSigs();
   }
   confirmBeforeOutput(missing).then(function(ok) {
     if (!ok) {
@@ -18932,15 +19514,19 @@ function createXlsxWorkbook() {
     function addFloatingOverlayImage(dataUrl, opts) {
       var fname = addMedia(dataUrl);
       if (!fname || !opts) return;
+      var r1 = (opts.r1 != null) ? opts.r1 : opts.r;
+      var r2 = (opts.r2 != null) ? opts.r2 : r1;
+      var vMode = (opts.vMode === 'bottom' || opts.vMode === 'approval') ? opts.vMode : 'center';
       ws.images.push({
         mode: 'floatingOverlay',
         mediaFilename: fname,
-        r1: opts.r,
+        r1: r1,
         c1: opts.c1,
-        r2: opts.r,
+        r2: r2,
         c2: opts.c2,
         targetHeightMm: Number(opts.targetHeightMm) || WP_STAMP_HEIGHT_MM,
-        vMode: opts.vMode === 'bottom' ? 'bottom' : 'center',
+        maxWidthMm: Number(opts.maxWidthMm) || 0,
+        vMode: vMode,
         kind: opts.kind === 'signature' ? 'signature' : 'stamp'
       });
     }
@@ -19009,12 +19595,12 @@ function createXlsxWorkbook() {
       if (Object.prototype.hasOwnProperty.call(wpBorderMap, bCode)) {
         borderId = wpBorderMap[bCode];
       } else {
-        borderId = 4 + wpBorderDefs.length;
+        borderId = 5 + wpBorderDefs.length;
         wpBorderDefs.push(bCode);
         wpBorderMap[bCode] = borderId;
       }
     }
-    var sid = 21 + wpXfDefs.length;
+    var sid = 24 + wpXfDefs.length;
     wpXfDefs.push({ kind: kind, borders: bCode, borderId: borderId });
     wpXfMap[key] = sid;
     wpStyleMetaMap[sid] = { kind: kind, borders: bCode };
@@ -19049,14 +19635,14 @@ function createXlsxWorkbook() {
 
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-      '<fonts count="17">' +
+      '<fonts count="21">' +
         '<font><sz val="9.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
-        '<font><b/><sz val="15"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><b/><sz val="20.4"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><b/><sz val="10.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="8.5"/><color rgb="FF333333"/><name val="맑은 고딕"/></font>' +
         '<font><b/><sz val="9.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="8.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
-        '<font><sz val="8"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><sz val="9.1"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="7.5"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="7"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
         '<font><sz val="10"/><color rgb="FF000000"/><name val="바탕"/></font>' +
@@ -19067,6 +19653,10 @@ function createXlsxWorkbook() {
         '<font><sz val="9"/><color rgb="FF333333"/><name val="바탕"/></font>' +
         '<font><sz val="8.5"/><color rgb="FF000000"/><name val="바탕"/></font>' +
         '<font><sz val="8"/><color rgb="FF000000"/><name val="바탕"/></font>' +
+        '<font><b/><sz val="18.7"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><b/><u/><sz val="18.1"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><u/><sz val="9.8"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
+        '<font><b/><sz val="9.1"/><color rgb="FF000000"/><name val="맑은 고딕"/></font>' +
       '</fonts>' +
       '<fills count="4">' +
         '<fill><patternFill patternType="none"/></fill>' +
@@ -19074,7 +19664,7 @@ function createXlsxWorkbook() {
         '<fill><patternFill patternType="solid"><fgColor rgb="FFF0F0F0"/><bgColor indexed="64"/></patternFill></fill>' +
         '<fill><patternFill patternType="solid"><fgColor rgb="FFBBBBBB"/><bgColor indexed="64"/></patternFill></fill>' +
       '</fills>' +
-      '<borders count="' + (4 + wpBorderDefs.length) + '">' +
+      '<borders count="' + (5 + wpBorderDefs.length) + '">' +
         '<border><left/><right/><top/><bottom/><diagonal/></border>' +
         '<border>' +
           '<left style="thin"><color rgb="FF000000"/></left>' +
@@ -19097,31 +19687,41 @@ function createXlsxWorkbook() {
           '<bottom style="thin"><color rgb="FF000000"/></bottom>' +
           '<diagonal/>' +
         '</border>' +
+        '<border>' +
+          '<left/>' +
+          '<right/>' +
+          '<top style="thin"><color rgb="FF000000"/></top>' +
+          '<bottom style="thin"><color rgb="FF000000"/></bottom>' +
+          '<diagonal/>' +
+        '</border>' +
         wpBordersXml +
       '</borders>' +
       '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-      '<cellXfs count="' + (21 + wpXfDefs.length) + '">' +
+      '<cellXfs count="' + (24 + wpXfDefs.length) + '">' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
         '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
+        '<xf numFmtId="0" fontId="17" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
         '<xf numFmtId="0" fontId="4" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
-        '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-        '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
         '<xf numFmtId="0" fontId="6" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' +
         '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
+        '<xf numFmtId="0" fontId="7" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
         '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
-        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="8" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
+        '<xf numFmtId="0" fontId="19" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>' +
+        '<xf numFmtId="0" fontId="18" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="4" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1" indent="1"/></xf>' +
+        '<xf numFmtId="0" fontId="20" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
         wpXfsXml +
       '</cellXfs>' +
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
@@ -19152,8 +19752,8 @@ function createXlsxWorkbook() {
   }
 
   function colWidthToEmu(w) {
-    var px = Math.max(12, Math.round((Number(w) || 8.43) * 7.5 + 5));
-    return px * 9525;
+    // 맑은 고딕 9.5pt 실측 열 너비 상수(63000 EMU/unit) 사용 -> twoCellAnchor 사진 가로 찌그러짐 방지
+    return Math.max(9525, Math.round((Number(w) || 8.43) * 63000));
   }
 
   function rowHeightToEmu(h) {
@@ -19227,6 +19827,20 @@ function createXlsxWorkbook() {
         for (var sc = im.c1; sc <= im.c2; sc++) {
           spanW += (Number(colWs[sc - 1]) || 10) * EMU_PER_W;
         }
+        // 결재칸·작업계획서 가로로 긴 손서명: 칸 폭 안으로 비율 유지 축소
+        if (im.kind === 'signature' && imgRatioOv > 0) {
+          var maxCx = 0;
+          if (im.vMode === 'approval' && spanW > 0) {
+            maxCx = Math.max(36000, Math.round(spanW - (1.4 * 36000) / printScale));
+          } else if (im.maxWidthMm > 0) {
+            var mmCapCx = Math.round((im.maxWidthMm * 36000) / printScale);
+            maxCx = (spanW > 0) ? Math.min(mmCapCx, Math.max(36000, Math.round(spanW - (1.0 * 36000) / printScale))) : mmCapCx;
+          }
+          if (maxCx > 0 && cx > maxCx) {
+            cx = maxCx;
+            cy = Math.max(36000, Math.round(cx / imgRatioOv));
+          }
+        }
         var relX = Math.round((spanW - cx) / 2);
         var anchorCol0 = im.c1 - 1;
         while (relX < 0 && anchorCol0 > 0) {
@@ -19237,15 +19851,33 @@ function createXlsxWorkbook() {
           relX -= Math.round((Number(colWs[anchorCol0]) || 10) * EMU_PER_W);
           anchorCol0++;
         }
-        var rowH = (ws.rows[im.r1] && Number(ws.rows[im.r1].height)) ? Number(ws.rows[im.r1].height) : 30;
-        var curRowHEmu = Math.round(rowH * EMU_PER_PT);
-        var targetCy = im.vMode === 'bottom' ? (curRowHEmu - 6 * EMU_PER_PT) : (curRowHEmu / 2);
+        var spanRowHEmu = 0;
+        var r2End = (im.r2 != null && im.r2 >= im.r1) ? im.r2 : im.r1;
+        for (var sr = im.r1; sr <= r2End; sr++) {
+          var srh = (ws.rows[sr] && Number(ws.rows[sr].height)) ? Number(ws.rows[sr].height) : 30;
+          spanRowHEmu += Math.round(srh * EMU_PER_PT);
+        }
+        var targetCy;
+        if (im.vMode === 'bottom') {
+          targetCy = spanRowHEmu - 6 * EMU_PER_PT;
+        } else if (im.vMode === 'approval') {
+          var apprRatio = (im.kind === 'signature') ? 0.5 : APPR_STAMP_V_RATIO;
+          targetCy = spanRowHEmu * apprRatio;
+        } else {
+          targetCy = spanRowHEmu / 2;
+        }
         var relY = Math.round(targetCy - cy / 2);
         var anchorRow0 = im.r1 - 1;
         while (relY < 0 && anchorRow0 > 0) {
           anchorRow0--;
           var prevH = (ws.rows[anchorRow0 + 1] && Number(ws.rows[anchorRow0 + 1].height)) ? Number(ws.rows[anchorRow0 + 1].height) : 18;
           relY += Math.round(prevH * EMU_PER_PT);
+        }
+        while (anchorRow0 < ws.maxRow - 1) {
+          var curAnchorH = Math.round(((ws.rows[anchorRow0 + 1] && Number(ws.rows[anchorRow0 + 1].height)) ? Number(ws.rows[anchorRow0 + 1].height) : 18) * EMU_PER_PT);
+          if (relY < curAnchorH) break;
+          relY -= curAnchorH;
+          anchorRow0++;
         }
         return '<xdr:oneCellAnchor>' +
           '<xdr:from>' +
@@ -19548,26 +20180,125 @@ function sanitizeExcelSheetName(rawName, usedNames) {
   return candidate;
 }
 
-function writeExcelApprovalBlock(sheet, topRow, endCol) {
-  var ocfg = getOutputConfig();
-  var appr = ocfg.approvals || [
-    { role: '담당', name: '', stampImage: '', useMyStamp: false },
-    { role: '현장대리인', name: '', stampImage: '', useMyStamp: true }
-  ];
-  var apprCols = Math.min(appr.length, 4);
-  var startCol = endCol - apprCols;
-  sheet.setMerged(topRow, startCol, topRow + 2, startCol, '결\n재', 4, 20);
-  for (var ai = 0; ai < apprCols; ai++) {
-    var ac = startCol + 1 + ai;
-    var item = appr[ai];
-    var imgUrl = getApprovalImage(item, ocfg);
-    sheet.setCell(topRow, ac, item.role || '결재', 4, 20);
-    sheet.setMerged(topRow + 1, ac, topRow + 2, ac, imgUrl ? '' : (item.name || ''), 5, 22);
-    if (imgUrl) {
-      sheet.addImageToRange(imgUrl, topRow + 1, ac, topRow + 2, ac, 28575);
+function buildAlignedColumnGrid(pctList) {
+  var sorted = [0, 100].concat(pctList || []).map(function(v) {
+    return Math.round(Number(v) * 100) / 100;
+  }).filter(function(v) {
+    return isFinite(v) && v >= 0 && v <= 100;
+  }).sort(function(a, b) { return a - b; });
+  var bounds = [];
+  for (var i = 0; i < sorted.length; i++) {
+    if (bounds.length === 0 || Math.abs(sorted[i] - bounds[bounds.length - 1]) >= 0.05) {
+      bounds.push(sorted[i]);
     }
   }
-  sheet.setRowHeight(topRow + 2, 22);
+  var widths = [];
+  for (var j = 0; j < bounds.length - 1; j++) {
+    widths.push(Math.round((bounds[j + 1] - bounds[j]) * 100) / 100);
+  }
+  function findIdx(pct) {
+    var target = Math.round(Number(pct) * 100) / 100;
+    var best = 0;
+    var bestDiff = 1e9;
+    for (var k = 0; k < bounds.length; k++) {
+      var d = Math.abs(bounds[k] - target);
+      if (d < bestDiff) { bestDiff = d; best = k; }
+    }
+    return best;
+  }
+  function span(p1, p2) {
+    var i1 = findIdx(p1);
+    var i2 = findIdx(p2);
+    if (i2 <= i1) i2 = Math.min(bounds.length - 1, i1 + 1);
+    return { c1: i1 + 1, c2: i2 };
+  }
+  return { bounds: bounds, widths: widths, totalCols: widths.length, span: span };
+}
+
+function buildRightApprovalPctSpec(apprCols) {
+  var n = Math.max(1, Math.min(4, Number(apprCols) || 2));
+  var lblW = 3.5;
+  var cellW = (n === 1) ? 13.5 : 10.5; // 10.5% -> 엑셀 19.04mm · 한글 19.63mm (도장 18mm 초과, 1~4칸 모두 비겹침)
+  var startPct = Math.round((100 - lblW - cellW * n) * 100) / 100;
+  var lblEnd = Math.round((startPct + lblW) * 100) / 100;
+  var bounds = [startPct, lblEnd];
+  var cells = [];
+  for (var i = 0; i < n; i++) {
+    var p1 = Math.round((lblEnd + cellW * i) * 100) / 100;
+    var p2 = (i === n - 1) ? 100 : Math.round((lblEnd + cellW * (i + 1)) * 100) / 100;
+    bounds.push(p2);
+    cells.push([p1, p2]);
+  }
+  return { startPct: startPct, labelRange: [startPct, lblEnd], cellRanges: cells, bounds: bounds };
+}
+
+function buildEduApprovalPctSpec(apprCols) {
+  var n = Math.max(1, Math.min(4, Number(apprCols) || 2));
+  // PDF 안전교육 일지와 동일: 오른쪽 48%~100% 영역 중 결재 머리칸 4%(48~52%), 나머지 48%를 n등분(4칸도 12% = 21.8mm)
+  var startPct = 48;
+  var lblEnd = 52;
+  var cellW = 48 / n;
+  var bounds = [startPct, lblEnd];
+  var cells = [];
+  for (var i = 0; i < n; i++) {
+    var p1 = Math.round((lblEnd + cellW * i) * 100) / 100;
+    var p2 = (i === n - 1) ? 100 : Math.round((lblEnd + cellW * (i + 1)) * 100) / 100;
+    bounds.push(p2);
+    cells.push([p1, p2]);
+  }
+  return { startPct: startPct, labelRange: [startPct, lblEnd], cellRanges: cells, bounds: bounds };
+}
+
+function writeExcelApprovalBlock(sheet, topRow, endColOrSpec) {
+  var ocfg = getOutputConfig();
+  var appr = getOutputApprovals(ocfg);
+  var apprCols = Math.min(appr.length, 4);
+  if (apprCols <= 0) return;
+  var lblSpan, cellSpans, labelStyle, roleStyle;
+  if (endColOrSpec && typeof endColOrSpec === 'object' && endColOrSpec.grid && endColOrSpec.pctSpec) {
+    var g = endColOrSpec.grid;
+    var ps = endColOrSpec.pctSpec;
+    lblSpan = g.span(ps.labelRange[0], ps.labelRange[1]);
+    cellSpans = ps.cellRanges.map(function(rg) { return g.span(rg[0], rg[1]); });
+    labelStyle = (endColOrSpec.labelStyle != null) ? endColOrSpec.labelStyle : 4;
+    roleStyle = (endColOrSpec.roleStyle != null) ? endColOrSpec.roleStyle : 10;
+  } else {
+    var endCol = Number(endColOrSpec) || 8;
+    var startCol = endCol - apprCols;
+    lblSpan = { c1: startCol, c2: startCol };
+    cellSpans = [];
+    for (var fi = 0; fi < apprCols; fi++) {
+      cellSpans.push({ c1: startCol + 1 + fi, c2: startCol + 1 + fi });
+    }
+    labelStyle = 4;
+    roleStyle = 10;
+  }
+  sheet.setMerged(topRow, lblSpan.c1, topRow + 2, lblSpan.c2, '결\n재', labelStyle, 20);
+  for (var ai = 0; ai < apprCols; ai++) {
+    var sp = cellSpans[ai];
+    var item = appr[ai];
+    var imgUrl = getApprovalImage(item, ocfg);
+    if (sp.c1 === sp.c2) {
+      sheet.setCell(topRow, sp.c1, item.role || '결재', roleStyle, 20);
+    } else {
+      sheet.setMerged(topRow, sp.c1, topRow, sp.c2, item.role || '결재', roleStyle, 20);
+    }
+    sheet.setMerged(topRow + 1, sp.c1, topRow + 2, sp.c2, item.name || '', 5, 30);
+    if (imgUrl) {
+      var apprSigReady = resolveWorkPlanExportSig(imgUrl);
+      var apprSigSpec = getWorkPlanSignSpec(apprSigReady);
+      sheet.addFloatingOverlayImage(apprSigReady, {
+        r1: topRow + 1,
+        r2: topRow + 2,
+        c1: sp.c1,
+        c2: sp.c2,
+        targetHeightMm: apprSigSpec ? apprSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+        vMode: 'approval',
+        kind: apprSigSpec ? apprSigSpec.kind : 'stamp'
+      });
+    }
+  }
+  sheet.setRowHeight(topRow + 2, 30);
 }
 
 function populateDailyDocsWorkbook(wb) {
@@ -19625,6 +20356,7 @@ function populateDailyDocsWorkbook(wb) {
       sPlan.addFloatingOverlayImage(authorSigReady, {
         r: wr, c1: 3, c2: 4,
         targetHeightMm: authorSigSpec ? authorSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+        maxWidthMm: 22.0,
         vMode: 'center',
         kind: authorSigSpec ? authorSigSpec.kind : 'stamp'
       });
@@ -19638,6 +20370,7 @@ function populateDailyDocsWorkbook(wb) {
       sPlan.addFloatingOverlayImage(revSigReady, {
         r: wr, c1: 9, c2: 10,
         targetHeightMm: revSigSpec ? revSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+        maxWidthMm: 22.0,
         vMode: 'center',
         kind: revSigSpec ? revSigSpec.kind : 'stamp'
       });
@@ -19678,6 +20411,7 @@ function populateDailyDocsWorkbook(wb) {
         sPlan.addFloatingOverlayImage(mgrSigReady, {
           r: wr, c1: 4, c2: 5,
           targetHeightMm: mgrSigSpec ? mgrSigSpec.heightMm : WP_SIG_HEIGHT_MM,
+          maxWidthMm: 20.5,
           vMode: 'bottom',
           kind: mgrSigSpec ? mgrSigSpec.kind : 'signature'
         });
@@ -19719,354 +20453,684 @@ function populateDailyDocsWorkbook(wb) {
   }
 
   // =========================================================================
-  // 출력 순서 2: 공정별 안전교육 일지 (체크한 공종 카드마다 시트 1개)
+  // 출력 순서 2: 공정별 안전교육 일지 (체크한 공종 카드마다 시트 1개 · PDF 열 비율·결재칸 폭·행 단위 분할 일치)
   // =========================================================================
+  var outApprs = getOutputApprovals(ocfg);
+  var outApprCount = outApprs.length;
   getEduEnabledCards().forEach(function(c) {
     if (!c.eduEnabled) return;
     var lbl = getCardTradeLabel(c);
     var cs = getCardWorkerStats(c.id);
-    var eduColWidths = [10, 14, 15, 11, 12, 10, 13, 13];
-    var sEdu = wb.addSheet(sanitizeExcelSheetName('교육일지_' + lbl, usedSheetNames), eduColWidths, 1);
-    var er = 1;
-    sEdu.setMerged(er, 1, er, 8, '안전교육 일지 (공정별)', 1, 30); er++;
+    var eduApprSpec = outApprCount > 0 ? buildEduApprovalPctSpec(outApprCount) : null;
+    // PDF <colgroup>: [9, 16, 13, 10, 9, 17, 12, 14] -> 경계 [0, 9, 25, 38, 48, 57, 74, 86, 100]
+    var eduGrid = buildAlignedColumnGrid([0, 9, 25, 38, 48, 57, 74, 86, 100].concat(eduApprSpec ? eduApprSpec.bounds : []));
+    var eduC = eduGrid.totalCols;
+    var eSp = function(p1, p2) { return eduGrid.span(p1, p2); };
+    var setEduBox = function(r1, p1, r2, p2, val, stId, rh) {
+      var sp = eSp(p1, p2);
+      if (r1 === r2 && sp.c1 === sp.c2) {
+        sEdu.setCell(r1, sp.c1, val, stId, rh);
+      } else {
+        sEdu.setMerged(r1, sp.c1, r2, sp.c2, val, stId, rh);
+      }
+      return sp;
+    };
 
     var eduHead = buildEduTypeHeaderInfo(c.eduType, c.eduSpecialNo);
     var eduType = eduHead.eduType;
     var reqInfo = getRequiredEduTimeInfo(eduType, c.eduWorkerType);
     var durationText = (c.eduDuration || '').trim() || reqInfo.defaultText;
     var topicText = (c.eduTopic || '').trim() || buildLawEduTopic(eduType, c.eduSpecialNo);
-    var apprColsEdu = Math.min((ocfg.approvals && ocfg.approvals.length) || 2, 4);
-    var eduTypeEndCol = Math.max(3, 8 - apprColsEdu - 1);
-    var eduHeadStyle = eduHead.label1.length > 22 ? 17 : 9;
-    sEdu.setMerged(er, 1, er + 2, eduTypeEndCol, eduHead.line1 + '\n' + eduHead.line2 + '\n' + eduHead.line3, eduHeadStyle, 22);
-    writeExcelApprovalBlock(sEdu, er, 8);
-    var eduHeadColSum = 0;
-    for (var hc = 0; hc < eduTypeEndCol; hc++) eduHeadColSum += eduColWidths[hc];
-    var eduHeadCharsPerLine = Math.max(16, Math.floor(eduHeadColSum * (eduHeadStyle === 17 ? 0.52 : 0.45)));
-    var eduHeadEstLines = Math.max(1, Math.ceil(eduHead.line1.length / eduHeadCharsPerLine)) + 2;
-    var eduHeadNeedH = eduHeadEstLines * (eduHeadStyle === 17 ? 12.5 : 14) + 10;
-    if (eduHeadNeedH > 64) {
-      var extraRowH = Math.max(22, Math.ceil((eduHeadNeedH - 20) / 2));
-      sEdu.setRowHeight(er + 1, extraRowH);
-      sEdu.setRowHeight(er + 2, extraRowH);
+    var eduHeadStyle = eduHead.label1.length > 52 ? 17 : (eduHead.label1.length > 22 ? 9 : 6);
+    var eduHeadWrapUnits = eduApprSpec ? (eduHeadStyle === 17 ? 26 : (eduHeadStyle === 9 ? 23 : 21)) : 48;
+    var eduHeadLine1W = wrapKoreanExcelText(eduHead.line1, eduHeadWrapUnits);
+    var eduHeadEstLines = eduHeadLine1W.split('\n').length + 2;
+    var eduHeadNeedH = eduHeadEstLines * (eduHeadStyle === 17 ? 13 : 14.5) + 14;
+    var apprBlockH = eduApprSpec
+      ? (eduHeadNeedH > 80 ? (20 + Math.max(30, Math.ceil((eduHeadNeedH - 20) / 2)) * 2) : 80)
+      : Math.max(48, Math.ceil(eduHeadNeedH));
+
+    // PDF(planEduCardPages)와 정확히 같은 쪽 수·쪽 나눔 위치 사용 + 본문 최소 8pt 이상 유지
+    var eduPdfPlanX = planEduCardPages(c);
+    var eduChunksX = eduPdfPlanX.pages;
+    var eduXPages = eduChunksX.length;
+    var contentText = getEduCardContentText(c);
+    var topicStyle = topicText.length > 20 ? 15 : 5;
+    var topicWrappedX = wrapKoreanExcelText(topicText, topicStyle === 15 ? 9.8 : 8.8);
+    var estLinesNormalX = estimateWrappedVisualLines(contentText, 36);
+    var contentStyle = (eduXPages === 1 && estLinesNormalX <= 16) ? 7 : 13; // 1쪽 기본: 9.5pt(인쇄 8.4pt), 1쪽 밀집/다쪽: 9.1pt(인쇄 8.03pt)
+    var lineUnit = (contentStyle === 7) ? 13.0 : 12.6;
+    var cplX = (eduXPages === 1) ? ((contentStyle === 7) ? 37.5 : 39.0) : 37.0;
+    var p1Text = eduChunksX[0] || '';
+    var p1Wrapped = wrapKoreanExcelText(p1Text, cplX);
+    var p1Est = Math.max(1, p1Wrapped.split('\n').length);
+    var needP1ContentH = (eduXPages > 1)
+      ? Math.max(108, Math.ceil(p1Est * 12.9 + 28))
+      : Math.max(108, Math.ceil(p1Est * lineUnit + 24));
+
+    // 사진 칸 크기를 PDF와 통일(1장: 270~315pt ≈ 인쇄 84~98mm, 다쪽: 228pt ≈ 71mm)
+    var actualApprH = eduApprSpec ? apprBlockH : (Math.max(16, Math.ceil(apprBlockH / 3)) * 3);
+    var photoRows = 14;
+    var photoRowH = 21;
+    if (eduXPages === 1) {
+      var fixed1H = 26 + actualApprH + 21 + 79 + 20 + 42; // 제목26+결재+현장명21+인원79+내용헤더20+강사42
+      var availPhotoH = 768 - fixed1H - needP1ContentH;
+      var targetPhotoH = Math.max(162, Math.min(315, availPhotoH));
+      photoRows = Math.max(9, Math.min(15, Math.round(targetPhotoH / 20)));
+      photoRowH = Math.max(16, Math.min(22, Math.floor(targetPhotoH / photoRows)));
+    } else {
+      photoRows = 12;
+      photoRowH = 19; // 228pt ≈ 71mm (PDF 68mm와 유사)
+    }
+
+    var sEdu = wb.addSheet(sanitizeExcelSheetName('교육일지_' + lbl, usedSheetNames), eduGrid.widths, eduXPages);
+    var er = 1;
+    var titleSuffix1 = eduXPages > 1 ? (' (1/' + eduXPages + ')') : '';
+    sEdu.setMerged(er, 1, er, eduC, '안전교육 일지 (공정별)' + titleSuffix1, 1, 26); er++;
+
+    if (eduApprSpec) {
+      setEduBox(er, 0, er + 2, 48, eduHeadLine1W + '\n' + eduHead.line2 + '\n' + eduHead.line3, eduHeadStyle, 20);
+      writeExcelApprovalBlock(sEdu, er, { grid: eduGrid, pctSpec: eduApprSpec, labelStyle: 10, roleStyle: 10 });
+      if (eduHeadNeedH > 80) {
+        var extraRowH = Math.max(30, Math.ceil((eduHeadNeedH - 20) / 2));
+        sEdu.setRowHeight(er + 1, extraRowH);
+        sEdu.setRowHeight(er + 2, extraRowH);
+      }
+    } else {
+      var noApprEachH = Math.max(16, Math.ceil(apprBlockH / 3));
+      setEduBox(er, 0, er + 2, 100, eduHeadLine1W + '\n' + eduHead.line2 + '\n' + eduHead.line3, eduHeadStyle, noApprEachH);
+      sEdu.setRowHeight(er, noApprEachH);
+      sEdu.setRowHeight(er + 1, noApprEachH);
+      sEdu.setRowHeight(er + 2, noApprEachH);
     }
     er += 3;
 
-    sEdu.setCell(er, 1, '현장명', 4, 24);
-    sEdu.setMerged(er, 2, er, 4, siteName, 6, 24);
-    sEdu.setCell(er, 5, '일자', 4, 24);
-    sEdu.setCell(er, 6, dateKor, 5, 24);
-    sEdu.setCell(er, 7, '교육시간', 4, 24);
-    sEdu.setCell(er, 8, durationText, 5, 24); er++;
+    setEduBox(er, 0, er, 9, '현장명', 10, 21);
+    setEduBox(er, 9, er, 48, siteName, 6, 21);
+    setEduBox(er, 48, er, 57, '일자', 10, 21);
+    setEduBox(er, 57, er, 74, dateKor, 5, 21);
+    setEduBox(er, 74, er, 86, '교육시간', 10, 21);
+    setEduBox(er, 86, er, 100, durationText, 5, 21); er++;
 
-    // 교육사진 큰 행 (13행 × 19pt ≈ 247pt)
+    // 교육사진 큰 행
     var photoStart = er;
-    var photoEnd = er + 12;
-    for (var pk = photoStart; pk <= photoEnd; pk++) sEdu.setRowHeight(pk, 19);
-    sEdu.setMerged(photoStart, 1, photoEnd, 1, '교육\n사진', 4, 19);
+    var photoEnd = er + photoRows - 1;
+    for (var pk = photoStart; pk <= photoEnd; pk++) sEdu.setRowHeight(pk, photoRowH);
+    setEduBox(photoStart, 0, photoEnd, 9, '교육\n사진', 10, photoRowH);
     var eduPhotoUrl = c.eduPhoto && c.eduPhoto.dataUrl ? c.eduPhoto.dataUrl : '';
-    sEdu.setMerged(photoStart, 2, photoEnd, 8, eduPhotoUrl ? '' : '(교육사진 미첨부)', 5, 19);
+    var eduPhotoSpan = setEduBox(photoStart, 9, photoEnd, 100, eduPhotoUrl ? '' : '(교육사진 미첨부)', 5, photoRowH);
     if (eduPhotoUrl) {
-      sEdu.addImageToRange(eduPhotoUrl, photoStart, 2, photoEnd, 8, 57150);
+      sEdu.addImageToRange(eduPhotoUrl, photoStart, eduPhotoSpan.c1, photoEnd, eduPhotoSpan.c2, 57150);
     }
     er = photoEnd + 1;
 
-    // 교육인원 + 교육대상공종
-    sEdu.setMerged(er, 1, er + 3, 1, '교육\n인원', 4, 22);
-    sEdu.setMerged(er, 2, er, 3, '구분', 4, 22);
-    sEdu.setMerged(er, 4, er, 5, '계', 4, 22);
-    sEdu.setCell(er, 6, '남', 4, 22);
-    sEdu.setCell(er, 7, '여', 4, 22);
-    sEdu.setCell(er, 8, '교육대상공종', 4, 22); er++;
+    // 교육인원 + 교육대상공종 (PDF: 9 | 29 | 19 | 17 | 12 | 14)
+    setEduBox(er, 0, er + 3, 9, '교육\n인원', 10, 19);
+    setEduBox(er, 9, er, 38, '구분', 10, 19);
+    setEduBox(er, 38, er, 57, '계', 10, 19);
+    setEduBox(er, 57, er, 74, '남', 10, 19);
+    setEduBox(er, 74, er, 86, '여', 10, 19);
+    setEduBox(er, 86, er, 100, '교육대상공종', 10, 19); er++;
 
-    sEdu.setMerged(er, 2, er, 3, '교육대상 근로자수', 5, 22);
-    sEdu.setMerged(er, 4, er, 5, formatZeroDash(cs.total), 5, 22);
-    sEdu.setCell(er, 6, formatZeroDash(cs.totalM), 5, 22);
-    sEdu.setCell(er, 7, formatZeroDash(cs.totalF), 5, 22);
+    setEduBox(er, 9, er, 38, '교육대상 근로자수', 5, 19);
+    setEduBox(er, 38, er, 57, formatZeroDash(cs.total), 5, 19);
+    setEduBox(er, 57, er, 74, formatZeroDash(cs.totalM), 5, 19);
+    setEduBox(er, 74, er, 86, formatZeroDash(cs.totalF), 5, 19);
+    var eduTradeDisplayX = lbl;
+    var eduTradeParenIdx = lbl.indexOf('(');
+    if (eduTradeParenIdx > 0 && calcRosterVisualWidth(lbl) > 8) {
+      eduTradeDisplayX = lbl.slice(0, eduTradeParenIdx) + '\n' + lbl.slice(eduTradeParenIdx);
+    }
     var eduTradeW = calcRosterVisualWidth(lbl);
-    var eduTradeStyle = eduTradeW > 20 ? 18 : (eduTradeW > 9 ? 15 : 10);
-    sEdu.setMerged(er, 8, er + 2, 8, lbl, eduTradeStyle, 22); er++;
+    var eduTradeStyle = eduTradeW > 24 ? 18 : (eduTradeW > 7 ? 23 : 10);
+    setEduBox(er, 86, er + 2, 100, eduTradeDisplayX, eduTradeStyle, 19); er++;
 
-    sEdu.setMerged(er, 2, er, 3, '교육실시 근로자수', 5, 22);
-    sEdu.setMerged(er, 4, er, 5, formatZeroDash(cs.att), 5, 22);
-    sEdu.setCell(er, 6, formatZeroDash(cs.attM), 5, 22);
-    sEdu.setCell(er, 7, formatZeroDash(cs.attF), 5, 22); er++;
+    setEduBox(er, 9, er, 38, '교육실시 근로자수', 5, 19);
+    setEduBox(er, 38, er, 57, formatZeroDash(cs.att), 5, 19);
+    setEduBox(er, 57, er, 74, formatZeroDash(cs.attM), 5, 19);
+    setEduBox(er, 74, er, 86, formatZeroDash(cs.attF), 5, 19); er++;
 
-    sEdu.setMerged(er, 2, er, 3, '교육미실시 근로자수', 5, 22);
-    sEdu.setMerged(er, 4, er, 5, formatZeroDash(cs.abs), 5, 22);
-    sEdu.setCell(er, 6, formatZeroDash(cs.absM), 5, 22);
-    sEdu.setCell(er, 7, formatZeroDash(cs.absF), 5, 22); er++;
+    setEduBox(er, 9, er, 38, '교육미실시 근로자수', 5, 19);
+    setEduBox(er, 38, er, 57, formatZeroDash(cs.abs), 5, 19);
+    setEduBox(er, 57, er, 74, formatZeroDash(cs.absM), 5, 19);
+    setEduBox(er, 74, er, 86, formatZeroDash(cs.absF), 5, 19); er++;
 
-    // 교육내용
-    var contentText = (c.eduContent || '').trim();
-    if (!contentText) {
-      var cEduRows = (state.daily.eduRows || []).filter(function(r) { return r.cardId === c.id && (r.content || '').trim(); });
-      contentText = cEduRows.map(function(r, i) { return (i + 1) + '. ' + r.content.trim(); }).join('\n');
-    }
-    sEdu.setMerged(er, 1, er + 4, 1, '교육\n내용', 4, 22);
-    sEdu.setCell(er, 2, '교육주제', 4, 22);
-    sEdu.setMerged(er, 3, er, 7, '교육내용', 4, 22);
-    sEdu.setCell(er, 8, '교육방법', 4, 22); er++;
+    // 교육내용 (1쪽)
+    setEduBox(er, 0, er + 4, 9, '교육\n내용', 10, 20);
+    setEduBox(er, 9, er, 25, '교육주제', 10, 20);
+    setEduBox(er, 25, er, 86, '교육내용', 10, 20);
+    setEduBox(er, 86, er, 100, '교육방법', 10, 20); er++;
 
-    var topicStyle = topicText.length > 22 ? 15 : 5;
-    var estLinesNormalX = estimateWrappedVisualLines(contentText, 30);
-    var estLinesMdX = estimateWrappedVisualLines(contentText, 35);
-    var estLinesLgX = estimateWrappedVisualLines(contentText, 39);
-    var contentStyle = 7;
-    var lineUnit = 15;
-    var estLines = estLinesNormalX;
-    if (estLinesNormalX <= 10) {
-      contentStyle = 7; // 9.5pt
-      lineUnit = 15;
-      estLines = estLinesNormalX;
-    } else if (estLinesMdX <= 16) {
-      contentStyle = 13; // 8pt
-      lineUnit = 13;
-      estLines = estLinesMdX;
-    } else if (estLinesLgX <= 22) {
-      contentStyle = 16; // 7.5pt
-      lineUnit = 12;
-      estLines = estLinesLgX;
-    } else {
-      contentStyle = 19; // 7pt (최소 7pt 엄수)
-      lineUnit = 11.2;
-      estLines = estimateWrappedVisualLines(contentText, 42);
-    }
-    var contentRowH = Math.max(26, Math.ceil((estLines * lineUnit + 14) / 4));
-    sEdu.setMerged(er, 2, er + 3, 2, topicText, topicStyle, contentRowH);
-    sEdu.setMerged(er, 3, er + 3, 7, contentText, contentStyle, contentRowH);
-    sEdu.setMerged(er, 8, er + 3, 8, c.eduMethod || '강의식', 5, contentRowH);
+    var p1FixedUsed = 26 + actualApprH + 21 + photoRows * photoRowH + 79 + 20 + (eduXPages === 1 ? 42 : 0);
+    var p1TargetContentH = (eduXPages === 1)
+      ? Math.max(needP1ContentH, Math.min(280, 768 - p1FixedUsed))
+      : Math.max(needP1ContentH, Math.min(400, 842 - p1FixedUsed));
+    var contentRowH = (eduXPages === 1)
+      ? Math.max(26, Math.min(Math.floor((768 - p1FixedUsed) / 4), Math.ceil(p1TargetContentH / 4)))
+      : Math.max(26, Math.ceil(p1TargetContentH / 4));
+    setEduBox(er, 9, er + 3, 25, topicWrappedX, topicStyle, contentRowH);
+    setEduBox(er, 25, er + 3, 86, p1Wrapped, contentStyle, contentRowH);
+    setEduBox(er, 86, er + 3, 100, c.eduMethod || '강의식', 5, contentRowH);
     for (var ck = er + 1; ck <= er + 3; ck++) sEdu.setRowHeight(ck, contentRowH);
     er += 4;
 
-    // 강사 및 장소
-    sEdu.setMerged(er, 1, er + 1, 1, '강사\n및\n장소', 4, 22);
-    sEdu.setCell(er, 2, '직위(직책)', 4, 22);
-    sEdu.setMerged(er, 3, er, 4, '성명', 4, 22);
-    sEdu.setMerged(er, 5, er, 6, '교육장소', 4, 22);
-    sEdu.setMerged(er, 7, er, 8, '비고', 4, 22); er++;
+    // 2쪽 이후 교육내용 계속 (PDF와 같은 분할 위치 + 머리행 반복 + 제목 하단 간격)
+    for (var xp = 1; xp < eduXPages; xp++) {
+      sEdu.addRowBreak(er - 1);
+      sEdu.setMerged(er, 1, er, eduC, '안전교육 일지 (공정별) (' + (xp + 1) + '/' + eduXPages + ')', 1, 26); er++;
+      sEdu.setRowHeight(er, 6); er++;
+      var eduP2MetaH = eduTradeDisplayX.indexOf('\n') !== -1 ? 32 : 24;
+      setEduBox(er, 0, er, 9, '현장명', 10, eduP2MetaH);
+      setEduBox(er, 9, er, 48, siteName, 6, eduP2MetaH);
+      setEduBox(er, 48, er, 57, '일자', 10, eduP2MetaH);
+      setEduBox(er, 57, er, 74, dateKor, 5, eduP2MetaH);
+      setEduBox(er, 74, er, 86, '대상공종', 10, eduP2MetaH);
+      setEduBox(er, 86, er, 100, eduTradeDisplayX, eduTradeStyle, eduP2MetaH); er++;
 
-    sEdu.setCell(er, 2, (c.eduInstTitle || ocfg.eduTitle || '').trim(), 5, 24);
-    sEdu.setMerged(er, 3, er, 4, (c.eduInstName || ocfg.eduName || '').trim(), 5, 24);
-    sEdu.setMerged(er, 5, er, 6, (c.eduPlace || ocfg.eduPlace || place).trim(), 5, 24);
-    sEdu.setMerged(er, 7, er, 8, c.eduNote || '', 5, 24);
+      setEduBox(er, 0, er + 4, 9, '교육\n내용\n(계속)', 10, 20);
+      setEduBox(er, 9, er, 25, '교육주제', 10, 20);
+      setEduBox(er, 25, er, 86, '교육내용 (계속)', 10, 20);
+      setEduBox(er, 86, er, 100, '교육방법', 10, 20); er++;
+
+      var pxText = eduChunksX[xp] || '';
+      var pxWrapped = wrapKoreanExcelText(pxText, cplX);
+      var pxEst = Math.max(1, pxWrapped.split('\n').length);
+      var pxNeedH = Math.ceil(pxEst * 12.6 + 24);
+      var pxMaxH = 850 - (26 + 6 + eduP2MetaH + 20 + (xp === eduXPages - 1 ? 42 : 0));
+      var pxRowH = Math.max(30, Math.ceil(Math.min(pxMaxH, Math.max(pxNeedH, Math.min(pxMaxH, Math.round(pxNeedH * 1.04)))) / 4));
+      setEduBox(er, 9, er + 3, 25, topicWrappedX, topicStyle, pxRowH);
+      setEduBox(er, 25, er + 3, 86, pxWrapped, contentStyle, pxRowH);
+      setEduBox(er, 86, er + 3, 100, c.eduMethod || '강의식', 5, pxRowH);
+      for (var ck2 = er + 1; ck2 <= er + 3; ck2++) sEdu.setRowHeight(ck2, pxRowH);
+      er += 4;
+    }
+
+    // 강사 및 장소 (마지막 쪽 하단)
+    setEduBox(er, 0, er + 1, 9, '강사\n및\n장소', 10, 20);
+    setEduBox(er, 9, er, 25, '직위(직책)', 10, 20);
+    setEduBox(er, 25, er, 48, '성명', 10, 20);
+    setEduBox(er, 48, er, 74, '교육장소', 10, 20);
+    setEduBox(er, 74, er, 100, '비고', 10, 20); er++;
+
+    setEduBox(er, 9, er, 25, (c.eduInstTitle || ocfg.eduTitle || '').trim(), 5, 22);
+    setEduBox(er, 25, er, 48, (c.eduInstName || ocfg.eduName || '').trim(), 5, 22);
+    setEduBox(er, 48, er, 74, (c.eduPlace || ocfg.eduPlace || place).trim(), 5, 22);
+    setEduBox(er, 74, er, 100, c.eduNote || '', 5, 22);
   });
 
   // =========================================================================
-  // 출력 순서 3: 일일안전점검표 (하루 1장, 양호·불량 2칸 ✓, 해당없음은 지적부위)
+  // 출력 순서 3: 일일안전점검표 (하루 1장 · PDF 열 비율[6/65/6/6/17] 및 결재칸 19mm+ 통일)
   // =========================================================================
-  var sChk = wb.addSheet(sanitizeExcelSheetName('일일안전점검표', usedSheetNames), [8, 12, 12, 12, 12, 12, 10, 7, 7, 10, 10], 1);
+  var chkApprSpec = outApprCount > 0 ? buildRightApprovalPctSpec(outApprCount) : null;
+  var chkGrid = buildAlignedColumnGrid([0, 6, 54.5, 71, 77, 79, 83, 100].concat(chkApprSpec ? chkApprSpec.bounds : []));
+  var setChkBox = function(r1, p1, r2, p2, val, stId, rh) {
+    var sp = chkGrid.span(p1, p2);
+    if (r1 === r2 && sp.c1 === sp.c2) {
+      sChk.setCell(r1, sp.c1, val, stId, rh);
+    } else {
+      sChk.setMerged(r1, sp.c1, r2, sp.c2, val, stId, rh);
+    }
+  };
+  var sChk = wb.addSheet(sanitizeExcelSheetName('일일안전점검표', usedSheetNames), chkGrid.widths, 1);
   var cr = 1;
-  var apprColsChk = Math.min((ocfg.approvals && ocfg.approvals.length) || 2, 4);
-  var chkTitleEndCol = Math.max(5, 11 - apprColsChk - 1);
-  sChk.setMerged(cr, 1, cr + 2, chkTitleEndCol, '일 일 안 전 점 검 표', 1, 24);
-  writeExcelApprovalBlock(sChk, cr, 11);
-  cr = 4;
-  sChk.setMerged(cr, 1, cr, 6, '공사명 : ' + siteName, 2, 22);
-  sChk.setMerged(cr, 7, cr, 9, dateSpaced, 5, 22);
-  sChk.setMerged(cr, 10, cr, 11, '점검자 : ' + inspector, 5, 22); cr++;
+  if (chkApprSpec) {
+    setChkBox(cr, 0, cr + 2, chkApprSpec.startPct, '일 일 안 전 점 검 표', 1, 24);
+    writeExcelApprovalBlock(sChk, cr, { grid: chkGrid, pctSpec: chkApprSpec, labelStyle: 4, roleStyle: 10 });
+    cr = 4;
+  } else {
+    setChkBox(cr, 0, cr, 100, '일 일 안 전 점 검 표', 1, 32);
+    cr = 2;
+  }
+  setChkBox(cr, 0, cr, 54.5, '공사명 : ' + siteName, 20, 22);
+  setChkBox(cr, 54.5, cr, 79, dateSpaced, 11, 22);
+  setChkBox(cr, 79, cr, 100, '점검자 : ' + inspector, 12, 22); cr++;
 
-  sChk.setMerged(cr, 1, cr + 1, 1, '구분', 4, 18);
-  sChk.setMerged(cr, 2, cr + 1, 7, '점 검 사 항', 4, 18);
-  sChk.setMerged(cr, 8, cr, 9, '상 태', 4, 18);
-  sChk.setMerged(cr, 10, cr + 1, 11, '지적부위', 4, 18); cr++;
-  sChk.setCell(cr, 8, '양호', 4, 18);
-  sChk.setCell(cr, 9, '불량', 4, 18); cr++;
+  setChkBox(cr, 0, cr + 1, 6, '구분', 4, 18);
+  setChkBox(cr, 6, cr + 1, 71, '점 검 사 항', 4, 18);
+  setChkBox(cr, 71, cr, 83, '상 태', 4, 18);
+  setChkBox(cr, 83, cr + 1, 100, '지적부위', 4, 18); cr++;
+  setChkBox(cr, 71, cr, 77, '양호', 4, 18);
+  setChkBox(cr, 77, cr, 83, '불량', 4, 18); cr++;
 
   var catStart = {};
   var catEnd = {};
+  var chkRowH = chkApprSpec ? 20 : 21.5;
   CHECKLIST_ITEMS.forEach(function(item, idx) {
     var rowNum = cr + idx;
     if (catStart[item.cat] === undefined) catStart[item.cat] = rowNum;
     catEnd[item.cat] = rowNum;
     var c = state.daily.checks[item.id] || { status: '양호', note: '' };
-    sChk.setMerged(rowNum, 2, rowNum, 7, '- ' + item.text, 9, 19);
-    sChk.setCell(rowNum, 8, c.status === '양호' ? '✓' : '', 10, 19);
-    sChk.setCell(rowNum, 9, c.status === '불량' ? '✓' : '', 10, 19);
-    sChk.setMerged(rowNum, 10, rowNum, 11, getChecklistNoteOutput(c), c.status === '해당없음' ? 5 : 9, 19);
+    setChkBox(rowNum, 6, rowNum, 71, wrapKoreanExcelText('- ' + item.text, 40), 9, chkRowH);
+    setChkBox(rowNum, 71, rowNum, 77, c.status === '양호' ? '✓' : '', 10, chkRowH);
+    setChkBox(rowNum, 77, rowNum, 83, c.status === '불량' ? '✓' : '', 10, chkRowH);
+    setChkBox(rowNum, 83, rowNum, 100, wrapKoreanExcelText(getChecklistNoteOutput(c), 9.5), c.status === '해당없음' ? 5 : 9, chkRowH);
   });
   Object.keys(catStart).forEach(function(cat) {
-    sChk.setMerged(catStart[cat], 1, catEnd[cat], 1, cat, 4, 19);
+    setChkBox(catStart[cat], 0, catEnd[cat], 6, cat.split('').join('\n'), 10, chkRowH);
   });
 
   // =========================================================================
-  // 출력 순서 4: TBM일지 (6공종 포함 A4 1장, 정말 넘칠 때만 표 단위 2쪽 + rowBreaks)
+  // 출력 순서 4: TBM일지 (PDF 4개 표 열 비율 · 결재칸 19mm+ · 여러 줄 안쪽 여백 + 동적 행 단위 분할)
   // =========================================================================
   var tbmEduList = getOutputTbmEduRows();
   var tbmRiskList = getOutputTbmRiskRows();
   var tbmEduPlan = buildTbmEduRowPlan(tbmEduList, 7);
   var tbmRiskCnt = Math.max(5, tbmRiskList.length);
   var tbmLayoutX = planTbmLayout(tbmEduPlan, tbmRiskList);
-  var tbmFitToHeight = tbmLayoutX.splitPages ? 2 : 1;
-  var sTbm = wb.addSheet(sanitizeExcelSheetName('TBM일지', usedSheetNames), [10, 10, 10, 11, 10, 10, 10, 9, 9, 7.5, 11, 11], tbmFitToHeight);
-  var tr = 1;
-  sTbm.setMerged(tr, 1, tr, 12, 'TBM 일지', 1, 26); tr++;
-  sTbm.setMerged(tr, 1, tr, 7, '협력업체 : ' + allPartners, 2, 20);
-  sTbm.setMerged(tr + 1, 1, tr + 1, 7, '실시일자 : ' + dateKor, 2, 20);
-  sTbm.setMerged(tr + 2, 1, tr + 2, 7, '작업공종 : ' + allTrades, 2, 20);
-  writeExcelApprovalBlock(sTbm, tr, 12);
-  tr += 3;
-  sTbm.setRowHeight(tr, 8); tr++;
-
-  sTbm.setMerged(tr, 1, tr, 12, '1. 참석대상 확인', 2, 20); tr++;
-  sTbm.setMerged(tr, 1, tr, 3, '대상인원', 4, 19);
-  sTbm.setMerged(tr, 4, tr, 6, '참석인원', 4, 19);
-  sTbm.setMerged(tr, 7, tr, 9, '미참석인원', 4, 19);
-  sTbm.setMerged(tr, 10, tr, 12, '비고', 4, 19); tr++;
-  sTbm.setMerged(tr, 1, tr, 3, st.total + '명', 10, 20);
-  sTbm.setMerged(tr, 4, tr, 6, st.att + '명', 10, 20);
-  sTbm.setMerged(tr, 7, tr, 9, st.abs > 0 ? st.abs + '명' : '-', 5, 20);
-  sTbm.setMerged(tr, 10, tr, 12, state.daily.attendNote || '', 6, 20); tr++;
-  if (shouldOutputRoster()) {
-    sTbm.setMerged(tr, 1, tr, 12, '※ 참석자명단 별첨', 3, 16); tr++;
-  }
-  sTbm.setRowHeight(tr, 6); tr++;
-
-  sTbm.setMerged(tr, 1, tr, 12, '2. 개인 안전요소 확인 (V체크)', 2, 20); tr++;
-  sTbm.setMerged(tr, 1, tr, 4, '확인사항', 4, 19);
-  sTbm.setMerged(tr, 5, tr, 7, '판정', 4, 19);
-  sTbm.setMerged(tr, 8, tr, 12, '특이사항', 4, 19); tr++;
-  state.daily.personalSafety.forEach(function(ps) {
-    var judge = (ps.status === '양호' ? '☑ 양호 / ☐ 불량' : '☐ 양호 / ☑ 불량');
-    sTbm.setMerged(tr, 1, tr, 4, ps.label, 6, 19);
-    sTbm.setMerged(tr, 5, tr, 7, judge, 5, 19);
-    sTbm.setMerged(tr, 8, tr, 12, ps.note || '', 6, 19);
-    tr++;
-  });
-  sTbm.setMerged(tr, 1, tr, 12, '※ 1) 작업에 적합한 보호구를 착용하였는지 여부. 2) 몸살 감기 등의 증상이나 기타 증상 여부 3) 숙취 등 전일 음주의 영향 여부', 3, 16); tr++;
-  sTbm.setRowHeight(tr, 6); tr++;
-
-  sTbm.setMerged(tr, 1, tr, 7, '3. 안전교육 사항', 2, 20);
-  sTbm.setMerged(tr, 8, tr, 12, '[건설기술 진흥법 시행령 제103조 안전교육 사항]', 14, 20); tr++;
-  sTbm.setMerged(tr, 1, tr, 3, '작업사항', 4, 19);
-  sTbm.setMerged(tr, 4, tr, 10, '교육 내용', 4, 19);
-  sTbm.setMerged(tr, 11, tr, 12, '비고', 4, 19); tr++;
-  for (var ei = 0; ei < tbmEduPlan.length; ei++) {
-    var epObj = tbmEduPlan[ei];
-    if (epObj.workSpan === 2) {
-      var epNext = tbmEduPlan[ei + 1];
-      var h1 = epObj.content.length > 42 ? 26 : 19;
-      var h2 = (epNext && epNext.content.length > 42) ? 26 : 19;
-      var wFitM = fitTbmExcelWorkCell(epObj.work, true, h1 + h2);
+  var tbmApprSpec = outApprCount > 0 ? buildRightApprovalPctSpec(outApprCount) : null;
+  // PDF 4개 표 경계: [0, 24, 48, 72, 100], [0, 36, 62, 100], [0, 21, 86.5, 100], [0, 38, 79, 86.5, 100]
+  var tbmGrid = buildAlignedColumnGrid([0, 21, 24, 36, 38, 48, 62, 72, 79, 86.5, 100].concat(tbmApprSpec ? tbmApprSpec.bounds : []));
+  var tbmC = tbmGrid.totalCols;
+  var setTbmBox = function(r1, p1, r2, p2, val, stId, rh) {
+    var sp = tbmGrid.span(p1, p2);
+    if (r1 === r2 && sp.c1 === sp.c2) {
+      sTbm.setCell(r1, sp.c1, val, stId, rh);
+    } else {
+      sTbm.setMerged(r1, sp.c1, r2, sp.c2, val, stId, rh);
+    }
+  };
+  // 교육·위험성평가 행별 실측 높이(어절 줄바꿈 결과 기준, 2~3줄 칸 상하 여백 1mm+ 확보) 사전 계산
+  var calcTbmContentRowH = function(wrappedTxt, cpl, baseSingleH) {
+    var s = String(wrappedTxt || '').trim();
+    if (!s) return baseSingleH;
+    var lns = Math.max(s.split('\n').length, estimateWrappedVisualLines(s, cpl + 2));
+    if (lns <= 1) return baseSingleH;
+    if (lns === 2) return Math.max(baseSingleH + 10, 35);
+    return Math.ceil(lns * 13.0 + 14);
+  };
+  var tbmEduGroupsX = [];
+  for (var egi = 0; egi < tbmEduPlan.length; egi++) {
+    var epObj0 = tbmEduPlan[egi];
+    if (epObj0.workSpan === 2) {
+      var epNext0 = tbmEduPlan[egi + 1];
+      var epCont1W = wrapKoreanExcelText(epObj0.content, 40.5);
+      var epCont2W = wrapKoreanExcelText(epNext0 ? epNext0.content : '', 40.5);
+      var h1 = calcTbmContentRowH(epCont1W, 40.5, 19);
+      var h2 = calcTbmContentRowH(epCont2W, 40.5, 19);
+      var wFitM = fitTbmExcelWorkCell(epObj0.work, true, h1 + h2);
       if (wFitM.needH > h1 + h2) {
         var extraH = Math.ceil(wFitM.needH - (h1 + h2));
-        if (h1 < h2) {
-          var d1 = Math.min(extraH, h2 - h1);
-          h1 += d1; extraH -= d1;
-        } else if (h2 < h1) {
-          var d2 = Math.min(extraH, h1 - h2);
-          h2 += d2; extraH -= d2;
-        }
-        if (extraH > 0) {
-          var add1 = Math.ceil(extraH / 2);
-          h1 += add1;
-          h2 += (extraH - add1);
-        }
+        if (h1 < h2) { var d1 = Math.min(extraH, h2 - h1); h1 += d1; extraH -= d1; }
+        else if (h2 < h1) { var d2 = Math.min(extraH, h1 - h2); h2 += d2; extraH -= d2; }
+        if (extraH > 0) { var add1 = Math.ceil(extraH / 2); h1 += add1; h2 += (extraH - add1); }
       }
-      var note1 = String(epObj.note || '').trim();
-      var note2 = epNext ? String(epNext.note || '').trim() : '';
-      var mergeNote = !!(epNext && epNext.workSpan === 0 && (note1 === note2 || !note2));
-      var nFitM = null;
-      var nFit1 = null;
-      var nFit2 = null;
+      var note1 = String(epObj0.note || '').trim();
+      var note2 = epNext0 ? String(epNext0.note || '').trim() : '';
+      var mergeNote = !!(epNext0 && epNext0.workSpan === 0 && (note1 === note2 || !note2));
+      var nFitM = null, nFit1 = null, nFit2 = null;
       if (mergeNote) {
-        nFitM = fitTbmExcelNoteCell(epObj.note, true, h1 + h2);
+        nFitM = fitTbmExcelNoteCell(epObj0.note, true, h1 + h2);
         if (nFitM.needH > h1 + h2) {
           var extraN = Math.ceil(nFitM.needH - (h1 + h2));
           var addN1 = Math.ceil(extraN / 2);
-          h1 += addN1;
-          h2 += (extraN - addN1);
+          h1 += addN1; h2 += (extraN - addN1);
         }
       } else {
-        nFit1 = fitTbmExcelNoteCell(epObj.note, false, h1);
-        nFit2 = fitTbmExcelNoteCell(epNext ? epNext.note : '', false, h2);
+        nFit1 = fitTbmExcelNoteCell(epObj0.note, false, h1);
+        nFit2 = fitTbmExcelNoteCell(epNext0 ? epNext0.note : '', false, h2);
         h1 = Math.max(h1, nFit1.needH);
         h2 = Math.max(h2, nFit2.needH);
       }
-      sTbm.setRowHeight(tr, h1);
-      sTbm.setRowHeight(tr + 1, h2);
-      sTbm.setMerged(tr, 1, tr + 1, 3, wFitM.text, wFitM.style, h1);
-      sTbm.setMerged(tr, 4, tr, 10, epObj.content, 9, h1);
-      sTbm.setMerged(tr + 1, 4, tr + 1, 10, epNext ? epNext.content : '', 9, h2);
-      if (mergeNote) {
-        sTbm.setMerged(tr, 11, tr + 1, 12, nFitM.text, nFitM.style, h1);
-      } else {
-        sTbm.setMerged(tr, 11, tr, 12, nFit1.text, nFit1.style, h1);
-        sTbm.setMerged(tr + 1, 11, tr + 1, 12, nFit2.text, nFit2.style, h2);
-      }
-      tr += 2;
-      ei++;
+      tbmEduGroupsX.push({ span: 2, ep: epObj0, epNext: epNext0, cont1: epCont1W, cont2: epCont2W, h1: h1, h2: h2, totalH: h1 + h2, wFitM: wFitM, mergeNote: mergeNote, nFitM: nFitM, nFit1: nFit1, nFit2: nFit2 });
+      egi++;
     } else {
-      var eRowH = epObj.content.length > 42 ? 26 : 19;
-      var wFitS = fitTbmExcelWorkCell(epObj.work, false, eRowH);
-      var nFitS = fitTbmExcelNoteCell(epObj.note, false, eRowH);
+      var epContSW = wrapKoreanExcelText(epObj0.content, 40.5);
+      var eRowH = calcTbmContentRowH(epContSW, 40.5, 19);
+      var wFitS = fitTbmExcelWorkCell(epObj0.work, false, eRowH);
+      var nFitS = fitTbmExcelNoteCell(epObj0.note, false, eRowH);
       eRowH = Math.max(eRowH, wFitS.needH, nFitS.needH);
-      sTbm.setRowHeight(tr, eRowH);
-      sTbm.setMerged(tr, 1, tr, 3, wFitS.text, wFitS.style, eRowH);
-      sTbm.setMerged(tr, 4, tr, 10, epObj.content, 9, eRowH);
-      sTbm.setMerged(tr, 11, tr, 12, nFitS.text, nFitS.style, eRowH);
-      tr++;
+      tbmEduGroupsX.push({ span: 1, ep: epObj0, cont: epContSW, h: eRowH, totalH: eRowH, wFitS: wFitS, nFitS: nFitS });
     }
   }
-  if (tbmLayoutX.splitPages) {
-    sTbm.addRowBreak(tr - 1);
+  var tbmRiskRowsX = [];
+  for (var rgi = 0; rgi < tbmRiskCnt; rgi++) {
+    var rrObj0 = tbmRiskList[rgi];
+    var rCardObj0 = rrObj0 && rrObj0.cardId ? findCardById(rrObj0.cardId) : null;
+    var rCardLbl0 = rCardObj0 ? getCardTradeLabel(rCardObj0) : '';
+    var rHaz0 = wrapKoreanExcelText(rrObj0 ? (rrObj0.hazard || '') : '', 22);
+    var rMea0 = wrapKoreanExcelText(rrObj0 ? (rrObj0.measure || '') : '', 24);
+    var rRowH0 = Math.max(calcTbmContentRowH(rHaz0, 22, 20), calcTbmContentRowH(rMea0, 24, 20));
+    var rNoteFitX0 = fitTbmExcelNoteCell(rrObj0 ? (rrObj0.note || rCardLbl0) : '', false, rRowH0);
+    rRowH0 = Math.max(rRowH0, rNoteFitX0.needH);
+    tbmRiskRowsX.push({ rr: rrObj0, haz: rHaz0, mea: rMea0, h: rRowH0, noteFit: rNoteFitX0 });
+  }
+
+  var tbmMetaEndPct0 = tbmApprSpec ? tbmApprSpec.startPct : 100;
+  var tbmMetaCpl = Math.max(16, Math.floor(tbmMetaEndPct0 * 0.38));
+  var tbmPartnerWrapped = wrapKoreanExcelText('협력업체 : ' + allPartners, tbmMetaCpl, { commaFirst: true });
+  var tbmTradeWrapped = wrapKoreanExcelText('작업공종 : ' + allTrades, tbmMetaCpl, { commaFirst: true });
+  var tbmMetaCombined = tbmPartnerWrapped + '\n실시일자 : ' + dateKor + '\n' + tbmTradeWrapped;
+  var tbmMetaTotalLines = tbmMetaCombined.split('\n').length;
+  var tbmMetaNeedH = Math.max(48, Math.ceil(tbmMetaTotalLines * 14.5 + 10));
+  var tbmMetaH1 = 20;
+  var tbmMetaH2 = tbmApprSpec ? Math.max(30, Math.ceil((tbmMetaNeedH - 20) / 2)) : tbmMetaNeedH;
+  var tbmMetaH3 = tbmMetaH2;
+  var tbmApprBlockH = tbmApprSpec ? (tbmMetaH1 + tbmMetaH2 + tbmMetaH3) : tbmMetaNeedH;
+
+  var tbmTopFixedH = 26 + tbmApprBlockH + 6 + (20 + 19 + 20 + (shouldOutputRoster() ? 16 : 0) + 5) + (20 + 19 + state.daily.personalSafety.length * 19 + 16 + 5) + (20 + 19);
+  var tbmEduSumH = tbmEduGroupsX.reduce(function(acc, g) { return acc + g.totalH; }, 0);
+  var tbmRiskSumH = tbmRiskRowsX.reduce(function(acc, r) { return acc + r.h; }, 0);
+  var tbmTotalEstH = tbmTopFixedH + tbmEduSumH + 5 + (20 + 19) + tbmRiskSumH + 16 + 5 + (20 + 42);
+  // PDF가 1장인데 엑셀이 768pt를 넘으면 결재칸(60pt)은 유지하고 본문 행 높이만 비례 조정해 PDF와 같은 1장 맞춤
+  var tbmCompact1Page = false;
+  if (!tbmLayoutX.splitPages && tbmTotalEstH > 768) {
+    tbmCompact1Page = true;
+    var tbmCompactFixedH = (tbmTopFixedH - 12) + 4 + (18 + 18) + 15 + 4 + (18 + 38);
+    var tbmAvailRowsH = Math.max(240, 756 - tbmCompactFixedH);
+    var tbmRawRowsH = tbmEduSumH + tbmRiskSumH;
+    var tbmScale1P = tbmRawRowsH > 0 ? Math.min(1, tbmAvailRowsH / tbmRawRowsH) : 1;
+    tbmEduGroupsX.forEach(function(g) {
+      if (g.span === 2) {
+        g.h1 = Math.max(16, Math.floor(g.h1 * tbmScale1P));
+        g.h2 = Math.max(16, Math.floor(g.h2 * tbmScale1P));
+        g.totalH = g.h1 + g.h2;
+      } else {
+        g.h = Math.max(16, Math.floor(g.h * tbmScale1P));
+        g.totalH = g.h;
+      }
+    });
+    tbmRiskRowsX.forEach(function(r) {
+      r.h = Math.max(16, Math.floor(r.h * tbmScale1P));
+    });
+    tbmEduSumH = tbmEduGroupsX.reduce(function(acc, g) { return acc + g.totalH; }, 0);
+    tbmRiskSumH = tbmRiskRowsX.reduce(function(acc, r) { return acc + r.h; }, 0);
+    tbmTotalEstH = tbmCompactFixedH + tbmEduSumH + tbmRiskSumH;
+  }
+  var tbmNeedSplitX = !!tbmLayoutX.splitPages || tbmTotalEstH > 768;
+
+  // PDF의 splitPlan과 100% 동일한 쪽 수·쪽 나눔 위치 공유 (PDF 기준 3형식 일치)
+  var tbmXPagesPlan = [];
+  if (!tbmNeedSplitX) {
+    tbmXPagesPlan.push({ isFirst: true, blocks: [
+      { type: 'edu', continued: false, items: tbmEduGroupsX },
+      { type: 'risk', continued: false, items: tbmRiskRowsX, withFooter: true },
+      { type: 'notice' }
+    ]});
+  } else if (tbmLayoutX.splitPages && Array.isArray(tbmLayoutX.splitPlan) && tbmLayoutX.splitPlan.length > 0) {
+    var eduGroupCursor = 0;
+    tbmXPagesPlan = tbmLayoutX.splitPlan.map(function(pg) {
+      var blocksX = [];
+      pg.blocks.forEach(function(blk) {
+        if (blk.type === 'edu') {
+          var cnt = blk.groups.length;
+          blocksX.push({ type: 'edu', continued: !!blk.continued, items: tbmEduGroupsX.slice(eduGroupCursor, eduGroupCursor + cnt) });
+          eduGroupCursor += cnt;
+        } else if (blk.type === 'risk') {
+          blocksX.push({
+            type: 'risk',
+            continued: !!blk.continued,
+            items: blk.indices.map(function(idx) { return tbmRiskRowsX[idx]; }).filter(Boolean),
+            withFooter: !!blk.withFooter
+          });
+        } else if (blk.type === 'notice') {
+          blocksX.push({ type: 'notice' });
+        }
+      });
+      return { isFirst: !!pg.isFirst, blocks: blocksX };
+    });
+    // 각 분할 쪽의 행 높이 합계가 788pt를 넘지 않도록 다중행 여유를 미세 보정 (3줄 행 상하 여유 바닥값 보호)
+    var getTbmLineFloorH = function(txt1, txt2, txt3) {
+      var mL = Math.max(
+        txt1 ? String(txt1).split('\n').length : 1,
+        txt2 ? String(txt2).split('\n').length : 1,
+        txt3 ? String(txt3).split('\n').length : 1
+      );
+      if (mL >= 3) return 46;
+      if (mL === 2) return 31;
+      return 20;
+    };
+    tbmXPagesPlan.forEach(function(pg) {
+      var fixedH = pg.isFirst ? (tbmTopFixedH - 39) : (26 + 20 + 10);
+      var rowsH = 0;
+      pg.blocks.forEach(function(blk, bi) {
+        if (bi > 0) fixedH += 5;
+        if (blk.type === 'edu') {
+          fixedH += 39;
+          blk.items.forEach(function(g) { rowsH += g.totalH; });
+        } else if (blk.type === 'risk') {
+          fixedH += 39 + (blk.withFooter ? 16 : 0);
+          blk.items.forEach(function(r) { rowsH += r.h; });
+        } else if (blk.type === 'notice') {
+          fixedH += 62;
+        }
+      });
+      if (fixedH + rowsH > 788 && rowsH > 0) {
+        var ratioP = Math.max(0.80, (786 - fixedH) / rowsH);
+        pg.blocks.forEach(function(blk) {
+          if (blk.type === 'edu') {
+            blk.items.forEach(function(g) {
+              if (g.span === 2) {
+                var fl1 = getTbmLineFloorH(g.cont1, null, null);
+                var fl2 = getTbmLineFloorH(g.cont2, null, null);
+                g.h1 = Math.max(fl1, Math.floor(g.h1 * ratioP));
+                g.h2 = Math.max(fl2, Math.floor(g.h2 * ratioP));
+                g.totalH = g.h1 + g.h2;
+              } else {
+                var flS = getTbmLineFloorH(g.wFitS ? g.wFitS.text : '', g.cont, g.nFitS ? g.nFitS.text : '');
+                g.h = Math.max(flS, Math.floor(g.h * ratioP));
+                g.totalH = g.h;
+              }
+            });
+          } else if (blk.type === 'risk') {
+            blk.items.forEach(function(r) {
+              var flR = getTbmLineFloorH(r.haz, r.mea, r.noteFit ? r.noteFit.text : '');
+              r.h = Math.max(flR, Math.floor(r.h * ratioP));
+            });
+          }
+        });
+      }
+    });
   } else {
-    sTbm.setRowHeight(tr, 6); tr++;
+    var xBudget = 740;
+    var xContHeadH = 26 + 20 + 10;
+    var xPage = { isFirst: true, blocks: [] };
+    tbmXPagesPlan.push(xPage);
+    var xCurH = tbmTopFixedH;
+    var xEduBlk = { type: 'edu', continued: false, items: [] };
+    xPage.blocks.push(xEduBlk);
+    tbmEduGroupsX.forEach(function(g) {
+      if (xEduBlk.items.length > 0 && xCurH + g.totalH > xBudget) {
+        xPage = { isFirst: false, blocks: [] };
+        tbmXPagesPlan.push(xPage);
+        xCurH = xContHeadH + 39;
+        xEduBlk = { type: 'edu', continued: true, items: [] };
+        xPage.blocks.push(xEduBlk);
+      }
+      xEduBlk.items.push(g);
+      xCurH += g.totalH;
+    });
+    var firstRiskH = 6 + 39 + (tbmRiskRowsX[0] ? tbmRiskRowsX[0].h : 20);
+    var xRiskBlk;
+    if (xCurH + firstRiskH <= xBudget) {
+      xCurH += 6 + 39;
+      xRiskBlk = { type: 'risk', continued: false, items: [], withFooter: false };
+      xPage.blocks.push(xRiskBlk);
+    } else {
+      xPage = { isFirst: false, blocks: [] };
+      tbmXPagesPlan.push(xPage);
+      xCurH = xContHeadH + 39;
+      xRiskBlk = { type: 'risk', continued: false, items: [], withFooter: false };
+      xPage.blocks.push(xRiskBlk);
+    }
+    tbmRiskRowsX.forEach(function(rObj, rIdx) {
+      var footNeed = (rIdx === tbmRiskRowsX.length - 1) ? 16 : 0;
+      if (xRiskBlk.items.length > 0 && xCurH + rObj.h + footNeed > xBudget) {
+        xPage = { isFirst: false, blocks: [] };
+        tbmXPagesPlan.push(xPage);
+        xCurH = xContHeadH + 39;
+        xRiskBlk = { type: 'risk', continued: true, items: [], withFooter: false };
+        xPage.blocks.push(xRiskBlk);
+      }
+      xRiskBlk.items.push(rObj);
+      xCurH += rObj.h;
+    });
+    xRiskBlk.withFooter = true;
+    xCurH += 16;
+    if (xCurH + 68 > xBudget) {
+      xPage = { isFirst: false, blocks: [] };
+      tbmXPagesPlan.push(xPage);
+    }
+    xPage.blocks.push({ type: 'notice' });
   }
 
-  sTbm.setMerged(tr, 1, tr, 12, '4. 위험성평가 상등급 전파', 2, 20); tr++;
-  sTbm.setMerged(tr, 1, tr, 4, '작업명/위험요소', 4, 19);
-  sTbm.setMerged(tr, 5, tr, 9, '작업대책', 4, 19);
-  sTbm.setMerged(tr, 10, tr, 10, '해당여부', 4, 19);
-  sTbm.setMerged(tr, 11, tr, 12, '비고', 4, 19); tr++;
-  for (var ri = 0; ri < tbmRiskCnt; ri++) {
-    var rrObj = tbmRiskList[ri];
-    var rCardObj = rrObj && rrObj.cardId ? findCardById(rrObj.cardId) : null;
-    var rCardLbl = rCardObj ? getCardTradeLabel(rCardObj) : '';
-    var rHaz = rrObj ? (rrObj.hazard || '') : '';
-    var rMea = rrObj ? (rrObj.measure || '') : '';
-    var rRowH = (rHaz.length > 26 || rMea.length > 32) ? 26 : 20;
-    var rNoteFitX = fitTbmExcelNoteCell(rrObj ? (rrObj.note || rCardLbl) : '', false, rRowH);
-    rRowH = Math.max(rRowH, rNoteFitX.needH);
-    sTbm.setMerged(tr, 1, tr, 4, rHaz, 9, rRowH);
-    sTbm.setMerged(tr, 5, tr, 9, rMea, 9, rRowH);
-    sTbm.setCell(tr, 10, rrObj ? (rrObj.applicable || '') : '', 10, rRowH);
-    sTbm.setMerged(tr, 11, tr, 12, rNoteFitX.text, rNoteFitX.style, rRowH);
+  var tbmXPageCount = tbmXPagesPlan.length;
+  var sTbm = wb.addSheet(sanitizeExcelSheetName('TBM일지', usedSheetNames), tbmGrid.widths, tbmXPageCount);
+  var tr = 1;
+  var writeTbmEduGroupX = function(g) {
+    if (g.span === 2) {
+      sTbm.setRowHeight(tr, g.h1);
+      sTbm.setRowHeight(tr + 1, g.h2);
+      setTbmBox(tr, 0, tr + 1, 21, g.wFitM.text, g.wFitM.style, g.h1);
+      setTbmBox(tr, 21, tr, 86.5, g.cont1 != null ? g.cont1 : g.ep.content, 9, g.h1);
+      setTbmBox(tr + 1, 21, tr + 1, 86.5, g.cont2 != null ? g.cont2 : (g.epNext ? g.epNext.content : ''), 9, g.h2);
+      if (g.mergeNote) {
+        setTbmBox(tr, 86.5, tr + 1, 100, g.nFitM.text, g.nFitM.style, g.h1);
+      } else {
+        setTbmBox(tr, 86.5, tr, 100, g.nFit1.text, g.nFit1.style, g.h1);
+        setTbmBox(tr + 1, 86.5, tr + 1, 100, g.nFit2.text, g.nFit2.style, g.h2);
+      }
+      tr += 2;
+    } else {
+      sTbm.setRowHeight(tr, g.h);
+      setTbmBox(tr, 0, tr, 21, g.wFitS.text, g.wFitS.style, g.h);
+      setTbmBox(tr, 21, tr, 86.5, g.cont != null ? g.cont : g.ep.content, 9, g.h);
+      setTbmBox(tr, 86.5, tr, 100, g.nFitS.text, g.nFitS.style, g.h);
+      tr++;
+    }
+  };
+  var writeTbmRiskRowX = function(rObj) {
+    setTbmBox(tr, 0, tr, 38, rObj.haz, 9, rObj.h);
+    setTbmBox(tr, 38, tr, 79, rObj.mea, 9, rObj.h);
+    setTbmBox(tr, 79, tr, 86.5, rObj.rr ? (rObj.rr.applicable || '') : '', 10, rObj.h);
+    setTbmBox(tr, 86.5, tr, 100, rObj.noteFit.text, rObj.noteFit.style, rObj.h);
     tr++;
-  }
-  sTbm.setMerged(tr, 1, tr, 12, '※ 사전 위험성 평가 내용 중 해당하는 내용 사항 사전 기입 후 금일 해당여부에 O/X', 3, 16); tr++;
-  sTbm.setRowHeight(tr, 6); tr++;
+  };
 
-  sTbm.setMerged(tr, 1, tr, 12, '5. 공지사항 및 건의사항', 2, 20); tr++;
-  sTbm.setMerged(tr, 1, tr + 1, 12, state.daily.tbmNotice || '', 7, 21);
-  sTbm.setRowHeight(tr + 1, 21);
+  tbmXPagesPlan.forEach(function(pg, pIdx) {
+    if (pIdx > 0) {
+      sTbm.addRowBreak(tr - 1);
+    }
+    var tbmTitleTxt = tbmXPageCount > 1 ? ('TBM 일지 (' + (pIdx + 1) + '/' + tbmXPageCount + ')') : 'TBM 일지';
+    sTbm.setMerged(tr, 1, tr, tbmC, tbmTitleTxt, 8, 26); tr++;
+    if (pg.isFirst) {
+      if (tbmApprSpec) {
+        var tbmMetaEndPct = tbmApprSpec.startPct;
+        setTbmBox(tr, 0, tr + 2, tbmMetaEndPct, tbmMetaCombined, 0, tbmMetaH1);
+        writeExcelApprovalBlock(sTbm, tr, { grid: tbmGrid, pctSpec: tbmApprSpec, labelStyle: 4, roleStyle: 10 });
+        sTbm.setRowHeight(tr, tbmMetaH1);
+        sTbm.setRowHeight(tr + 1, tbmMetaH2);
+        sTbm.setRowHeight(tr + 2, tbmMetaH3);
+        tr += 3;
+      } else {
+        setTbmBox(tr, 0, tr, 100, tbmMetaCombined, 0, tbmMetaNeedH);
+        tr += 1;
+      }
+      var tSecH = tbmCompact1Page ? 18 : 20;
+      var tHdrH = tbmCompact1Page ? 18 : 19;
+      var tGapH = tbmCompact1Page ? 4 : 5;
+      var tNoteH = tbmCompact1Page ? 15 : 16;
+      sTbm.setRowHeight(tr, tbmCompact1Page ? 4 : 6); tr++;
+
+      sTbm.setMerged(tr, 1, tr, tbmC, '1. 참석대상 확인', 2, tSecH); tr++;
+      setTbmBox(tr, 0, tr, 24, '대상인원', 4, tHdrH);
+      setTbmBox(tr, 24, tr, 48, '참석인원', 4, tHdrH);
+      setTbmBox(tr, 48, tr, 72, '미참석인원', 4, tHdrH);
+      setTbmBox(tr, 72, tr, 100, '비고', 4, tHdrH); tr++;
+      setTbmBox(tr, 0, tr, 24, st.total + '명', 10, tSecH);
+      setTbmBox(tr, 24, tr, 48, st.att + '명', 10, tSecH);
+      setTbmBox(tr, 48, tr, 72, st.abs > 0 ? st.abs + '명' : '-', 5, tSecH);
+      setTbmBox(tr, 72, tr, 100, state.daily.attendNote || '', 6, tSecH); tr++;
+      if (shouldOutputRoster()) {
+        sTbm.setMerged(tr, 1, tr, tbmC, '※ 참석자명단 별첨', 3, tNoteH); tr++;
+      }
+      sTbm.setRowHeight(tr, tGapH); tr++;
+
+      sTbm.setMerged(tr, 1, tr, tbmC, '2. 개인 안전요소 확인 (V체크)', 2, tSecH); tr++;
+      setTbmBox(tr, 0, tr, 36, '확인사항', 4, tHdrH);
+      setTbmBox(tr, 36, tr, 62, '판정', 4, tHdrH);
+      setTbmBox(tr, 62, tr, 100, '특이사항', 4, tHdrH); tr++;
+      state.daily.personalSafety.forEach(function(ps) {
+        var judge = (ps.status === '양호' ? '☑ 양호 / ☐ 불량' : '☐ 양호 / ☑ 불량');
+        setTbmBox(tr, 0, tr, 36, ps.label, 6, tHdrH);
+        setTbmBox(tr, 36, tr, 62, judge, 5, tHdrH);
+        setTbmBox(tr, 62, tr, 100, ps.note || '', 6, tHdrH);
+        tr++;
+      });
+      sTbm.setMerged(tr, 1, tr, tbmC, '※ 1) 작업에 적합한 보호구를 착용하였는지 여부. 2) 몸살 감기 등의 증상이나 기타 증상 여부 3) 숙취 등 전일 음주의 영향 여부', 3, tNoteH); tr++;
+      sTbm.setRowHeight(tr, tGapH); tr++;
+    } else {
+      sTbm.setMerged(tr, 1, tr, tbmC, '실시일자 : ' + dateKor, 0, 20); tr++;
+      sTbm.setRowHeight(tr, 10); tr++;
+    }
+
+    var tSecH2 = tbmCompact1Page ? 18 : 20;
+    var tHdrH2 = tbmCompact1Page ? 18 : 19;
+    var tGapH2 = tbmCompact1Page ? 4 : 5;
+    var tNoteH2 = tbmCompact1Page ? 15 : 16;
+    var tNotRowH = tbmCompact1Page ? 19 : 21;
+    if (!tbmNeedSplitX && !tbmCompact1Page && tbmXPageCount === 1) {
+      var remForNotice = Math.max(0, 748 - tbmTotalEstH);
+      tNotRowH = Math.min(54, Math.max(21, 21 + Math.floor(remForNotice / 2)));
+    }
+    pg.blocks.forEach(function(blk, bIdx) {
+      if (bIdx > 0) {
+        sTbm.setRowHeight(tr, tGapH2); tr++;
+      }
+      if (blk.type === 'edu') {
+        setTbmBox(tr, 0, tr, 62, '3. 안전교육 사항' + (blk.continued ? ' (계속)' : ''), 2, tSecH2);
+        setTbmBox(tr, 62, tr, 100, '[건설기술 진흥법 시행령 제103조 안전교육 사항]', 14, tSecH2); tr++;
+        setTbmBox(tr, 0, tr, 21, '작업사항', 4, tHdrH2);
+        setTbmBox(tr, 21, tr, 86.5, '교육 내용', 4, tHdrH2);
+        setTbmBox(tr, 86.5, tr, 100, '비고', 4, tHdrH2); tr++;
+        blk.items.forEach(writeTbmEduGroupX);
+      } else if (blk.type === 'risk') {
+        sTbm.setMerged(tr, 1, tr, tbmC, '4. 위험성평가 상등급 전파' + (blk.continued ? ' (계속)' : ''), 2, tSecH2); tr++;
+        setTbmBox(tr, 0, tr, 38, '작업명/위험요소', 4, tHdrH2);
+        setTbmBox(tr, 38, tr, 79, '작업대책', 4, tHdrH2);
+        setTbmBox(tr, 79, tr, 86.5, '해당여부', 4, tHdrH2);
+        setTbmBox(tr, 86.5, tr, 100, '비고', 4, tHdrH2); tr++;
+        blk.items.forEach(writeTbmRiskRowX);
+        if (blk.withFooter) {
+          sTbm.setMerged(tr, 1, tr, tbmC, '※ 사전 위험성 평가 내용 중 해당하는 내용 사항 사전 기입 후 금일 해당여부에 O/X', 3, tNoteH2); tr++;
+        }
+      } else if (blk.type === 'notice') {
+        sTbm.setMerged(tr, 1, tr, tbmC, '5. 공지사항 및 건의사항', 2, tSecH2); tr++;
+        sTbm.setMerged(tr, 1, tr + 1, tbmC, wrapKoreanExcelText(state.daily.tbmNotice || '', 54), 22, tNotRowH);
+        sTbm.setRowHeight(tr + 1, tNotRowH);
+        tr += 2;
+      }
+    });
+  });
 
   // =========================================================================
-  // 출력 순서 5: 사진대지 (쪽마다 제목·공종명 머리글 + 큰 사진 세로 2장/쪽 + rowBreaks)
+  // 출력 순서 5: 사진대지 (쪽마다 제목·공종명 머리글 + 큰 사진 세로 2장/쪽 · PDF 열 비율[22/26/22/30] 일치)
   // =========================================================================
   var photoList = getTbmPhotosForPhotoSheet();
   var photoPages = Math.max(1, Math.ceil(photoList.length / 2));
-  var sPhoto = wb.addSheet(sanitizeExcelSheetName('사진대지', usedSheetNames), [18, 24, 18, 28], photoPages);
+  var sPhoto = wb.addSheet(sanitizeExcelSheetName('사진대지', usedSheetNames), [22, 26, 22, 30], photoPages);
   var pr = 1;
 
+  var photoTradeHeadWrapped = wrapKoreanExcelText('공종명 : ' + allTrades, 40, { commaFirst: true });
+  var photoTradeHeadLines = Math.max(1, photoTradeHeadWrapped.split('\n').length);
+  var photoTradeHeadH = photoTradeHeadLines > 1 ? Math.max(32, photoTradeHeadLines * 15 + 8) : 24;
   for (var pp = 0; pp < photoPages; pp++) {
     var photoPair = photoList.slice(pp * 2, pp * 2 + 2);
     sPhoto.setMerged(pr, 1, pr, 4, '사진대지', 1, 30); pr++;
-    sPhoto.setMerged(pr, 1, pr, 4, '공종명 : ' + allTrades, 2, 24); pr++;
+    sPhoto.setMerged(pr, 1, pr, 4, photoTradeHeadWrapped, 2, photoTradeHeadH); pr++;
     sPhoto.setRowHeight(pr, 8); pr++;
 
     photoPair.forEach(function(item, pIdx) {
-      sPhoto.setCell(pr, 1, '일 자', 4, 24);
+      sPhoto.setCell(pr, 1, '일 자', 10, 24);
       sPhoto.setCell(pr, 2, dateKor, 5, 24);
-      sPhoto.setCell(pr, 3, '사진설명', 4, 24);
+      sPhoto.setCell(pr, 3, '사진설명', 10, 24);
       sPhoto.setCell(pr, 4, item.isBlankForm ? '' : (item.caption || 'TBM 실시 사진'), 5, 24); pr++;
 
       var imgStart = pr;
-      var imgEnd = pr + 13; // 14행 × 19pt ≈ 266pt 큰 사진
-      for (var k = imgStart; k <= imgEnd; k++) sPhoto.setRowHeight(k, 19);
-      sPhoto.setMerged(imgStart, 1, imgEnd, 4, item.dataUrl ? '' : (item.isBlankForm ? '' : '(TBM 실시 사진 미첨부)'), 5, 19);
+      var imgEnd = pr + 13; // 14행 × 21.5pt = 301pt (PDF 103mm·한글과 1~2장 모두 크기 통일)
+      for (var k = imgStart; k <= imgEnd; k++) sPhoto.setRowHeight(k, 21.5);
+      sPhoto.setMerged(imgStart, 1, imgEnd, 4, item.dataUrl ? '' : (item.isBlankForm ? '' : '(TBM 실시 사진 미첨부)'), 5, 21.5);
       if (item.dataUrl) {
-        sPhoto.addImageToRange(item.dataUrl, imgStart, 1, imgEnd, 4, 57150);
+        sPhoto.addImageToRange(item.dataUrl, imgStart, 1, imgEnd, 4, 108000);
       }
       pr = imgEnd + 1;
       if (pIdx < photoPair.length - 1) {
@@ -20087,11 +21151,11 @@ function populateDailyDocsWorkbook(wb) {
     var rosterEntries = buildRosterEntries();
     var rosterDispStats = getRosterDisplayStats(rosterEntries);
     var rPageCount = Math.max(1, Math.ceil(rosterEntries.length / 30));
-    var sRoster = wb.addSheet(sanitizeExcelSheetName('참석자명단', usedSheetNames), [6, 14, 13, 16, 6, 14, 13, 16], rPageCount);
+    var sRoster = wb.addSheet(sanitizeExcelSheetName('참석자명단', usedSheetNames), [6, 14, 14, 16, 6, 14, 14, 16], rPageCount);
     var rRow = 1;
     var rosterEduTitleFit = fitRosterEduTitleForOutput(getEffectiveRosterEduTitle());
     var rosterEduTitle = rosterEduTitleFit.text;
-    var rosterEduStyle = rosterEduTitleFit.lines > 1 ? 20 : 2;
+    var rosterEduStyle = 2;
     var rosterEduRowH = rosterEduTitleFit.lines >= 3 ? 49 : (rosterEduTitleFit.lines === 2 ? 34 : 19);
     var rawRosterSummaryLines = buildRosterEduSummaryLines();
     var fittedExcelSummary = fitRosterSummaryLines(rawRosterSummaryLines, [
@@ -20100,37 +21164,53 @@ function populateDailyDocsWorkbook(wb) {
       { style: 16, charsPerLine: 43, maxLines: 8 },
       { style: 19, charsPerLine: 47, maxLines: 9 }
     ]);
-    var rosterSummaryText = fittedExcelSummary.lines.map(function(line) { return '• ' + line; }).join('\n');
+    var rosterSummaryWrapCpl = fittedExcelSummary.stage.charsPerLine <= 34 ? 32 : (fittedExcelSummary.stage.charsPerLine <= 40 ? 36 : 41);
+    var rosterSummaryText = fittedExcelSummary.lines.map(function(line) {
+      return wrapKoreanExcelText('• ' + line, rosterSummaryWrapCpl);
+    }).join('\n');
     var rosterSummaryStyle = fittedExcelSummary.stage.style;
     var rosterStatText = formatRosterStatText(rosterDispStats);
     var rosterEducator = getRosterEducatorInfo();
     var fitExcelRosterRole = function(entryObj) {
       var clean = formatRosterRoleForOutput(entryObj);
       var w = calcRosterVisualWidth(clean);
-      if (w <= 9) return { text: clean, style: 5 };
-      if (w <= 15) return { text: clean, style: 15 };
-      return {
-        text: w > 28 ? truncateRosterByVisualWidth(clean, 27) : clean,
-        style: 18
-      };
+      if (w <= 8.2) return { text: clean, style: 5 };
+      var splitClean = clean;
+      var pIdxR = clean.indexOf('(');
+      if (pIdxR > 0) {
+        var leftPart = clean.slice(0, pIdxR).trim();
+        var rightPart = clean.slice(pIdxR).trim();
+        splitClean = leftPart + '\n' + wrapKoreanExcelText(rightPart, 8.8);
+      } else {
+        splitClean = wrapKoreanExcelText(clean, 8.2);
+      }
+      if (w <= 16) return { text: splitClean, style: 15 };
+      var capped = w > 28 ? truncateRosterByVisualWidth(clean, 27) : clean;
+      var pIdxR2 = capped.indexOf('(');
+      var splitCap = (pIdxR2 > 0)
+        ? (capped.slice(0, pIdxR2).trim() + '\n' + wrapKoreanExcelText(capped.slice(pIdxR2).trim(), 10.5))
+        : wrapKoreanExcelText(capped, 10.5);
+      return { text: splitCap, style: 18 };
     };
 
     var rosterDocTitle = getRosterDocTitle();
+    var rosterEduLineWrapped = wrapKoreanExcelText('교육구분  :  ' + rosterEduTitle, 42);
+    var rosterEduFinalRowH = Math.max(rosterEduRowH, rosterEduLineWrapped.split('\n').length * 15 + 6);
     for (var rp = 0; rp < rPageCount; rp++) {
-      sRoster.setMerged(rRow, 1, rRow, 8, rosterDocTitle, 1, 26); rRow++;
-      sRoster.setMerged(rRow, 1, rRow, 8, '현 장 명  :  ' + siteName, 2, 19); rRow++;
-      sRoster.setMerged(rRow, 1, rRow, 8, '교육일자  :  ' + dateDot, 2, 19); rRow++;
-      sRoster.setMerged(rRow, 1, rRow, 8, '교육구분  :  ' + rosterEduTitle, rosterEduStyle, rosterEduRowH); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, rosterDocTitle, 21, 26); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, '현 장 명  :  ' + siteName, 0, 19); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, '교육일자  :  ' + dateDot, 0, 19); rRow++;
+      sRoster.setMerged(rRow, 1, rRow, 8, rosterEduLineWrapped, 0, rosterEduFinalRowH); rRow++;
       sRoster.setRowHeight(rRow, 6); rRow++;
 
-      sRoster.setCell(rRow, 1, 'NO', 4, 21);
-      sRoster.setCell(rRow, 2, '직종', 4, 21);
-      sRoster.setCell(rRow, 3, '성명', 4, 21);
-      sRoster.setCell(rRow, 4, '서명', 4, 21);
-      sRoster.setCell(rRow, 5, 'NO', 4, 21);
-      sRoster.setCell(rRow, 6, '직종', 4, 21);
-      sRoster.setCell(rRow, 7, '성명', 4, 21);
-      sRoster.setCell(rRow, 8, '서명', 4, 21); rRow++;
+      sRoster.setCell(rRow, 1, 'NO', 10, 21);
+      sRoster.setCell(rRow, 2, '직종', 10, 21);
+      sRoster.setCell(rRow, 3, '성명', 10, 21);
+      sRoster.setCell(rRow, 4, '서명', 10, 21);
+      sRoster.setCell(rRow, 5, 'NO', 10, 21);
+      sRoster.setCell(rRow, 6, '직종', 10, 21);
+      sRoster.setCell(rRow, 7, '성명', 10, 21);
+      sRoster.setCell(rRow, 8, '서명', 10, 21); rRow++;
 
       var baseI = rp * 30;
       for (var rowI = 0; rowI < 15; rowI++) {
@@ -20141,9 +21221,9 @@ function populateDailyDocsWorkbook(wb) {
         if (lEntry) {
           var lRoleFit = fitExcelRosterRole(lEntry);
           sRoster.setCell(rRow, 2, lRoleFit.text, lRoleFit.style, 28);
-          sRoster.setCell(rRow, 3, lEntry.name || '', 5, 28);
+          sRoster.setCell(rRow, 3, lEntry.name || '', 10, 28);
           sRoster.setCell(rRow, 4, (lEntry.attended === false) ? '(미참석)' : '', 5, 28);
-          if (lEntry.attended !== false && lEntry.signature) sRoster.addImageToRange(lEntry.signature, rRow, 4, rRow, 4, 22860);
+          if (lEntry.attended !== false && lEntry.signature) sRoster.addImageToRange(lEntry.signature, rRow, 4, rRow, 4, 57150);
         } else {
           sRoster.setCell(rRow, 2, '', 5, 28);
           sRoster.setCell(rRow, 3, '', 5, 28);
@@ -20154,9 +21234,9 @@ function populateDailyDocsWorkbook(wb) {
         if (rEntry) {
           var rRoleFit = fitExcelRosterRole(rEntry);
           sRoster.setCell(rRow, 6, rRoleFit.text, rRoleFit.style, 28);
-          sRoster.setCell(rRow, 7, rEntry.name || '', 5, 28);
+          sRoster.setCell(rRow, 7, rEntry.name || '', 10, 28);
           sRoster.setCell(rRow, 8, (rEntry.attended === false) ? '(미참석)' : '', 5, 28);
-          if (rEntry.attended !== false && rEntry.signature) sRoster.addImageToRange(rEntry.signature, rRow, 8, rRow, 8, 22860);
+          if (rEntry.attended !== false && rEntry.signature) sRoster.addImageToRange(rEntry.signature, rRow, 8, rRow, 8, 57150);
         } else {
           sRoster.setCell(rRow, 6, '', 5, 28);
           sRoster.setCell(rRow, 7, '', 5, 28);
@@ -20168,18 +21248,29 @@ function populateDailyDocsWorkbook(wb) {
       sRoster.setRowHeight(rRow, 8); rRow++;
       // 아래 교육 확인 칸 (표 모양)
       sRoster.setMerged(rRow, 1, rRow, 8, '교 육 확 인', 4, 20); rRow++;
-      sRoster.setMerged(rRow, 1, rRow + 3, 2, '교육 내용\n요약', 4, 23);
-      sRoster.setMerged(rRow, 3, rRow + 3, 8, rosterSummaryText, rosterSummaryStyle, 23);
-      for (var bx = rRow + 1; bx <= rRow + 3; bx++) sRoster.setRowHeight(bx, 23);
+      sRoster.setMerged(rRow, 1, rRow + 3, 2, '교육 내용\n요약', 4, 25);
+      sRoster.setMerged(rRow, 3, rRow + 3, 8, rosterSummaryText, rosterSummaryStyle, 25);
+      for (var bx = rRow + 1; bx <= rRow + 3; bx++) sRoster.setRowHeight(bx, 25);
       rRow += 4;
       sRoster.setMerged(rRow, 1, rRow, 2, '인원 집계', 4, 22);
       sRoster.setMerged(rRow, 3, rRow, 8, rosterStatText, 6, 22); rRow++;
-      sRoster.setMerged(rRow, 1, rRow, 2, '교육 실시자', 4, 34);
-      sRoster.setMerged(rRow, 3, rRow, 5, rosterEducator.display, 5, 34);
-      sRoster.setCell(rRow, 6, '서명 (인)', 4, 34);
-      sRoster.setMerged(rRow, 7, rRow, 8, '', 5, 34);
+      var educatorSignNameX = rosterEducator.name || rosterEducator.display || '';
+      sRoster.setMerged(rRow, 1, rRow, 2, '교육 실시자', 4, 60);
+      sRoster.setMerged(rRow, 3, rRow, 5, rosterEducator.display, 5, 60);
+      sRoster.setCell(rRow, 6, '서명 (인)', 4, 60);
+      sRoster.setMerged(rRow, 7, rRow, 8, educatorSignNameX, 5, 60);
       if (rosterEducator.sigUrl) {
-        sRoster.addImageToRange(rosterEducator.sigUrl, rRow, 7, rRow, 8, 22860);
+        var eduSigReady = resolveWorkPlanExportSig(rosterEducator.sigUrl);
+        var eduSigSpec = getWorkPlanSignSpec(eduSigReady);
+        sRoster.addFloatingOverlayImage(eduSigReady, {
+          r1: rRow,
+          r2: rRow,
+          c1: 7,
+          c2: 8,
+          targetHeightMm: eduSigSpec ? eduSigSpec.heightMm : WP_STAMP_HEIGHT_MM,
+          vMode: 'approval',
+          kind: eduSigSpec ? eduSigSpec.kind : 'stamp'
+        });
       }
       if (rp < rPageCount - 1) {
         sRoster.addRowBreak(rRow);
@@ -20222,34 +21313,38 @@ function parseExcelMergeRef(ref) {
 function mapExcelStyleToHwpx(styleId, wpHwpxMap) {
   // charPr 0~9: 맑은 고딕 (작업계획서 외 모든 서류 전용, 무변경)
   // charPr 10~18: 바탕 (작업계획서 전용 — PDF 작업계획서와 글꼴·크기·굵기·제목 자간 일치)
-  // paraPr: 0=LEFT 120%, 1=CENTER 120%, 2=RIGHT 120%, 3=LEFT 112%, 4=CENTER 112%, 5=LEFT 100%(구분행), 6=CENTER 100%(표·그림)
-  // borderFill 1~7: 기존 공용 (작업계획서 외 서류 전용), 8~: 작업계획서 전용(좌우 개방·상하 굵은 검정·내부 회색·작성방법 채움)
+  // paraPr 0~6: 작업계획서 전용 (무변경)
+  // paraPr 7~13: 작업계획서 외 서류 전용 (KEEP_WORD 어절 단위 줄바꿈 + PDF 수준 줄 간격 130~138%)
+  // borderFill 1~8: 공용 (작업계획서 외 서류 전용), 9~: 작업계획서 전용
   var sid = Number(styleId) || 0;
-  if (sid >= 21 && wpHwpxMap && wpHwpxMap[sid]) {
+  if (sid >= 24 && wpHwpxMap && wpHwpxMap[sid]) {
     return wpHwpxMap[sid];
   }
   switch (sid) {
-    case 1:  return { charPr: 1, paraPr: 1, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 2:  return { charPr: 2, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 3:  return { charPr: 3, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 4:  return { charPr: 4, paraPr: 4, borderFill: 4, vertAlign: 'CENTER', bordered: true };
-    case 5:  return { charPr: 0, paraPr: 1, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 6:  return { charPr: 0, paraPr: 0, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 7:  return { charPr: 0, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 8:  return { charPr: 0, paraPr: 2, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 9:  return { charPr: 5, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 10: return { charPr: 4, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 11: return { charPr: 3, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 12: return { charPr: 4, paraPr: 1, borderFill: 5, vertAlign: 'CENTER', bordered: true };
-    case 13: return { charPr: 6, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 14: return { charPr: 6, paraPr: 2, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    case 15: return { charPr: 6, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 16: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 17: return { charPr: 7, paraPr: 3, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 18: return { charPr: 8, paraPr: 4, borderFill: 3, vertAlign: 'CENTER', bordered: true };
-    case 19: return { charPr: 8, paraPr: 3, borderFill: 3, vertAlign: 'TOP',    bordered: true };
-    case 20: return { charPr: 2, paraPr: 3, borderFill: 2, vertAlign: 'CENTER', bordered: false };
-    default: return { charPr: 0, paraPr: 0, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 1:  return { charPr: 1,  paraPr: 8,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 2:  return { charPr: 2,  paraPr: 7,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 3:  return { charPr: 3,  paraPr: 12, borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 4:  return { charPr: 4,  paraPr: 11, borderFill: 4, vertAlign: 'CENTER', bordered: true };
+    case 5:  return { charPr: 0,  paraPr: 8,  borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 6:  return { charPr: 0,  paraPr: 7,  borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 7:  return { charPr: 0,  paraPr: 10, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 8:  return { charPr: 19, paraPr: 8,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 9:  return { charPr: 5,  paraPr: 7,  borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 10: return { charPr: 4,  paraPr: 11, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 11: return { charPr: 0,  paraPr: 8,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 12: return { charPr: 0,  paraPr: 9,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 13: return { charPr: 6,  paraPr: 10, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 14: return { charPr: 6,  paraPr: 9,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 15: return { charPr: 6,  paraPr: 11, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 16: return { charPr: 7,  paraPr: 12, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 17: return { charPr: 7,  paraPr: 12, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 18: return { charPr: 8,  paraPr: 13, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    case 19: return { charPr: 8,  paraPr: 12, borderFill: 3, vertAlign: 'TOP',    bordered: true };
+    case 20: return { charPr: 21, paraPr: 7,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 21: return { charPr: 20, paraPr: 8,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
+    case 22: return { charPr: 0,  paraPr: 7,  borderFill: 8, vertAlign: 'CENTER', bordered: true };
+    case 23: return { charPr: 22, paraPr: 11, borderFill: 3, vertAlign: 'CENTER', bordered: true };
+    default: return { charPr: 0,  paraPr: 7,  borderFill: 2, vertAlign: 'CENTER', bordered: false };
   }
 }
 
@@ -20327,7 +21422,7 @@ function buildHwpxHeaderXml(wpBorderDefs) {
   };
 
   var extraBfs = Array.isArray(wpBorderDefs) ? wpBorderDefs : [];
-  var borderFillsXml = '<hh:borderFills itemCnt="' + (7 + extraBfs.length) + '">' +
+  var borderFillsXml = '<hh:borderFills itemCnt="' + (8 + extraBfs.length) + '">' +
     makeBorderFill(1, 'NONE', null) +
     makeBorderFill(2, 'NONE', 'none') +
     makeBorderFill(3, 'SOLID', null) +
@@ -20335,18 +21430,19 @@ function buildHwpxHeaderXml(wpBorderDefs) {
     makeBorderFill(5, 'SOLID', '#BBBBBB') +
     makeBorderFill(6, 'SOLID', null, { right: 'NONE' }) +
     makeBorderFill(7, 'SOLID', null, { left: 'NONE' }) +
+    makeBorderFill(8, 'SOLID', null, { left: 'NONE', right: 'NONE' }) +
     extraBfs.map(makeWpBorderFill).join('') +
     '</hh:borderFills>';
 
   var charSpecs = [
-    // 0~9: 맑은 고딕 (작업계획서 외 모든 서류 전용, 무변경)
+    // 0~9: 맑은 고딕 (작업계획서 외 모든 서류 전용)
     { id: 0,  h: 900,  bold: false, color: '#000000', font: 0, spacing: 0 },
-    { id: 1,  h: 1500, bold: true,  color: '#000000', font: 0, spacing: 0 },
+    { id: 1,  h: 1800, bold: true,  color: '#000000', font: 0, spacing: 0 },
     { id: 2,  h: 1000, bold: true,  color: '#000000', font: 0, spacing: 0 },
     { id: 3,  h: 800,  bold: false, color: '#333333', font: 0, spacing: 0 },
     { id: 4,  h: 850,  bold: true,  color: '#000000', font: 0, spacing: 0 },
     { id: 5,  h: 850,  bold: false, color: '#000000', font: 0, spacing: 0 },
-    { id: 6,  h: 750,  bold: false, color: '#000000', font: 0, spacing: 0 },
+    { id: 6,  h: 820,  bold: false, color: '#000000', font: 0, spacing: 0 },
     { id: 7,  h: 700,  bold: false, color: '#000000', font: 0, spacing: 0 },
     { id: 8,  h: 700,  bold: false, color: '#000000', font: 0, spacing: 0 },
     { id: 9,  h: 400,  bold: false, color: '#000000', font: 0, spacing: 0 },
@@ -20359,7 +21455,12 @@ function buildHwpxHeaderXml(wpBorderDefs) {
     { id: 15, h: 780,  bold: false, color: '#000000', font: 1, spacing: 0 },  // 작성방법 본문 7.8pt
     { id: 16, h: 800,  bold: false, color: '#000000', font: 1, spacing: 0 },  // compact 본문·하단 용지표기 8pt
     { id: 17, h: 700,  bold: false, color: '#000000', font: 1, spacing: 0 },  // dense 본문 7pt
-    { id: 18, h: 400,  bold: false, color: '#000000', font: 1, spacing: 0 }   // 작업계획서 빈 구분행 전용
+    { id: 18, h: 400,  bold: false, color: '#000000', font: 1, spacing: 0 },  // 작업계획서 빈 구분행 전용
+    { id: 19, h: 1650, bold: true,  color: '#000000', font: 0, spacing: 0 },  // TBM일지 제목 16.5pt (PDF 일치)
+    { id: 20, h: 1600, bold: true,  color: '#000000', font: 0, spacing: 0, underline: true }, // 참석자명단 제목 16pt 밑줄 (PDF 일치)
+    { id: 21, h: 950,  bold: false, color: '#000000', font: 0, spacing: 0, underline: true }, // 점검표 공사명 밑줄 보통 글씨 (PDF 일치)
+    { id: 22, h: 850,  bold: true,  color: '#000000', font: 0, spacing: 0 },  // 교육대상공종 굵은 8.5pt (PDF 일치)
+    { id: 23, h: 800,  bold: false, color: '#000000', font: 0, spacing: 0 }   // 긴 TBM 1쪽 본문 8.0pt (행 압축 시 위·아래 여백 확보)
   ];
   var charPropsXml = '<hh:charProperties itemCnt="' + charSpecs.length + '">' + charSpecs.map(function(cs) {
     var fn = cs.font || 0;
@@ -20371,7 +21472,7 @@ function buildHwpxHeaderXml(wpBorderDefs) {
       '<hh:relSz hangul="100" latin="100" hanja="100" japanese="100" other="100" symbol="100" user="100"/>' +
       '<hh:offset hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>' +
       (cs.bold ? '<hh:bold/>' : '') +
-      '<hh:underline type="NONE" shape="SOLID" color="#000000"/>' +
+      '<hh:underline type="' + (cs.underline ? 'BOTTOM' : 'NONE') + '" shape="SOLID" color="#000000"/>' +
       '<hh:strikeout shape="NONE" color="#000000"/>' +
       '<hh:outline type="NONE"/>' +
       '<hh:shadow type="NONE" color="#C0C0C0" offsetX="10" offsetY="10"/>' +
@@ -20389,21 +21490,31 @@ function buildHwpxHeaderXml(wpBorderDefs) {
     '</hh:numbering></hh:numberings>';
 
   var paraSpecs = [
-    { id: 0, align: 'LEFT',   ls: 120 },
-    { id: 1, align: 'CENTER', ls: 120 },
-    { id: 2, align: 'RIGHT',  ls: 120 },
-    { id: 3, align: 'LEFT',   ls: 112 },
-    { id: 4, align: 'CENTER', ls: 112 },
-    { id: 5, align: 'LEFT',   ls: 100 },
-    { id: 6, align: 'CENTER', ls: 100 }
+    // 0~6: 작업계획서 및 기본 구분/그림용 (무변경)
+    { id: 0,  align: 'LEFT',   ls: 120, keepWord: false },
+    { id: 1,  align: 'CENTER', ls: 120, keepWord: false },
+    { id: 2,  align: 'RIGHT',  ls: 120, keepWord: false },
+    { id: 3,  align: 'LEFT',   ls: 112, keepWord: false },
+    { id: 4,  align: 'CENTER', ls: 112, keepWord: false },
+    { id: 5,  align: 'LEFT',   ls: 100, keepWord: false },
+    { id: 6,  align: 'CENTER', ls: 100, keepWord: false },
+    // 7~13: 작업계획서 외 서류 전용 (어절 단위 줄바꿈 KEEP_WORD + PDF 수준 줄 간격 130~138%)
+    { id: 7,  align: 'LEFT',   ls: 136, keepWord: true },
+    { id: 8,  align: 'CENTER', ls: 130, keepWord: true },
+    { id: 9,  align: 'RIGHT',  ls: 130, keepWord: true },
+    { id: 10, align: 'LEFT',   ls: 138, keepWord: true },
+    { id: 11, align: 'CENTER', ls: 125, keepWord: true },
+    { id: 12, align: 'LEFT',   ls: 124, keepWord: true },
+    { id: 13, align: 'CENTER', ls: 116, keepWord: true }
   ];
   var paraPropsXml = '<hh:paraProperties itemCnt="' + paraSpecs.length + '">' + paraSpecs.map(function(ps) {
+    var wordMode = ps.keepWord ? 'KEEP_WORD' : 'BREAK_WORD';
     var marginBlock = '<hh:margin><hc:intent value="0" unit="HWPUNIT"/><hc:left value="0" unit="HWPUNIT"/><hc:right value="0" unit="HWPUNIT"/><hc:prev value="0" unit="HWPUNIT"/><hc:next value="0" unit="HWPUNIT"/></hh:margin>' +
       '<hh:lineSpacing type="PERCENT" value="' + ps.ls + '" unit="HWPUNIT"/>';
     return '<hh:paraPr id="' + ps.id + '" tabPrIDRef="0" condense="0" fontLineHeight="0" snapToGrid="0" suppressLineNumbers="0" checked="0" textDir="LTR">' +
       '<hh:align horizontal="' + ps.align + '" vertical="BASELINE"/>' +
       '<hh:heading type="NONE" idRef="0" level="0"/>' +
-      '<hh:breakSetting breakLatinWord="BREAK_WORD" breakNonLatinWord="BREAK_WORD" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>' +
+      '<hh:breakSetting breakLatinWord="' + wordMode + '" breakNonLatinWord="' + wordMode + '" widowOrphan="0" keepWithNext="0" keepLines="0" pageBreakBefore="0" lineWrap="BREAK"/>' +
       '<hh:autoSpacing eAsianEng="0" eAsianNum="0"/>' +
       '<hp:switch>' +
         '<hp:case hp:required-namespace="http://www.hancom.co.kr/hwpml/2016/HwpUnitChar">' + marginBlock + '</hp:case>' +
@@ -20471,7 +21582,7 @@ function buildHwpxFromWorkbook(model) {
       if (Object.prototype.hasOwnProperty.call(wpHwpxBorderIdMap, bfKey)) {
         bfId = wpHwpxBorderIdMap[bfKey];
       } else {
-        bfId = 8 + wpHwpxBorderDefs.length;
+        bfId = 9 + wpHwpxBorderDefs.length;
         wpHwpxBorderDefs.push({ id: bfId, borders: bCode, fill: sp.fill });
         wpHwpxBorderIdMap[bfKey] = bfId;
       }
@@ -20499,8 +21610,8 @@ function buildHwpxFromWorkbook(model) {
   var getCellText = function(cell) {
     if (!cell || cell.t === 'empty') return '';
     if (cell.t === 'n') return String(cell.v);
-    // 붙여넣은 글 속 탭 문자(\t)는 한글 XML 텍스트 노드에서 공백으로 안전하게 치환
-    if (cell.t === 's') return sharedStrings[cell.v] != null ? String(sharedStrings[cell.v]).replace(/\t/g, ' ') : '';
+    // 붙여넣은 글 속 탭 문자(\t)는 공백으로, 한컴 바탕 글꼴에서 빈칸으로 빠지는 전각 가타카나 가운뎃점(U+30FB)은 표준 가운뎃점(U+00B7)으로 치환
+    if (cell.t === 's') return sharedStrings[cell.v] != null ? String(sharedStrings[cell.v]).replace(/\t/g, ' ').replace(/\u30fb/g, '\u00b7') : '';
     return '';
   };
 
@@ -20667,23 +21778,23 @@ function buildHwpxFromWorkbook(model) {
         }
       }
 
-      // 3) 쪽 높이 상한(MAX_PAGE_TABLE_H)에 맞춰 세로 비례 축소 (1쪽 넘침 방지)
-      var totalPt = 0;
-      keptRows.forEach(function(kr) { totalPt += kr.heightPt; });
-      var totalRawHu = Math.round(totalPt * 100);
-      var scaleY = (totalRawHu > MAX_PAGE_TABLE_H && totalRawHu > 0) ? (MAX_PAGE_TABLE_H / totalRawHu) : 1;
-      var rowHeightsHu = keptRows.map(function(kr) {
-        return Math.max(350, Math.round(kr.heightPt * 100 * scaleY));
-      });
-      var tableTotalH = rowHeightsHu.reduce(function(a, b) { return a + b; }, 0);
-
-      // 4) 이미지들을 소유자 앵커 셀에 매핑 (작업계획서 떠 있는 서명은 본문 문단에 PAPER 좌표로 별도 배치)
+      // 3) 이미지들을 소유자 앵커 셀에 매핑 (떠 있는 서명은 본문 문단에 PAPER 좌표로 별도 배치)
       var cellImagesMap = {}; // "anchorR,anchorC" -> [im...]
       var pageFloatingImgs = [];
+      var protectedKeptIdx = {};
       (ws.images || []).forEach(function(im) {
         if (im.r1 < rStart || im.r1 > rEnd) return;
         if (im.mode === 'floatingOverlay') {
           pageFloatingImgs.push(im);
+          if (im.vMode === 'approval') {
+            var pkStart = origRowToKeptIdx[im.r1];
+            var pkEnd = (im.r2 != null && origRowToKeptIdx[im.r2] !== undefined) ? origRowToKeptIdx[im.r2] : pkStart;
+            if (pkStart !== undefined) {
+              for (var pk = pkStart; pk <= pkEnd; pk++) protectedKeptIdx[pk] = true;
+              var pkHead = origRowToKeptIdx[im.r1 - 1];
+              if (pkHead !== undefined) protectedKeptIdx[pkHead] = true;
+            }
+          }
           return;
         }
         var owner = coveredMap[im.r1 + ',' + im.c1];
@@ -20693,6 +21804,34 @@ function buildHwpxFromWorkbook(model) {
         if (!cellImagesMap[aKey]) cellImagesMap[aKey] = [];
         cellImagesMap[aKey].push(im);
       });
+
+      // 4) 쪽 높이 상한(MAX_PAGE_TABLE_H)에 맞춰 세로 비례 축소 (결재칸·직책 행 높이는 축소 제외)
+      var totalPt = 0;
+      var fixedRawHu = 0;
+      var flexRawHu = 0;
+      keptRows.forEach(function(kr, kIdx2) {
+        totalPt += kr.heightPt;
+        var rawH = Math.round(kr.heightPt * 100);
+        if (protectedKeptIdx[kIdx2]) fixedRawHu += rawH;
+        else flexRawHu += rawH;
+      });
+      var totalRawHu = Math.round(totalPt * 100);
+      var isDenseTbmPage = (ws.name === 'TBM일지' && boundaries.length > 2 && totalRawHu > MAX_PAGE_TABLE_H);
+      var pageMaxTableH = isDenseTbmPage ? 76400 : MAX_PAGE_TABLE_H;
+      var scaleY = 1;
+      if (totalRawHu > pageMaxTableH && totalRawHu > 0) {
+        if (fixedRawHu > 0 && flexRawHu > 0 && (pageMaxTableH - fixedRawHu) > flexRawHu * 0.4) {
+          scaleY = (pageMaxTableH - fixedRawHu) / flexRawHu;
+        } else {
+          scaleY = pageMaxTableH / totalRawHu;
+          protectedKeptIdx = {};
+        }
+      }
+      var rowHeightsHu = keptRows.map(function(kr, kIdx2) {
+        var mult = protectedKeptIdx[kIdx2] ? 1 : scaleY;
+        return Math.max(350, Math.round(kr.heightPt * 100 * mult));
+      });
+      var tableTotalH = rowHeightsHu.reduce(function(a, b) { return a + b; }, 0);
 
       // 미리보기 텍스트(PrvText.txt)용 첫 셀 제목 수집
       var firstRowObj = ws.rows[rStart];
@@ -20751,8 +21890,29 @@ function buildHwpxFromWorkbook(model) {
 
           var charPrId = isSpacerRow ? (isWpSheet ? 18 : 9) : stInfo.charPr;
           var paraPrId = isSpacerRow ? 5 : stInfo.paraPr;
-          var padLR = stInfo.bordered ? 85 : 35;
-          var padTB = isSpacerRow ? 0 : (stInfo.bordered ? 45 : 20);
+          var isLeftTextCell = (paraPrId === 7 || paraPrId === 10 || paraPrId === 12);
+          var padLR = stInfo.bordered
+            ? (isWpSheet ? 85 : (isLeftTextCell ? 360 : 140))
+            : (isWpSheet ? 35 : 80);
+          var padL = padLR;
+          var padR = padLR;
+          var padTB = isSpacerRow ? 0 : (stInfo.bordered
+            ? (isWpSheet ? 45 : (stInfo.vertAlign === 'TOP' ? 320 : 200))
+            : (isWpSheet ? 20 : 50));
+          // 긴 TBM 압축 쪽: 교육·위험성평가 본문 글자 8.0pt·줄간격 축소 및 좌·상·하 안쪽 여백 확보
+          if (isDenseTbmPage && !isSpacerRow && stInfo.bordered && (charPrId === 5 || charPrId === 6)) {
+            charPrId = 23;
+            if (paraPrId === 7) paraPrId = 12;
+            else if (paraPrId === 8) paraPrId = 11;
+            if (isLeftTextCell) {
+              padL = 520;
+              padR = 360;
+            } else {
+              padL = 220;
+              padR = 220;
+            }
+            padTB = 240;
+          }
 
           // 이미지 XML 준비
           var picXmls = [];
@@ -20780,8 +21940,10 @@ function buildHwpxFromWorkbook(model) {
               availW = Math.max(900, Math.min(imBoxW - 200, Math.floor(cellW * 0.42)));
               availH = Math.max(700, Math.min(imBoxH - 250, 2100));
             } else {
-              var padX = Math.min(260, Math.floor(cellW * 0.06));
-              var padY = Math.min(260, Math.floor(cellH * 0.06));
+              var isPhotoSheet = String(ws.name || '').indexOf('사진대지') === 0;
+              var isBigPhotoCell = (!isWpSheet && cellH >= 6000);
+              var padX = isBigPhotoCell ? (isPhotoSheet ? 1150 : 280) : Math.min(260, Math.floor(cellW * 0.06));
+              var padY = isBigPhotoCell ? (isPhotoSheet ? 1150 : 280) : Math.min(260, Math.floor(cellH * 0.06));
               availW = Math.max(500, cellW - padLR * 2 - padX * 2);
               availH = Math.max(500, cellH - padTB * 2 - padY * 2);
             }
@@ -20840,7 +22002,7 @@ function buildHwpxFromWorkbook(model) {
               '<hp:cellAddr colAddr="' + (c - 1) + '" rowAddr="' + ki + '"/>' +
               '<hp:cellSpan colSpan="' + cSpan + '" rowSpan="' + rSpan + '"/>' +
               '<hp:cellSz width="' + cellW + '" height="' + cellH + '"/>' +
-              '<hp:cellMargin left="' + padLR + '" right="' + padLR + '" top="' + padTB + '" bottom="' + padTB + '"/>' +
+              '<hp:cellMargin left="' + padL + '" right="' + padR + '" top="' + padTB + '" bottom="' + padTB + '"/>' +
             '</hp:tc>'
           );
         }
@@ -20876,15 +22038,39 @@ function buildHwpxFromWorkbook(model) {
             for (var xc = 1; xc < im.c1; xc++) xStart += colWidthsHu[xc - 1] || 0;
             var spanW = 0;
             for (var xsc = im.c1; xsc <= im.c2; xsc++) spanW += colWidthsHu[xsc - 1] || 0;
+            // 결재칸·작업계획서 가로로 긴 손서명: 칸 폭 안으로 비율 유지 축소
+            if (im.kind === 'signature' && ratio > 0) {
+              var maxDrawW = 0;
+              if (im.vMode === 'approval' && spanW > 0) {
+                maxDrawW = Math.max(200, spanW - Math.round(1.5 * HWPUNIT_PER_MM));
+              } else if (im.maxWidthMm > 0) {
+                var mmCapW = Math.round(im.maxWidthMm * HWPUNIT_PER_MM);
+                maxDrawW = (spanW > 0) ? Math.min(mmCapW, Math.max(200, spanW - Math.round(1.0 * HWPUNIT_PER_MM))) : mmCapW;
+              }
+              if (maxDrawW > 0 && drawW > maxDrawW) {
+                drawW = maxDrawW;
+                drawH = Math.max(200, Math.round(drawW / ratio));
+              }
+            }
             var cx = xStart + spanW / 2;
-            var kIdx = origRowToKeptIdx[im.r1];
-            if (kIdx === undefined) return;
+            var kStart = origRowToKeptIdx[im.r1];
+            if (kStart === undefined) return;
+            var kEnd = (im.r2 != null && origRowToKeptIdx[im.r2] !== undefined) ? origRowToKeptIdx[im.r2] : kStart;
+            if (kEnd < kStart) kEnd = kStart;
             var yStart = tableTopY;
-            for (var yr = 0; yr < kIdx; yr++) yStart += rowHeightsHu[yr] || 0;
-            var curRowH = rowHeightsHu[kIdx] || 2400;
-            var cy = (im.vMode === 'bottom')
-              ? (yStart + curRowH - 45 - 450)
-              : (yStart + curRowH / 2);
+            for (var yr = 0; yr < kStart; yr++) yStart += rowHeightsHu[yr] || 0;
+            var curBoxH = 0;
+            for (var kr2 = kStart; kr2 <= kEnd; kr2++) curBoxH += rowHeightsHu[kr2] || 2400;
+            if (curBoxH <= 0) curBoxH = 2400;
+            var cy;
+            if (im.vMode === 'bottom') {
+              cy = yStart + curBoxH - 45 - 450;
+            } else if (im.vMode === 'approval') {
+              var apprRatioH = (im.kind === 'signature') ? 0.5 : APPR_STAMP_V_RATIO;
+              cy = yStart + curBoxH * apprRatioH;
+            } else {
+              cy = yStart + curBoxH / 2;
+            }
             var hOff = Math.round(cx - drawW / 2);
             var vOff = Math.round(cy - drawH / 2);
             floatingXmls.push(buildFloatingPicXml(binId, drawW, drawH, hOff, vOff, 10 + fIdx, im.mediaFilename));
@@ -27578,18 +28764,30 @@ function openEasyPreviewModal() {
     btn.disabled = (fk === 'edu' && pc.edu === 0) || (fk === 'roster' && pc.roster === 0);
   });
   easyUiState.easyPreviewFilter = 'all';
-  container.innerHTML = buildAllDocsHtml();
-  hydrateSafeImages(container);
-  var rawSheets = Array.prototype.slice.call(container.querySelectorAll('.doc-sheet'));
-  rawSheets.forEach(function(sh) {
-    var wrap = document.createElement('div');
-    wrap.className = 'easy-preview-sheet-wrap';
-    sh.parentNode.insertBefore(wrap, sh);
-    wrap.appendChild(sh);
-  });
+  var renderEasyPreviewNow = function() {
+    container.innerHTML = buildAllDocsHtml();
+    hydrateSafeImages(container);
+    var rawSheets = Array.prototype.slice.call(container.querySelectorAll('.doc-sheet'));
+    rawSheets.forEach(function(sh) {
+      var wrap = document.createElement('div');
+      wrap.className = 'easy-preview-sheet-wrap';
+      sh.parentNode.insertBefore(wrap, sh);
+      wrap.appendChild(sh);
+    });
+    applyEasyPreviewFilter();
+    setTimeout(fitEasyPreviewScale, 0);
+  };
   modal.classList.add('open');
-  applyEasyPreviewFilter();
-  setTimeout(fitEasyPreviewScale, 0);
+  if (hasPendingWorkPlanTransparentSigs()) {
+    var eSeq = (openEasyPreviewModal._seq = (openEasyPreviewModal._seq || 0) + 1);
+    prepareWorkPlanTransparentSigs().then(function() {
+      if (openEasyPreviewModal._seq === eSeq && modal.classList.contains('open')) {
+        renderEasyPreviewNow();
+      }
+    });
+  } else {
+    renderEasyPreviewNow();
+  }
   return true;
 }
 
