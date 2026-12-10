@@ -983,6 +983,71 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   color: var(--ink-muted);
   margin-top: 2px;
 }
+.reviewer-reg-consent-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.reviewer-reg-consent-date {
+  font-size: 12px;
+  color: var(--success);
+  font-weight: 700;
+  background: var(--success-soft);
+  border: 1px solid #8fd1a4;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.reviewer-reg-warn {
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid #f0b429;
+  background: #fff8e1;
+  color: #7a4f01;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.reviewer-reg-info-note {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.reviewer-reg-guide-list {
+  margin: 8px 0 0;
+  padding: 8px 12px 8px 26px;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.reviewer-reg-guide-list li + li {
+  margin-top: 3px;
+}
+.reviewer-reg-consent-row .big-check {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.reviewer-reg-consent-row .big-check.is-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.easy-reviewer-reg-box {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+}
 
 /* ===== 전체 화면 연속 서명 모드 (휴대폰 가로·세로 대응) ===== */
 .batch-sig-overlay {
@@ -4513,7 +4578,7 @@ body.mode-detail .easy-only { display: none !important; }
       <div class="easy-field">
         <label for="easyMyName">내 이름 <span class="easy-req-badge">필수</span></label>
         <input type="text" id="easyMyName" placeholder="예) 홍길동">
-        <span class="easy-help">작성자·검토자·점검자·강사·현장대리인 칸에 자동 입력됩니다.</span>
+        <span class="easy-help">작성자·안전관리자·점검자·강사·현장대리인 칸에 자동 입력됩니다.</span>
       </div>
 
       <div class="easy-field">
@@ -4523,7 +4588,7 @@ body.mode-detail .easy-only { display: none !important; }
       </div>
 
       <div class="easy-field">
-        <label>내 도장 / 서명 그림 <span class="easy-opt-badge">선택 · 자동 날인</span></label>
+        <label>내 도장 / 서명 그림 <span class="easy-opt-badge">선택 · 자동 적용</span></label>
         <div class="btn-row">
           <label class="btn btn-primary easy-btn-lg" for="inputEasyMySigFile">도장·서명 그림 올리기</label>
           <input type="file" id="inputEasyMySigFile" accept="image/*" style="display:none;">
@@ -4531,6 +4596,41 @@ body.mode-detail .easy-only { display: none !important; }
         </div>
         <span class="easy-help">도장 사진을 올리면 흰 배경이 자동으로 투명해집니다.</span>
         <div id="easyMySigPreview"></div>
+      </div>
+
+      <div class="easy-field">
+        <label for="easyReviewerName">감리자(검토자) 이름 <span class="easy-opt-badge">선택 · 작업계획서 검토자</span></label>
+        <input type="text" id="easyReviewerName" placeholder="예) 김감리">
+        <div id="easyReviewerEmptyHint" class="reviewer-reg-warn" style="display:none;margin-top:6px;margin-bottom:0;">감리자(검토자) 이름을 넣으세요.</div>
+        <span class="easy-help">작업계획서 검토자 칸에 들어갑니다. 감리 대상 공사는 감리자 이름을 적으세요.</span>
+      </div>
+
+      <div class="easy-field">
+        <label>감리자(검토자) 서명 등록 <span class="easy-opt-badge">선택 · 본인 동의 시</span></label>
+        <div class="easy-reviewer-reg-box" id="easyReviewerRegBox">
+          <span class="easy-help" style="display:block;margin-top:0;margin-bottom:8px;">감리자 본인의 동의를 받은 경우에만 등록하세요. 동의가 없으면 ③ 사람·서명에서 그날 직접 서명을 받습니다.</span>
+          <div id="easyReviewerRegSelfNotice" class="reviewer-reg-info-note" style="display:none;"></div>
+          <div id="easyReviewerRegNameWarn" class="reviewer-reg-warn" style="display:none;"></div>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary easy-btn-lg" id="btnEasyDrawReviewerRegSig">화면에 서명 그리기</button>
+            <label class="btn easy-btn-lg" for="inputEasyReviewerRegSigFile">서명 그림 올리기 (배경 투명)</label>
+            <input type="file" id="inputEasyReviewerRegSigFile" accept="image/*" style="display:none;">
+            <button type="button" class="btn btn-danger easy-btn-lg" id="btnEasyClearReviewerRegSig">서명 지우기</button>
+          </div>
+          <div id="easyReviewerRegPreviewBox" style="margin-bottom:10px;"></div>
+          <div class="reviewer-reg-consent-row">
+            <label class="big-check" style="padding:8px 12px;" id="easyReviewerRegConsentLabel">
+              <input type="checkbox" id="easyReviewerRegConsent">
+              <span id="easyReviewerRegConsentText">검토자 ○○○ 님에게서 이 서명을 작업계획서 검토자 칸에 매일 자동으로 찍는 데 동의를 받았습니다.</span>
+            </label>
+            <span id="easyReviewerRegConsentDateBadge" class="reviewer-reg-consent-date" style="display:none;"></span>
+          </div>
+          <ul class="reviewer-reg-guide-list">
+            <li>동의는 문자나 서면으로 받아 보관하세요.</li>
+            <li>동의를 거두면 이 체크를 끄거나 [서명 지우기]를 누르세요.</li>
+            <li>서명이 찍히면 감리자가 검토한 것이 되므로, 작업계획서를 감리자에게 꼭 보내 확인받으세요.</li>
+          </ul>
+        </div>
       </div>
 
       <div class="easy-field" style="margin-bottom:20px;">
@@ -4754,7 +4854,7 @@ body.mode-detail .easy-only { display: none !important; }
 
     <div class="card">
       <h2 class="card-title">내 도장 / 서명 그림 (사용자 = 현장대리인)</h2>
-      <p class="card-desc">화면에 직접 그리거나 빨간 원 도장·서명 그림 파일(PNG/JPG)을 올리면 <strong>흰 배경을 자동으로 투명 처리</strong>해 글자 위에 겹쳐 찍힙니다. 작업계획서 작성자·검토자(나 자신 체크 시)·현장대리인 결재칸에 매일 자동 날인됩니다.</p>
+      <p class="card-desc">화면에 직접 그리거나 빨간 원 도장·서명 그림 파일(PNG/JPG)을 올리면 <strong>흰 배경을 자동으로 투명 처리</strong>해 글자 위에 겹쳐 찍힙니다. 작업계획서 작성자·검토자(나 자신 체크 시)·현장대리인 결재칸에 매일 자동 적용됩니다.</p>
       <div class="btn-row" style="margin-bottom:12px;">
         <button type="button" class="btn btn-primary" id="btnDrawMySig">화면에 서명 그리기</button>
         <label class="btn" for="inputMySigFile">도장·서명 그림 올리기 (배경 투명)</label>
@@ -4765,13 +4865,39 @@ body.mode-detail .easy-only { display: none !important; }
       <div class="btn-row">
         <label class="big-check" style="padding:8px 12px;">
           <input type="checkbox" id="cfgApplySigAuthor">
-          <span>작업계획서 '계획서 작성자' 칸에 내 도장/서명 자동 날인</span>
+          <span>작업계획서 '계획서 작성자' 칸에 내 도장/서명 자동 적용</span>
         </label>
         <label class="big-check" style="padding:8px 12px;">
           <input type="checkbox" id="cfgReviewerIsSelf">
-          <span>검토자가 나 자신(작성자와 같은 사람) — 검토자 칸에도 내 도장/서명 자동 날인</span>
+          <span>검토자가 나 자신(작성자와 같은 사람) — 감리 대상이 아닌 공사의 내부용으로만 쓰세요. 감리 대상 공사는 감리자가 검토해야 하므로 쓸 수 없습니다(건축공사 감리세부기준, 건축법 제25조①).</span>
         </label>
       </div>
+    </div>
+
+    <div class="card" id="reviewerRegCard">
+      <h2 class="card-title">검토자(감리자) 서명 등록</h2>
+      <p class="card-desc">감리자 본인의 동의를 받은 경우에만 등록하세요. 동의가 없으면 쉬운 모드 ③ 사람·서명(상세 모드는 2단계)에서 그날 직접 서명을 받습니다.</p>
+      <div id="reviewerRegSelfNotice" class="reviewer-reg-info-note" style="display:none;"></div>
+      <div id="reviewerRegNameWarn" class="reviewer-reg-warn" style="display:none;"></div>
+      <div class="btn-row" style="margin-bottom:12px;">
+        <button type="button" class="btn btn-primary" id="btnDrawReviewerRegSig">화면에 서명 그리기</button>
+        <label class="btn" for="inputReviewerRegSigFile">서명 그림 올리기 (배경 투명)</label>
+        <input type="file" id="inputReviewerRegSigFile" accept="image/*" style="display:none;">
+        <button type="button" class="btn btn-danger" id="btnClearReviewerRegSig">서명 지우기</button>
+      </div>
+      <div id="reviewerRegPreviewBox" style="margin-bottom:12px;"></div>
+      <div class="reviewer-reg-consent-row">
+        <label class="big-check" style="padding:8px 12px;" id="reviewerRegConsentLabel">
+          <input type="checkbox" id="cfgReviewerRegConsent">
+          <span id="reviewerRegConsentText">검토자 ○○○ 님에게서 이 서명을 작업계획서 검토자 칸에 매일 자동으로 찍는 데 동의를 받았습니다.</span>
+        </label>
+        <span id="reviewerRegConsentDateBadge" class="reviewer-reg-consent-date" style="display:none;"></span>
+      </div>
+      <ul class="reviewer-reg-guide-list">
+        <li>동의는 문자나 서면으로 받아 보관하세요.</li>
+        <li>동의를 거두면 이 체크를 끄거나 [서명 지우기]를 누르세요.</li>
+        <li>서명이 찍히면 감리자가 검토한 것이 되므로, 작업계획서를 감리자에게 꼭 보내 확인받으세요.</li>
+      </ul>
     </div>
 
     <div class="card">
@@ -5191,6 +5317,7 @@ body.mode-detail .easy-only { display: none !important; }
       <button type="button" class="btn btn-sm" id="btnCloseSigModal">닫기</button>
     </div>
     <p class="card-desc" style="margin-top:0;">아래 흰 칸에 손가락이나 마우스로 정자 또는 서명을 그려 주세요.</p>
+    <div id="sigModalRegNotice" class="reviewer-reg-info-note" style="display:none;"></div>
     <div class="sig-canvas-wrap">
       <canvas id="sigCanvas" width="520" height="220"></canvas>
     </div>
@@ -5707,7 +5834,7 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.6';
+var APP_VERSION = 'v1.7';
 var APP_RELEASE_DATE = '2026-12-10';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
@@ -9449,13 +9576,27 @@ function hydrateSafeImages(rootEl) {
   }
 }
 
+function normalizeReviewerRegFields(cfgObj) {
+  if (!cfgObj || typeof cfgObj !== 'object') return cfgObj;
+  var safeRegSig = sanitizeImageDataUrl(cfgObj.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var revName = String(cfgObj.reviewer || '').trim();
+  var regName = safeRegSig ? String(cfgObj.reviewerRegName || '').trim() : '';
+  var consentValid = !!(cfgObj.reviewerRegConsent && safeRegSig && revName && regName && revName === regName);
+  cfgObj.reviewerRegSignature = safeRegSig;
+  cfgObj.reviewerRegName = regName;
+  cfgObj.reviewerRegConsent = consentValid;
+  cfgObj.reviewerRegConsentDate = consentValid ? String(cfgObj.reviewerRegConsentDate || '').trim() : '';
+  cfgObj._reviewerRegCleared = !!(cfgObj._reviewerRegCleared && !safeRegSig);
+  return cfgObj;
+}
+
 function captureConfigSnapshot(cfg) {
   var c = cfg || (typeof state !== 'undefined' && state && state.config) || {};
   var rawAppr = Array.isArray(c.approvals) && c.approvals.length > 0 ? c.approvals : [
     { role: '담당', name: '', stampImage: '', selfConfirmed: false, useMyStamp: false },
     { role: '현장대리인', name: '', stampImage: '', selfConfirmed: false, useMyStamp: true }
   ];
-  return {
+  var snap = {
     siteName: c.siteName || '',
     defaultPlace: c.defaultPlace || '',
     author: c.author || '',
@@ -9469,6 +9610,11 @@ function captureConfigSnapshot(cfg) {
     applySigAuthor: !!c.applySigAuthor,
     reviewerIsSelf: !!c.reviewerIsSelf,
     mySignature: sanitizeImageDataUrl(c.mySignature, MAX_SIG_DATAURL_BYTES),
+    reviewerRegSignature: sanitizeImageDataUrl(c.reviewerRegSignature, MAX_SIG_DATAURL_BYTES),
+    reviewerRegConsent: !!c.reviewerRegConsent,
+    reviewerRegConsentDate: String(c.reviewerRegConsentDate || '').trim(),
+    reviewerRegName: String(c.reviewerRegName || '').trim(),
+    _reviewerRegCleared: !!c._reviewerRegCleared,
     approvals: rawAppr.slice(0, 4).map(function(a) {
       var safeStamp = sanitizeImageDataUrl(a && a.stampImage, MAX_SIG_DATAURL_BYTES);
       return {
@@ -9480,6 +9626,7 @@ function captureConfigSnapshot(cfg) {
       };
     })
   };
+  return normalizeReviewerRegFields(snap);
 }
 
 function normalizeConfigSnapshot(raw) {
@@ -9730,6 +9877,11 @@ function createDefaultState() {
       mySignature: '',
       applySigAuthor: true,
       reviewerIsSelf: false,
+      reviewerRegSignature: '',
+      reviewerRegConsent: false,
+      reviewerRegConsentDate: '',
+      reviewerRegName: '',
+      _reviewerRegCleared: false,
       partners: [],
       myEmail: '',
       myMailProvider: 'auto',
@@ -9759,6 +9911,8 @@ function createDefaultState() {
       cards: [createTradeCard({ id: 'card_1', trade: TRADE_LIST[0], _isInitialDefault: true })],
       tradeUids: {},           // { 사용자공종명: uid } (옛 날짜 복사 시 이름 재사용·변경 구분용)
       reviewerSignature: '',
+      _reviewerSignedName: '',
+      _reviewerSignedEmptyName: false,
       _reviewerSigInvalidated: false,
       planIssues: '',
       attendNote: '',
@@ -10971,6 +11125,8 @@ function mergeLoadedState(loaded) {
   }
   base.config.mySignature = sanitizeImageDataUrl(base.config.mySignature, MAX_SIG_DATAURL_BYTES);
   base.config.reviewerIsSelf = !!base.config.reviewerIsSelf;
+  base.config._reviewerRegCleared = !!(loaded.config && loaded.config._reviewerRegCleared);
+  normalizeReviewerRegFields(base.config);
   if (!Array.isArray(base.config.partners)) base.config.partners = [];
   if (loaded.config && loaded.config._easySetupDone !== undefined) {
     base.config._easySetupDone = !!loaded.config._easySetupDone;
@@ -11082,6 +11238,11 @@ function mergeLoadedState(loaded) {
     base.daily._snapshotLocked = !!(ld._snapshotLocked && base.daily.configSnapshot);
     base.daily._legacyNoSnapshot = !!(ld._legacyNoSnapshot && !base.daily.configSnapshot);
     if (ld.reviewerSignature !== undefined) base.daily.reviewerSignature = sanitizeImageDataUrl(ld.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+    var loadedSignedEmptyFlag = !!(base.daily.reviewerSignature && ld._reviewerSignedEmptyName);
+    base.daily._reviewerSignedName = (base.daily.reviewerSignature && !loadedSignedEmptyFlag && ld._reviewerSignedName !== undefined) ? String(ld._reviewerSignedName || '').trim() : '';
+    var loadedRevCfg = base.daily.configSnapshot || base.config;
+    var loadedEffRevName = getEffectiveReviewerName(loadedRevCfg);
+    base.daily._reviewerSignedEmptyName = !!(base.daily.reviewerSignature && (loadedSignedEmptyFlag || (!base.daily._reviewerSignedName && !loadedEffRevName)));
     base.daily._reviewerSigInvalidated = !!(ld._reviewerSigInvalidated && !base.daily.reviewerSignature);
     base.daily._deletedPhotoIds = normalizeDeletedPhotoIds(ld._deletedPhotoIds);
     if (ld.planIssues !== undefined) base.daily.planIssues = ld.planIssues;
@@ -11273,6 +11434,8 @@ function createBlankDailyForDate(dateStr) {
   })];
   fresh.workers = [];
   fresh.reviewerSignature = '';
+  fresh._reviewerSignedName = '';
+  fresh._reviewerSignedEmptyName = false;
   fresh._reviewerSigInvalidated = false;
   fresh.extraTbmPhotos = [];
   fresh._deletedPhotoIds = [];
@@ -11360,6 +11523,8 @@ function cloneDailyWithoutSigsAndPhotos(srcDaily, targetDate) {
   fresh.cards = clonedCards;
   fresh.workers = clonedWorkers;
   fresh.reviewerSignature = '';
+  fresh._reviewerSignedName = '';
+  fresh._reviewerSignedEmptyName = false;
   fresh._reviewerSigInvalidated = false;
   fresh.planIssues = '';
   fresh.attendNote = '';
@@ -12216,12 +12381,132 @@ function syncAutoRosterEduTitleIfLinked() {
   }
 }
 
-function getEffectiveReviewerSignature() {
-  var ocfg = getOutputConfig();
-  if (ocfg.reviewerIsSelf) {
-    return ocfg.mySignature || '';
+function getReviewerRegStatus(cfgOverride) {
+  var cfg = cfgOverride || getOutputConfig();
+  var revName = (cfg && cfg.reviewer ? String(cfg.reviewer) : '').trim();
+  var regSig = sanitizeImageDataUrl(cfg && cfg.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var regName = regSig && cfg && cfg.reviewerRegName ? String(cfg.reviewerRegName).trim() : '';
+  var consent = !!(cfg && cfg.reviewerRegConsent && regSig);
+  var consentDate = consent && cfg && cfg.reviewerRegConsentDate ? String(cfg.reviewerRegConsentDate).trim() : '';
+  var nameChanged = !!(regSig && regName && revName !== regName);
+  var nameMatched = !!(regName && revName && revName === regName);
+  var active = !!(regSig && consent && nameMatched);
+  return {
+    active: active,
+    regSig: regSig,
+    regName: regName,
+    revName: revName,
+    consent: consent && !nameChanged,
+    consentDate: (consent && !nameChanged) ? consentDate : '',
+    nameChanged: nameChanged,
+    nameMatched: nameMatched
+  };
+}
+
+function syncReviewerRegOnNameChange() {
+  var curRev = (state.config.reviewer || '').trim();
+  var regName = (state.config.reviewerRegName || '').trim();
+  if (state.config.reviewerRegConsent) {
+    if (!curRev || !state.config.reviewerRegSignature || (regName && curRev !== regName)) {
+      state.config.reviewerRegConsent = false;
+      state.config.reviewerRegConsentDate = '';
+    }
   }
-  return state.daily.reviewerSignature || '';
+}
+
+function getEffectiveReviewerName(cfgOverride) {
+  var ocfg = cfgOverride || getOutputConfig();
+  if (!ocfg) return '';
+  if (ocfg.reviewerIsSelf) {
+    return String(ocfg.author || '').trim();
+  }
+  return String(ocfg.reviewer || '').trim();
+}
+
+function markDailyReviewerSigOnNameTransition(prevRevName, newRevName) {
+  if (typeof state === 'undefined' || !state || !state.daily) return;
+  if (state.daily._snapshotLocked && state.daily.configSnapshot) return;
+  var prevN = String(prevRevName || '').trim();
+  var nextN = String(newRevName || '').trim();
+  if (prevN === nextN) return;
+  var rawSig = sanitizeImageDataUrl(state.daily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+  if (!rawSig) return;
+  // 이름 없이 받은 옛 서명(_reviewerSignedEmptyName)은 이후 어떤 이름 변경에서도 서명자 이름을 소급해 붙이지 않음
+  if (state.daily._reviewerSignedEmptyName) {
+    state.daily._reviewerSignedName = '';
+    return;
+  }
+  var signedN = (typeof state.daily._reviewerSignedName === 'string') ? state.daily._reviewerSignedName.trim() : '';
+  if (!signedN) {
+    if (!prevN) {
+      state.daily._reviewerSignedEmptyName = true;
+    } else {
+      state.daily._reviewerSignedName = prevN;
+    }
+  }
+}
+
+function resolveReviewerSignState(cfgOverride, dailyOverride) {
+  var ocfg = cfgOverride || getOutputConfig();
+  var d = dailyOverride || (typeof state !== 'undefined' && state ? state.daily : null);
+  var revName = getEffectiveReviewerName(ocfg);
+  var isSelf = !!(ocfg && ocfg.reviewerIsSelf);
+  var mySig = sanitizeImageDataUrl(ocfg && ocfg.mySignature, MAX_SIG_DATAURL_BYTES);
+  var rawDaySig = sanitizeImageDataUrl(d && d.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+  var daySignedEmpty = !!(rawDaySig && d && d._reviewerSignedEmptyName);
+  var daySignedName = (!daySignedEmpty && d && typeof d._reviewerSignedName === 'string') ? d._reviewerSignedName.trim() : '';
+  var dayMissingRevName = !!(rawDaySig && !revName);
+  // 예전 자료(이름 이미 있었고 _reviewerSignedName 기록 없음)는 이름 미변경 시 유지;
+  // 이름 기록이 다르거나, 이름 빈 상태에서 저장된 서명(_reviewerSignedEmptyName)은 이름 변경·복귀 뒤에도 계속 '다시 서명 필요'
+  var dayNameMismatch = !!(rawDaySig && (
+    (daySignedName && revName !== daySignedName) ||
+    (daySignedEmpty && !!revName)
+  ));
+  var daySig = (rawDaySig && !dayNameMismatch && !dayMissingRevName) ? rawDaySig : '';
+  var dayInvalidated = !!(d && d._reviewerSigInvalidated && !daySig);
+  var reg = getReviewerRegStatus(ocfg);
+  var regAllowed = !isSelf && reg.active;
+
+  var source = 'none';
+  var sig = '';
+  var isAuto = false;
+  if (isSelf && mySig) {
+    source = 'self';
+    sig = mySig;
+    isAuto = true;
+  } else if (daySig) {
+    source = 'daily';
+    sig = daySig;
+    isAuto = false;
+  } else if (regAllowed) {
+    source = 'reg';
+    sig = reg.regSig;
+    isAuto = true;
+  }
+
+  return {
+    source: source,
+    sig: sig,
+    isAuto: isAuto,
+    hasEffectiveSig: !!sig,
+    isSelf: isSelf,
+    mySig: mySig,
+    selfMissingStamp: !!(isSelf && !mySig),
+    revName: revName,
+    missingRevName: !revName,
+    rawDaySig: rawDaySig,
+    daySig: daySig,
+    daySignedName: daySignedName,
+    daySignedEmpty: daySignedEmpty,
+    dayNameMismatch: dayNameMismatch,
+    needsResign: !sig && (dayNameMismatch || dayInvalidated),
+    reg: reg,
+    regAllowed: regAllowed
+  };
+}
+
+function getEffectiveReviewerSignature(cfgOverride, dailyOverride) {
+  return resolveReviewerSignState(cfgOverride, dailyOverride).sig;
 }
 
 function getApprovalImage(apprItem, cfgOverride) {
@@ -12413,41 +12698,73 @@ function renderManagerDatalist() {
 function renderReviewerSignBox() {
   var box = document.getElementById('reviewerSignBox');
   if (!box) return;
-  var ocfg = getOutputConfig();
-  var revName = (ocfg.reviewer || '').trim();
-  var isSelf = !!ocfg.reviewerIsSelf;
-  var mySig = sanitizeImageDataUrl(ocfg.mySignature, MAX_SIG_DATAURL_BYTES);
-  var daySig = sanitizeImageDataUrl(state.daily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+  var rs = resolveReviewerSignState();
+  var revName = rs.revName;
 
-  if (isSelf) {
+  if (rs.source === 'self') {
     box.innerHTML =
       '<div class="reviewer-sign-info">' +
         '<div><strong>작업계획서 검토자:</strong> ' + escHtml(revName || '(1단계 기본정보에서 입력)') + '</div>' +
-        '<div class="reviewer-sign-sub">' +
-          (mySig
-            ? '기본정보에서 \'검토자가 나 자신\'이 켜져 있어 <strong>내 도장/서명이 매일 자동 날인</strong>됩니다.'
-            : '\'검토자가 나 자신\'이 켜져 있지만 1단계에 내 도장/서명이 등록되어 있지 않습니다.') +
-        '</div>' +
+        '<div class="reviewer-sign-sub">기본정보에서 \'검토자가 나 자신\'이 켜져 있어 <strong>내 도장/서명이 매일 자동 적용</strong>됩니다.</div>' +
       '</div>' +
       '<div class="btn-row">' +
-        buildSafeImgHtml(mySig, { className: 'sig-thumb stamp-checker-bg', alt: '검토자 내 도장', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        buildSafeImgHtml(rs.sig, { className: 'sig-thumb stamp-checker-bg', alt: '검토자 내 도장', maxBytes: MAX_SIG_DATAURL_BYTES }) +
         '<button type="button" class="btn btn-sm" data-goto="1">1단계 기본정보 설정</button>' +
       '</div>';
     hydrateSafeImages(box);
     return;
   }
 
+  if (rs.source === 'daily') {
+    var dailySub = rs.regAllowed
+      ? '오늘 직접 받은 검토자 서명이 등록 서명보다 먼저 적용됩니다. ([오늘 서명 지우기]를 누르면 그날 서명만 지워지고 등록 서명으로 돌아갑니다. 빈칸으로 두려면 1단계에서 동의 체크를 끄세요.)'
+      : (rs.selfMissingStamp
+        ? '\'검토자가 나 자신\'이 켜져 있지만 내 도장이 없어 오늘 직접 받은 서명이 적용됩니다. 1단계에서 내 도장을 등록할 수도 있습니다.'
+        : '검토자 서명은 오늘 일지에만 저장되며 \'오늘 일지 새로 쓰기\' 시 지워집니다. (이름은 유지)');
+    box.innerHTML =
+      '<div class="reviewer-sign-info">' +
+        '<div><strong>작업계획서 검토자:</strong> ' + escHtml(revName || '(1단계 기본정보에서 입력)') + '</div>' +
+        '<div class="reviewer-sign-sub">' + dailySub + '</div>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        buildSafeImgHtml(rs.sig, { className: 'sig-thumb', alt: '검토자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        '<button type="button" class="btn btn-sm btn-primary" data-reviewer-sign="1">검토자 서명완료 (수정)</button>' +
+      '</div>';
+    hydrateSafeImages(box);
+    return;
+  }
+
+  if (rs.source === 'reg') {
+    box.innerHTML =
+      '<div class="reviewer-sign-info">' +
+        '<div><strong>작업계획서 검토자:</strong> ' + escHtml(revName || '(1단계 기본정보에서 입력)') + '</div>' +
+        '<div class="reviewer-sign-sub">1단계 기본정보에 등록된 검토자 서명이 <strong>자동 적용</strong>됩니다. 원하면 오늘만 직접 서명으로 덮어쓸 수 있습니다.</div>' +
+      '</div>' +
+      '<div class="btn-row">' +
+        '<span class="easy-sign-auto-tag">✓ 등록 서명 자동 적용</span>' +
+        buildSafeImgHtml(rs.sig, { className: 'sig-thumb stamp-checker-bg', alt: '검토자 등록 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        '<button type="button" class="btn btn-sm" data-reviewer-sign="1">오늘 직접 서명</button>' +
+      '</div>';
+    hydrateSafeImages(box);
+    return;
+  }
+
+  var emptySub = !revName
+    ? '먼저 감리자(검토자) 이름을 넣으세요. (1단계 기본정보에서 이름을 입력한 뒤 그날 서명을 받을 수 있습니다.)'
+    : (rs.selfMissingStamp
+      ? '\'검토자가 나 자신\'이 켜져 있지만 1단계에 내 도장/서명이 등록되어 있지 않아 미서명 상태입니다. 1단계에서 내 도장을 등록하거나 오늘 직접 서명하세요.'
+      : '검토자 서명은 오늘 일지에만 저장되며 \'오늘 일지 새로 쓰기\' 시 지워집니다. (이름은 유지)');
   box.innerHTML =
     '<div class="reviewer-sign-info">' +
-      '<div><strong>작업계획서 검토자:</strong> ' + escHtml(revName || '(1단계 기본정보에서 입력)') + '</div>' +
-      '<div class="reviewer-sign-sub">검토자 서명은 오늘 일지에만 저장되며 \'오늘 일지 새로 쓰기\' 시 지워집니다. (이름은 유지)</div>' +
+      '<div><strong>작업계획서 검토자:</strong> ' + (revName ? escHtml(revName) : '<span style="color:#9a5b00;font-weight:700;">먼저 감리자(검토자) 이름을 넣으세요</span>') + '</div>' +
+      '<div class="reviewer-sign-sub">' + emptySub + '</div>' +
     '</div>' +
     '<div class="btn-row">' +
-      buildSafeImgHtml(daySig, { className: 'sig-thumb', alt: '검토자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
-      (!daySig && state.daily._reviewerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '') +
-      '<button type="button" class="btn btn-sm ' + (daySig ? 'btn-primary' : '') + '" data-reviewer-sign="1">' +
-        (daySig ? '검토자 서명완료 (수정)' : '검토자 화면 서명') +
-      '</button>' +
+      (!revName
+        ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 필요</span><button type="button" class="btn btn-sm" data-goto="1">1단계 기본정보 설정</button>'
+        : ((rs.needsResign ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '<span class="hint">미서명</span>') +
+          (rs.selfMissingStamp ? '<button type="button" class="btn btn-sm" data-goto="1">1단계 기본정보 설정</button>' : ''))) +
+      '<button type="button" class="btn btn-sm" data-reviewer-sign="1">검토자 화면 서명</button>' +
     '</div>';
   hydrateSafeImages(box);
 }
@@ -13164,14 +13481,25 @@ function renderPastConfigNotice() {
   } else if (state.daily && state.daily._snapshotLocked && state.daily.configSnapshot) {
     var snap = state.daily.configSnapshot;
     var cur = state.config || {};
+    var snapReg = getReviewerRegStatus(snap);
+    var curReg = getReviewerRegStatus(cur);
+    var snapEffRev = getEffectiveReviewerName(snap);
+    var curEffRev = getEffectiveReviewerName(cur);
     var diff = (snap.siteName || '') !== (cur.siteName || '') ||
       (snap.author || '') !== (cur.author || '') ||
       (snap.reviewer || '') !== (cur.reviewer || '') ||
+      snapEffRev !== curEffRev ||
       (snap.inspector || '') !== (cur.inspector || '') ||
-      (snap.eduName || '') !== (cur.eduName || '');
+      (snap.eduName || '') !== (cur.eduName || '') ||
+      (!!snap.reviewerIsSelf !== !!cur.reviewerIsSelf) ||
+      (snapReg.regSig !== curReg.regSig) ||
+      (snapReg.consent !== curReg.consent) ||
+      (snapReg.regName !== curReg.regName);
     if (diff) {
       msg = '안내: 이 일지(' + (state.daily.date || '') + ')는 저장 당시 기본정보(공사명: ' +
-        (snap.siteName || '없음') + ' · 검토자: ' + (snap.reviewer || '없음') + ')로 출력됩니다.';
+        (snap.siteName || '없음') + ' · 검토자: ' + (snapEffRev || '없음') +
+        (snapReg.active !== curReg.active ? (' · 등록 서명: ' + (snapReg.active ? '적용' : '미적용')) : '') +
+        ')로 출력됩니다.';
     }
   }
   els.forEach(function(el) {
@@ -13194,7 +13522,9 @@ function applySwitchStepNow(stepNum) {
   document.querySelectorAll('.step-panel').forEach(function(sec) {
     sec.classList.toggle('active', sec.id === 'step-' + currentStep);
   });
-  if (currentStep === 2) {
+  if (currentStep === 1) {
+    renderReviewerRegSection();
+  } else if (currentStep === 2) {
     renderTradeCards();
     renderReviewerSignBox();
   } else if (currentStep === 3) {
@@ -13237,6 +13567,7 @@ function renderAllInputs() {
   document.getElementById('cfgReviewerIsSelf').checked = !!state.config.reviewerIsSelf;
   renderApprovals();
   renderMySigPreview();
+  renderReviewerRegSection();
   renderPartners();
 
   // 2단계: 오늘 작업
@@ -13362,6 +13693,105 @@ function renderMySigPreview() {
   } else {
     box.innerHTML = '<span style="font-size:13px;color:var(--ink-subtle);">저장된 도장/서명이 없습니다. (종이 인쇄 후 직접 날인·서명 가능)</span>';
   }
+}
+
+function renderReviewerRegUiSet(reg, ids, isEasy) {
+  var selfNotice = document.getElementById(ids.selfNotice);
+  if (selfNotice) {
+    if (state.config.reviewerIsSelf) {
+      selfNotice.textContent = isEasy
+        ? '현재 \'검토자가 나 자신\'이 켜져 있어 검토자 칸에 내 이름과 내 도장/서명이 먼저 적용됩니다. 감리자 등록 서명을 쓰려면 상세 모드 1단계에서 \'검토자가 나 자신\' 체크를 끄세요.'
+        : '현재 \'검토자가 나 자신\'이 켜져 있어 검토자 칸에 작성자 이름과 내 도장/서명이 먼저 적용됩니다. 감리자 등록 서명을 쓰려면 위 \'검토자가 나 자신\' 체크를 끄세요.';
+      selfNotice.style.display = 'block';
+    } else {
+      selfNotice.textContent = '';
+      selfNotice.style.display = 'none';
+    }
+  }
+  var warnEl = document.getElementById(ids.nameWarn);
+  if (warnEl) {
+    if (reg.nameChanged) {
+      warnEl.textContent = '검토자 이름이 바뀌어 등록 서명을 쓰지 않습니다(기존 등록: ' + reg.regName + '). 감리자가 바뀌었으면 새 서명을 등록하고, 오타만 고친 경우 이름을 되돌린 뒤 동의를 다시 체크하면 됩니다.';
+      warnEl.style.display = 'block';
+    } else {
+      warnEl.textContent = '';
+      warnEl.style.display = 'none';
+    }
+  }
+  var clearBtn = document.getElementById(ids.clearBtn);
+  if (clearBtn) {
+    clearBtn.disabled = !reg.regSig;
+  }
+  var previewBox = document.getElementById(ids.previewBox);
+  if (previewBox) {
+    if (reg.regSig) {
+      var statusText = '';
+      if (reg.nameChanged) {
+        statusText = '<span style="font-size:13px;color:#9a5b00;font-weight:600;">사용 안 함 · 검토자 이름 변경됨 (기존 등록: ' + escHtml(reg.regName) + ')</span>';
+      } else if (reg.active) {
+        statusText = '<span style="font-size:13px;color:var(--success);font-weight:600;">등록 서명 자동 적용 중 (검토자: ' + escHtml(reg.revName) + ')</span>';
+      } else if (!reg.revName) {
+        statusText = '<span style="font-size:13px;color:var(--ink-muted);font-weight:600;">사용 안 함 · ' + (isEasy ? '위 \'감리자(검토자) 이름\'을 입력하고 동의 체크를 켜세요.' : '위 \'계획서 검토자\' 이름을 입력하고 동의 체크를 켜세요.') + '</span>';
+      } else {
+        statusText = '<span style="font-size:13px;color:var(--ink-muted);font-weight:600;">사용 안 함 · 아래 동의 체크를 켜야 작업계획서에 자동 적용됩니다.</span>';
+      }
+      previewBox.innerHTML = '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
+        buildSafeImgHtml(reg.regSig, { className: 'stamp-checker-bg', alt: '검토자 등록 서명 미리보기', style: 'height:56px;max-width:110px;object-fit:contain;border:1px solid var(--hairline);padding:4px;', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        statusText + '</div>';
+      hydrateSafeImages(previewBox);
+    } else {
+      previewBox.innerHTML = '<span style="font-size:13px;color:var(--ink-subtle);">등록된 검토자 서명이 없습니다. 먼저 서명을 그리거나 그림을 올린 뒤 동의 체크를 켜세요.</span>';
+    }
+  }
+  var consentChk = document.getElementById(ids.consentChk);
+  var consentLabel = document.getElementById(ids.consentLabel);
+  var consentTxt = document.getElementById(ids.consentText);
+  var consentDateEl = document.getElementById(ids.consentDate);
+  var displayRevName = reg.revName || '○○○';
+  if (consentTxt) {
+    consentTxt.textContent = '검토자 ' + displayRevName + ' 님에게서 이 서명을 작업계획서 검토자 칸에 매일 자동으로 찍는 데 동의를 받았습니다.';
+  }
+  var consentDisabled = !reg.regSig || !!reg.nameChanged;
+  if (consentChk) {
+    consentChk.checked = !!(reg.consent && reg.regSig && !reg.nameChanged);
+    consentChk.disabled = consentDisabled;
+  }
+  if (consentLabel) {
+    consentLabel.classList.toggle('is-disabled', consentDisabled);
+  }
+  if (consentDateEl) {
+    if (reg.consent && reg.regSig && !reg.nameChanged && reg.consentDate) {
+      consentDateEl.textContent = '동의 확인(체크한 날) ' + reg.consentDate;
+      consentDateEl.style.display = 'inline-block';
+    } else {
+      consentDateEl.textContent = '';
+      consentDateEl.style.display = 'none';
+    }
+  }
+}
+
+function renderReviewerRegSection() {
+  var reg = getReviewerRegStatus(state.config);
+  renderReviewerRegUiSet(reg, {
+    selfNotice: 'reviewerRegSelfNotice',
+    nameWarn: 'reviewerRegNameWarn',
+    clearBtn: 'btnClearReviewerRegSig',
+    previewBox: 'reviewerRegPreviewBox',
+    consentChk: 'cfgReviewerRegConsent',
+    consentLabel: 'reviewerRegConsentLabel',
+    consentText: 'reviewerRegConsentText',
+    consentDate: 'reviewerRegConsentDateBadge'
+  }, false);
+  renderReviewerRegUiSet(reg, {
+    selfNotice: 'easyReviewerRegSelfNotice',
+    nameWarn: 'easyReviewerRegNameWarn',
+    clearBtn: 'btnEasyClearReviewerRegSig',
+    previewBox: 'easyReviewerRegPreviewBox',
+    consentChk: 'easyReviewerRegConsent',
+    consentLabel: 'easyReviewerRegConsentLabel',
+    consentText: 'easyReviewerRegConsentText',
+    consentDate: 'easyReviewerRegConsentDateBadge'
+  }, true);
 }
 
 function renderPartners() {
@@ -14869,7 +15299,10 @@ function openSigModal(mode, targetIndex, titleText) {
   sigContext.workerIndex = targetIndex;
   document.getElementById('sigModalTitle').textContent = titleText || '화면 서명';
   resetSigCanvas();
+  var removeBtn = document.getElementById('btnSigRemove');
+  var regNoteEl = document.getElementById('sigModalRegNotice');
   var existing = '';
+  var showRegFallbackNote = false;
   if (mode === 'my') {
     existing = state.config.mySignature;
   } else if (mode === 'approval') {
@@ -14879,7 +15312,28 @@ function openSigModal(mode, targetIndex, titleText) {
   } else if (mode === 'cardManager') {
     existing = state.daily.cards[targetIndex] && state.daily.cards[targetIndex].managerSignature;
   } else if (mode === 'reviewer') {
-    existing = state.daily.reviewerSignature;
+    var rsModal = resolveReviewerSignState();
+    if (!rsModal.revName) {
+      showAppAlert('먼저 감리자(검토자) 이름을 넣으세요.');
+      return;
+    }
+    existing = rsModal.daySig; // 이름이 달라진 무효 서명이면 빈 캔버스로 열기
+    showRegFallbackNote = rsModal.regAllowed;
+  } else if (mode === 'reviewerReg') {
+    var regModalSt = getReviewerRegStatus(state.config);
+    existing = regModalSt.nameChanged ? '' : regModalSt.regSig; // 검토자 이름 변경 후 빈 캔버스
+  }
+  if (removeBtn) {
+    removeBtn.textContent = showRegFallbackNote ? '오늘 서명 지우기 (등록 서명 복귀)' : '서명 삭제(빈칸)';
+  }
+  if (regNoteEl) {
+    if (showRegFallbackNote) {
+      regNoteEl.textContent = '등록 서명이 켜져 있어 [오늘 서명 지우기]를 누르면 그날 서명만 지워지고 등록 서명으로 돌아갑니다. 빈칸으로 두려면 설정에서 동의 체크를 끄세요.';
+      regNoteEl.style.display = 'block';
+    } else {
+      regNoteEl.textContent = '';
+      regNoteEl.style.display = 'none';
+    }
   }
   if (existing) {
     var img = new Image();
@@ -14990,7 +15444,8 @@ var batchSigState = {
   drawing: false,
   hasStroke: false,
   savedCount: 0,
-  skippedCount: 0
+  skippedCount: 0,
+  skippedReviewerNoName: false
 };
 var batchSigCanvas = document.getElementById('batchSigCanvas');
 var batchSigCtx = batchSigCanvas.getContext('2d');
@@ -15054,17 +15509,20 @@ function buildBatchSignQueue() {
     });
   });
 
-  // 3) 검토자 (기본정보 '검토자가 나 자신'이 켜져 있고 내 도장/서명이 있으면 자동 적용이므로 생략)
-  var ocfgRev = getOutputConfig();
-  if (!(ocfgRev.reviewerIsSelf && ocfgRev.mySignature)) {
-    var revName = (ocfgRev.reviewer || '').trim();
+  // 3) 검토자 (출력 판정 함수 resolveReviewerSignState와 동일한 우선순위로 판정:
+  //    '검토자가 나 자신'+내 도장, 또는 '!나 자신'+동의된 등록 서명이 적용 중이면 자동 적용이므로 생략.
+  //    검토자 이름이 비어 있으면 연속 서명 차례에서 제외하고 안내한다.
+  //    '검토자가 나 자신'인데 내 도장이 비어 있고 작성자 이름이 있으면 연속 서명 대상에 포함.)
+  var rsRev = resolveReviewerSignState();
+  if (!rsRev.isAuto && !rsRev.regAllowed && rsRev.revName) {
+    var revName = rsRev.revName;
     queue.push({
       kind: 'reviewer',
-      name: revName || '계획서 검토자',
+      name: revName,
       roleLabel: '검토자',
       roleClass: 'role-reviewer',
-      subInfo: revName ? '작업계획서 검토자' : '작업계획서 검토자 (기본정보 이름 미입력)',
-      hasSig: !!(state.daily.reviewerSignature && state.daily.reviewerSignature.indexOf('data:image/') === 0)
+      subInfo: '작업계획서 검토자',
+      hasSig: rsRev.hasEffectiveSig
     });
   }
 
@@ -15133,12 +15591,22 @@ function closeBatchSignConfirmModal() {
 }
 
 function startBatchSignFlow() {
+  var rsRevBatch = resolveReviewerSignState();
+  var revSkippedNoName = !rsRevBatch.isAuto && !rsRevBatch.regAllowed && !rsRevBatch.revName;
+  batchSigState.skippedReviewerNoName = revSkippedNoName;
   var allQueue = buildBatchSignQueue();
   if (allQueue.length === 0) {
+    if (revSkippedNoName) {
+      showAppAlert('먼저 감리자(검토자) 이름을 넣으세요. (근로자·작업책임자 서명 대상도 없습니다.)');
+      return;
+    }
     showAppAlert(isRosterAllWorkersMode()
       ? '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 참석 근로자를 먼저 입력해 주세요.'
       : '연속 서명할 대상이 없습니다. 작업책임자·검토자 또는 오늘 공정별 교육을 실시하는 공종의 근로자를 먼저 입력해 주세요.');
     return;
+  }
+  if (revSkippedNoName) {
+    showBatchSignFeedback('검토자 이름이 비어 있어 검토자 차례는 제외했습니다. 먼저 감리자(검토자) 이름을 넣으세요.');
   }
   var signedItems = allQueue.filter(function(it) { return it.hasSig; });
   if (signedItems.length === 0) {
@@ -15155,16 +15623,17 @@ function startBatchSignFlow() {
   var sumEl = document.getElementById('batchSignConfirmSummary');
   var skipBtn = document.getElementById('btnBatchConfirmSkipSigned');
   var allBtn = document.getElementById('btnBatchConfirmAll');
+  var revSkipSuffix = revSkippedNoName ? ' · 검토자 제외(먼저 감리자(검토자) 이름을 넣으세요)' : '';
   if (unsignedCount > 0) {
     descEl.textContent = '이미 서명을 마친 사람이 ' + signedItems.length + '명 있습니다. 이미 서명한 사람을 건너뛰고 남은 ' + unsignedCount + '명만 연속 서명할까요?';
     sumEl.textContent = '전체 대상 ' + allQueue.length + '명' + (bdTotalText ? ' (' + bdTotalText + ')' : '') +
-      ' · 서명 완료 ' + signedItems.length + '명 · 미서명 ' + unsignedCount + '명' + (bdRemainText ? ' (' + bdRemainText + ')' : '');
+      ' · 서명 완료 ' + signedItems.length + '명 · 미서명 ' + unsignedCount + '명' + (bdRemainText ? ' (' + bdRemainText + ')' : '') + revSkipSuffix;
     skipBtn.style.display = 'inline-flex';
     skipBtn.textContent = '이미 서명한 사람 건너뛰기 (' + unsignedCount + '명)';
     allBtn.textContent = '처음부터 모두 서명 (' + allQueue.length + '명)';
   } else {
     descEl.textContent = '연속 서명 대상 ' + allQueue.length + '명' + (bdTotalText ? ' (' + bdTotalText + ')' : '') + ' 모두 이미 서명이 완료되어 있습니다. 처음부터 다시 서명할까요?';
-    sumEl.textContent = '전체 대상 ' + allQueue.length + '명' + (bdTotalText ? ' (' + bdTotalText + ')' : '') + ' 모두 서명 완료 상태입니다.';
+    sumEl.textContent = '전체 대상 ' + allQueue.length + '명' + (bdTotalText ? ' (' + bdTotalText + ')' : '') + ' 모두 서명 완료 상태입니다.' + revSkipSuffix;
     skipBtn.style.display = 'none';
     allBtn.textContent = '모두 다시 서명 (' + allQueue.length + '명)';
   }
@@ -15230,7 +15699,7 @@ function getBatchItemHasCurrentSig(item) {
     });
   }
   if (item.kind === 'reviewer') {
-    return !!(state.daily.reviewerSignature && state.daily.reviewerSignature.indexOf('data:image/') === 0);
+    return resolveReviewerSignState().hasEffectiveSig;
   }
   return !!item.hasSig;
 }
@@ -15298,7 +15767,10 @@ function closeBatchSignSession(showSummary) {
   if (typeof renderEasyUi === 'function') renderEasyUi();
   saveStateNow();
   if (showSummary) {
-    showBatchSignFeedback('연속 서명 완료: 서명 저장 ' + batchSigState.savedCount + '명, 건너뜀 ' + batchSigState.skippedCount + '명');
+    var revSkipDone = batchSigState.skippedReviewerNoName
+      ? ' · 검토자 이름 미입력으로 제외(먼저 감리자(검토자) 이름을 넣으세요)'
+      : '';
+    showBatchSignFeedback('연속 서명 완료: 서명 저장 ' + batchSigState.savedCount + '명, 건너뜀 ' + batchSigState.skippedCount + '명' + revSkipDone);
   }
 }
 
@@ -15327,7 +15799,15 @@ function saveBatchSignCurrentAndNext() {
       }
     });
   } else if (item.kind === 'reviewer') {
+    var ocfgBatchRev = getOutputConfig();
+    var curBatchRevName = getEffectiveReviewerName(ocfgBatchRev);
+    if (!curBatchRevName) {
+      document.getElementById('batchSigMsg').textContent = '먼저 감리자(검토자) 이름을 넣으세요.';
+      return;
+    }
     state.daily.reviewerSignature = dataUrl;
+    state.daily._reviewerSignedName = curBatchRevName;
+    state.daily._reviewerSignedEmptyName = false;
     state.daily._reviewerSigInvalidated = false;
   }
   item.hasSig = true;
@@ -15615,7 +16095,7 @@ function buildWorkPlanPagesHtml() {
   var allTrades = getAllTradesJoined();
   var place = getEffectivePlace();
   var author = ocfg.author || '';
-  var reviewer = ocfg.reviewer || '';
+  var reviewer = getEffectiveReviewerName(ocfg);
   var authorSigUrl = (ocfg.applySigAuthor && ocfg.mySignature) ? ocfg.mySignature : '';
   var revSigUrl = getEffectiveReviewerSignature();
   var chunks = buildWorkPlanPageChunks();
@@ -17272,6 +17752,20 @@ function getMissingItems() {
   if (badNoNote.length > 0) {
     issues.push({ step: 5, msg: '점검표에서 \'불량\'으로 표시한 항목 중 지적부위가 비어 있는 항목이 ' + badNoNote.length + '건 있습니다.' });
   }
+  if (cards.length > 0) {
+    var rsMissing = resolveReviewerSignState(ocfg, state.daily);
+    if (!rsMissing.hasEffectiveSig) {
+      if (!rsMissing.revName) {
+        issues.push({ step: 1, msg: '작업계획서 검토자 이름이 비어 있습니다. 먼저 감리자(검토자) 이름을 넣으세요.' });
+      } else if (rsMissing.selfMissingStamp) {
+        issues.push({ step: 1, msg: '작업계획서 검토자 서명이 비어 있습니다. (\'검토자가 나 자신\'이 켜져 있지만 내 도장이 등록되어 있지 않습니다.)' });
+      } else if (rsMissing.needsResign) {
+        issues.push({ step: 2, msg: '작업계획서 검토자 이름이 바뀌어 다시 서명이 필요합니다.' });
+      } else {
+        issues.push({ step: 2, msg: '작업계획서 검토자 서명이 비어 있습니다.' });
+      }
+    }
+  }
   return issues;
 }
 
@@ -17447,7 +17941,9 @@ function evaluateRequiredChecklist() {
     missing.push('근로자 이름 (등록된 인원 없음)');
   }
 
-  // 서명 (연속 서명 큐 기준 + 작업책임자 서명 확인)
+  // 서명 (연속 서명 큐 기준 + 작업책임자 서명 확인 + 검토자 이름 확인)
+  var rsCheckRev = resolveReviewerSignState(ocfg, state.daily);
+  var missingRevName = activeCards.length > 0 && !rsCheckRev.hasEffectiveSig && !rsCheckRev.revName;
   var queue = activeCards.length > 0 ? buildBatchSignQueue() : [];
   var sigTotal = queue.length;
   var sigDone = queue.filter(function(q) { return q.hasSig; }).length;
@@ -17456,14 +17952,19 @@ function evaluateRequiredChecklist() {
   var hasAnyMgrMissingSig = activeCards.some(function(c) {
     return !(c.managerSignature && c.managerSignature.indexOf('data:image/') === 0);
   });
-  var sigOk = activeCards.length > 0 && sigTotal > 0 && sigRemain === 0 && !hasAnyMgrMissingSig;
+  var sigOk = activeCards.length > 0 && sigTotal > 0 && sigRemain === 0 && !hasAnyMgrMissingSig && !missingRevName;
   if (activeCards.length === 0) {
     missing.push('서명 (미입력)');
-  } else if (sigRemain > 0) {
-    var sigDetail = formatSigBreakdown(sigBreakdown, 'remain');
-    missing.push('서명 (' + sigRemain + '명 남음' + (sigDetail ? ': ' + sigDetail : '') + ')');
-  } else if (sigTotal === 0 || hasAnyMgrMissingSig) {
-    missing.push('서명 (작업책임자 서명 미입력)');
+  } else {
+    if (missingRevName) {
+      missing.push('감리자(검토자) 이름 (먼저 감리자(검토자) 이름을 넣으세요)');
+    }
+    if (sigRemain > 0) {
+      var sigDetail = formatSigBreakdown(sigBreakdown, 'remain');
+      missing.push('서명 (' + sigRemain + '명 남음' + (sigDetail ? ': ' + sigDetail : '') + ')');
+    } else if (sigTotal === 0 || hasAnyMgrMissingSig) {
+      missing.push('서명 (작업책임자 서명 미입력)');
+    }
   }
 
   // 사진 (공종별 TBM 1장 + 교육 실시 공종 교육사진 1장)
@@ -18375,7 +18876,7 @@ function generateExcelBytes() {
       sPlan.addImageToRange(authorSigUrl, wr, 3, wr, 4, 19050);
     }
     sPlan.setMerged(wr, 5, wr, 7, '계 획 서\n검 토 자', 4, 30);
-    sPlan.setMerged(wr, 8, wr, 10, (ocfg.reviewer || '') + '    (서명 또는 인)', 6, 30);
+    sPlan.setMerged(wr, 8, wr, 10, getEffectiveReviewerName(ocfg) + '    (서명 또는 인)', 6, 30);
     if (revSigUrlXlsx) {
       sPlan.addImageToRange(revSigUrlXlsx, wr, 9, wr, 10, 19050);
     }
@@ -20437,7 +20938,7 @@ function isEmptyInitialDailyObj(d) {
   return isDailyRecordEmpty(d);
 }
 
-function getDailyContentProfile(rawDaily) {
+function getDailyContentProfile(rawDaily, fallbackCfg) {
   var d = rawDaily && typeof rawDaily === 'object' ? rawDaily : {};
   var empty = isDailyRecordEmpty(d);
   var rawCards = Array.isArray(d.cards) ? d.cards : [];
@@ -20462,7 +20963,13 @@ function getDailyContentProfile(rawDaily) {
   (Array.isArray(d.workers) ? d.workers : []).forEach(function(w) {
     if (w && sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES)) sigCount++;
   });
-  if (sanitizeImageDataUrl(d.reviewerSignature, MAX_SIG_DATAURL_BYTES)) sigCount++;
+  var hasFallbackCfg = arguments.length >= 2;
+  var dRevCfg = d.configSnapshot || (hasFallbackCfg ? fallbackCfg : ((typeof state !== 'undefined' && state) ? state.config : null));
+  var dRevRawSig = sanitizeImageDataUrl(d.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+  var dRevSignedEmpty = !!(dRevRawSig && d._reviewerSignedEmptyName);
+  var dRevSignedName = (!dRevSignedEmpty && typeof d._reviewerSignedName === 'string') ? d._reviewerSignedName.trim() : '';
+  var dRevCurName = dRevCfg ? getEffectiveReviewerName(dRevCfg) : '';
+  if (dRevRawSig && dRevCurName && !dRevSignedEmpty && (!dRevSignedName || dRevSignedName === dRevCurName)) sigCount++;
   (Array.isArray(d.extraTbmPhotos) ? d.extraTbmPhotos : []).forEach(function(p) {
     if (p && sanitizeImageDataUrl(p.dataUrl, MAX_PHOTO_DATAURL_BYTES)) photoCount++;
   });
@@ -20664,7 +21171,112 @@ function isSameDailyWorkAndPeople(dailyA, dailyB) {
   return buildDailyWorkPeopleSignature(dailyA) === buildDailyWorkPeopleSignature(dailyB);
 }
 
-function preserveMediaFromLocalDaily(targetDaily, localDaily, preservePhotos) {
+function evaluateReviewerSigForSource(dailyObj, sourceCfg) {
+  var d = dailyObj && typeof dailyObj === 'object' ? dailyObj : {};
+  var rawSig = sanitizeImageDataUrl(d.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+  var signedEmpty = !!(rawSig && d._reviewerSignedEmptyName);
+  var signedName = (!signedEmpty && typeof d._reviewerSignedName === 'string') ? d._reviewerSignedName.trim() : '';
+  var hasCfg = !!(sourceCfg && typeof sourceCfg === 'object');
+  var cfgRevName = hasCfg ? getEffectiveReviewerName(sourceCfg) : '';
+  var ownerName = '';
+  var validWithName = false;
+  var bothEmptyLegacy = false;
+  if (rawSig && !signedEmpty) {
+    if (signedName) {
+      if (!hasCfg || cfgRevName === signedName) {
+        ownerName = signedName;
+        validWithName = true;
+      }
+    } else if (hasCfg && cfgRevName) {
+      ownerName = cfgRevName;
+      validWithName = true;
+    } else if (hasCfg && !cfgRevName) {
+      bothEmptyLegacy = true;
+    }
+  } else if (rawSig && signedEmpty && hasCfg && !cfgRevName) {
+    bothEmptyLegacy = true;
+  }
+  return {
+    rawSig: rawSig,
+    signedName: signedName,
+    signedEmpty: signedEmpty,
+    hasCfg: hasCfg,
+    cfgRevName: cfgRevName,
+    ownerName: ownerName,
+    validWithName: validWithName,
+    bothEmptyLegacy: bothEmptyLegacy
+  };
+}
+
+function reconcileImportedReviewerSig(targetDaily, localDaily, sameWorkAndPeople, configOrOpts, localConfigArg, backupConfigArg) {
+  if (!targetDaily || typeof targetDaily !== 'object') return;
+  var defaultStateCfg = (typeof state !== 'undefined' && state && state.config) ? state.config : {};
+  var hasOpts = !!(configOrOpts && typeof configOrOpts === 'object' && (
+    Object.prototype.hasOwnProperty.call(configOrOpts, 'resultConfig') ||
+    Object.prototype.hasOwnProperty.call(configOrOpts, 'localConfig') ||
+    Object.prototype.hasOwnProperty.call(configOrOpts, 'backupConfig')
+  ));
+  var resultConfig = hasOpts ? (configOrOpts.resultConfig || defaultStateCfg) : (configOrOpts || defaultStateCfg);
+  var localConfig = hasOpts
+    ? (configOrOpts.localConfig !== undefined ? configOrOpts.localConfig : defaultStateCfg)
+    : (localConfigArg !== undefined ? localConfigArg : defaultStateCfg);
+  var backupConfig = hasOpts
+    ? (configOrOpts.backupConfig !== undefined ? configOrOpts.backupConfig : null)
+    : (backupConfigArg !== undefined ? backupConfigArg : null);
+
+  var resultCfg = targetDaily.configSnapshot || resultConfig;
+  var resultRevName = getEffectiveReviewerName(resultCfg);
+  var tBackupCfg = targetDaily.configSnapshot || backupConfig || null;
+  var tEval = evaluateReviewerSigForSource(targetDaily, tBackupCfg);
+  var tMatchesResult = !!(tEval.validWithName && resultRevName && tEval.ownerName === resultRevName);
+  var tKeepEmptyLegacy = !!(tEval.bothEmptyLegacy && !resultRevName);
+
+  if (tMatchesResult) {
+    targetDaily.reviewerSignature = tEval.rawSig;
+    targetDaily._reviewerSignedName = tEval.ownerName;
+    targetDaily._reviewerSignedEmptyName = false;
+    targetDaily._reviewerSigInvalidated = false;
+    return;
+  }
+  if (tKeepEmptyLegacy) {
+    targetDaily.reviewerSignature = tEval.rawSig;
+    targetDaily._reviewerSignedName = '';
+    targetDaily._reviewerSignedEmptyName = true;
+    targetDaily._reviewerSigInvalidated = false;
+    return;
+  }
+
+  var lEval = null;
+  if (localDaily && typeof localDaily === 'object') {
+    var lCfg = localDaily.configSnapshot || localConfig || null;
+    lEval = evaluateReviewerSigForSource(localDaily, lCfg);
+    var lMatchesResult = !!(sameWorkAndPeople && lEval.validWithName && resultRevName && lEval.ownerName === resultRevName);
+    var lKeepEmptyLegacy = !!(sameWorkAndPeople && lEval.bothEmptyLegacy && !resultRevName);
+    if (lMatchesResult) {
+      targetDaily.reviewerSignature = lEval.rawSig;
+      targetDaily._reviewerSignedName = lEval.ownerName;
+      targetDaily._reviewerSignedEmptyName = false;
+      targetDaily._reviewerSigInvalidated = false;
+      return;
+    }
+    if (lKeepEmptyLegacy) {
+      targetDaily.reviewerSignature = lEval.rawSig;
+      targetDaily._reviewerSignedName = '';
+      targetDaily._reviewerSignedEmptyName = true;
+      targetDaily._reviewerSigInvalidated = false;
+      return;
+    }
+  }
+
+  if (tEval.rawSig || (lEval && lEval.rawSig)) {
+    targetDaily.reviewerSignature = '';
+    targetDaily._reviewerSignedName = '';
+    targetDaily._reviewerSignedEmptyName = false;
+    targetDaily._reviewerSigInvalidated = true;
+  }
+}
+
+function preserveMediaFromLocalDaily(targetDaily, localDaily, preservePhotos, configOrOpts, localConfigArg, backupConfigArg) {
   if (!targetDaily || !localDaily) return;
   var targetCards = Array.isArray(targetDaily.cards) ? targetDaily.cards : [];
   var localCards = Array.isArray(localDaily.cards) ? localDaily.cards : [];
@@ -20842,23 +21454,10 @@ function preserveMediaFromLocalDaily(targetDaily, localDaily, preservePhotos) {
     }
   });
 
-  // 5) 검토자 서명 보존: 백업에 이미 있는 서명은 건드리지 않고 유지, 빈칸일 때만 일지 내용(공종·작업·인원)·검토자 이름이 같으면 이 기기 서명으로 채움
-  var lRevSig = sanitizeImageDataUrl(localDaily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
-  var tRevSig = sanitizeImageDataUrl(targetDaily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
-  var lRevName = (localDaily.configSnapshot && localDaily.configSnapshot.reviewer || '').trim();
-  var tRevName = (targetDaily.configSnapshot && targetDaily.configSnapshot.reviewer || '').trim();
-  var revNameSame = (lRevName === tRevName);
-  if (!tRevSig) {
-    if (sameWorkAndPeople && revNameSame) {
-      if (lRevSig) {
-        targetDaily.reviewerSignature = lRevSig;
-        targetDaily._reviewerSigInvalidated = false;
-      }
-    } else if (lRevSig) {
-      targetDaily.reviewerSignature = '';
-      targetDaily._reviewerSigInvalidated = true;
-    }
-  }
+  // 5) 검토자 서명 보존:
+  //    기기 쪽 서명은 가져오기 전 기기 설정으로, 백업 쪽 서명은 백업에 기록된 설정으로 따로 대조하고
+  //    결과 검토자 이름과 맞는 서명만 살림(어느 쪽도 확실하지 않으면 비우고 '다시 서명 필요')
+  reconcileImportedReviewerSig(targetDaily, localDaily, sameWorkAndPeople, configOrOpts, localConfigArg, backupConfigArg);
 
   // 6) 가져온 지난 일지 configSnapshot의 빈 도장은 PC 도장으로 채우지 않고 빈칸 유지
 }
@@ -20933,9 +21532,18 @@ function mergeWorkerSigsOnly(targetDaily, sourceDaily) {
   });
 }
 
+function hasReviewerRegConfigKeys(rawCfg) {
+  if (!isPlainObject(rawCfg)) return false;
+  return Object.prototype.hasOwnProperty.call(rawCfg, 'reviewerRegSignature') ||
+    Object.prototype.hasOwnProperty.call(rawCfg, 'reviewerRegConsent') ||
+    Object.prototype.hasOwnProperty.call(rawCfg, 'reviewerRegConsentDate') ||
+    Object.prototype.hasOwnProperty.call(rawCfg, 'reviewerRegName') ||
+    Object.prototype.hasOwnProperty.call(rawCfg, '_reviewerRegCleared');
+}
+
 function diffConfigForImport(curCfg, incCfgRaw) {
   if (!isPlainObject(incCfgRaw)) return { changedLabels: [], preservedImageCount: 0 };
-  var cur = curCfg || {};
+  var cur = mergeLoadedState({ config: curCfg || {} }).config;
   var inc = mergeLoadedState({ config: incCfgRaw }).config;
   var fields = [
     ['siteName', '공사명'],
@@ -20955,8 +21563,27 @@ function diffConfigForImport(curCfg, incCfgRaw) {
     var iv = String(inc[k] || '').trim();
     if (cv !== iv) changedLabels.push(pair[1]);
   });
+  var curRegSig = sanitizeImageDataUrl(cur.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var incRegSig = sanitizeImageDataUrl(inc.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var hasIncReg = hasReviewerRegConfigKeys(incCfgRaw);
+  var incRegCleared = !!(hasIncReg && incCfgRaw._reviewerRegCleared && !incRegSig);
+  if (hasIncReg) {
+    if (curRegSig !== incRegSig) {
+      changedLabels.push(incRegCleared && curRegSig ? '검토자 등록 서명(지움)' : '검토자 등록 서명');
+    }
+    if (!!cur.reviewerRegConsent !== !!inc.reviewerRegConsent) {
+      changedLabels.push('검토자 서명 동의');
+    }
+    if (String(cur.reviewerRegConsentDate || '').trim() !== String(inc.reviewerRegConsentDate || '').trim()) {
+      changedLabels.push('검토자 동의 날짜');
+    }
+    if (String(cur.reviewerRegName || '').trim() !== String(inc.reviewerRegName || '').trim()) {
+      changedLabels.push('검토자 서명 등록 이름');
+    }
+  }
   var preservedImageCount = 0;
   if ((cur.mySignature || '').trim() && !(inc.mySignature || '').trim()) preservedImageCount++;
+  if (curRegSig && !incRegSig && !incRegCleared) preservedImageCount++;
   var curAppr = Array.isArray(cur.approvals) ? cur.approvals : [];
   var incAppr = Array.isArray(incCfgRaw.approvals) ? inc.approvals : [];
   curAppr.forEach(function(ca, idx) {
@@ -21024,6 +21651,54 @@ function mergeConfigSafely(curCfg, incCfgRaw, mode, applyConfigTexts) {
   } else {
     out.mySignature = baseCur.mySignature;
   }
+
+  // 검토자(감리자) 등록 서명 보호 및 병합
+  // 등록 항목이 아예 없는 예전 백업과 '서명 지움'이 기록된 새 백업을 구분한다.
+  var hasIncRegSchema = hasReviewerRegConfigKeys(incCfgRaw);
+  var curRegSig = sanitizeImageDataUrl(baseCur.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var incRegSig = sanitizeImageDataUrl(incNorm.reviewerRegSignature, MAX_SIG_DATAURL_BYTES);
+  var incRegExplicitlyCleared = !!(hasIncRegSchema && incCfgRaw._reviewerRegCleared && !incRegSig);
+  var hasIncRegConsent = Object.prototype.hasOwnProperty.call(incCfgRaw, 'reviewerRegConsent');
+  if (!hasIncRegSchema) {
+    out.reviewerRegSignature = curRegSig;
+    out.reviewerRegConsent = !!(curRegSig && baseCur.reviewerRegConsent);
+    out.reviewerRegConsentDate = curRegSig ? (baseCur.reviewerRegConsentDate || '') : '';
+    out.reviewerRegName = curRegSig ? (baseCur.reviewerRegName || '') : '';
+    out._reviewerRegCleared = !!baseCur._reviewerRegCleared;
+  } else if (incRegExplicitlyCleared) {
+    if (replaceTexts) {
+      out.reviewerRegSignature = '';
+      out.reviewerRegConsent = false;
+      out.reviewerRegConsentDate = '';
+      out.reviewerRegName = '';
+      out._reviewerRegCleared = true;
+    } else {
+      out.reviewerRegSignature = curRegSig;
+      out.reviewerRegConsent = !!(curRegSig && baseCur.reviewerRegConsent);
+      out.reviewerRegConsentDate = curRegSig ? (baseCur.reviewerRegConsentDate || '') : '';
+      out.reviewerRegName = curRegSig ? (baseCur.reviewerRegName || '') : '';
+      out._reviewerRegCleared = !curRegSig && !!baseCur._reviewerRegCleared;
+    }
+  } else if (!incRegSig) {
+    out.reviewerRegSignature = curRegSig;
+    out.reviewerRegConsent = !!(curRegSig && baseCur.reviewerRegConsent);
+    out.reviewerRegConsentDate = curRegSig ? (baseCur.reviewerRegConsentDate || '') : '';
+    out.reviewerRegName = curRegSig ? (baseCur.reviewerRegName || '') : '';
+    out._reviewerRegCleared = !curRegSig && !!baseCur._reviewerRegCleared;
+  } else if (replaceTexts || !curRegSig) {
+    out.reviewerRegSignature = incRegSig;
+    out.reviewerRegConsent = hasIncRegConsent ? !!incNorm.reviewerRegConsent : false;
+    out.reviewerRegConsentDate = out.reviewerRegConsent ? (incNorm.reviewerRegConsentDate || '') : '';
+    out.reviewerRegName = incNorm.reviewerRegName || '';
+    out._reviewerRegCleared = false;
+  } else {
+    out.reviewerRegSignature = curRegSig;
+    out.reviewerRegConsent = !!baseCur.reviewerRegConsent;
+    out.reviewerRegConsentDate = baseCur.reviewerRegConsentDate || '';
+    out.reviewerRegName = baseCur.reviewerRegName || '';
+    out._reviewerRegCleared = false;
+  }
+  normalizeReviewerRegFields(out);
 
   // 결재칸 도장 이미지 보호(A2)
   var curAppr = Array.isArray(baseCur.approvals) ? baseCur.approvals : [];
@@ -21195,6 +21870,7 @@ function openImportPreviewModal(parsed, fileName) {
     var backupPreferredCount = 0;
     var localPreferredCount = 0;
     var isPhotoExclGlobal = !!(parsed && parsed.backupMeta && parsed.backupMeta.excludePhotos);
+    var previewBackupCfg = isPlainObject(parsed.config) ? mergeLoadedState({ config: parsed.config }).config : null;
 
     backupDates.forEach(function(d) {
       if (localMap[d]) {
@@ -21203,8 +21879,8 @@ function openImportPreviewModal(parsed, fileName) {
         var bRec = backupMap[d];
         var lTs = Number(lRec.updatedAt) || 0;
         var bTs = Number(bRec.updatedAt) || 0;
-        var lProf = getDailyContentProfile(lRec.daily);
-        var bProf = getDailyContentProfile(bRec.daily);
+        var lProf = getDailyContentProfile(lRec.daily, state.config);
+        var bProf = getDailyContentProfile(bRec.daily, previewBackupCfg);
         var photoExcl = isPhotoExclGlobal || !!(bRec.daily && bRec.daily._photosExcluded);
         var unmatchedPhotoCount = countUnmatchedLocalCardPhotos(bRec.daily, lRec.daily);
         var lScore = scoreDailyContent(lProf, photoExcl);
@@ -21383,8 +22059,17 @@ function executeImportBackup() {
   var isPhotoExclGlobal = !!ctx.isPhotoExclGlobal;
   closeImportPreviewModal();
 
+  var prevLocalConfig = prevStateBackup.config;
+  var backupConfig = isPlainObject(parsed.config) ? mergeLoadedState({ config: parsed.config }).config : null;
   var nextConfig = mergeConfigSafely(state.config, parsed.config, mode, applyConfigTexts);
   var nextMemory = mergeMemorySafely(state.memory, parsed.memory, mode);
+  var prevLocalRevName = getEffectiveReviewerName(prevLocalConfig);
+  var nextRevName = getEffectiveReviewerName(nextConfig);
+  var revImportCfgOpts = {
+    resultConfig: nextConfig,
+    localConfig: prevLocalConfig,
+    backupConfig: backupConfig
+  };
   var backupDates = Object.keys(backupMap).sort();
   var savedDates = [];
   var keptDates = [];
@@ -21406,19 +22091,38 @@ function executeImportBackup() {
         if (mode === 'merge' && lRec) {
           var choice = conflictChoices[dk] || 'local';
           if (choice === 'local') {
-            if (scopeDiff && lScope === 'edu') {
-              var localCopy = deepCloneJson(lRec.daily);
+            var lDaily = lRec.daily || {};
+            var lRawRevSig = sanitizeImageDataUrl(lDaily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+            var lSignedNameTrim = (typeof lDaily._reviewerSignedName === 'string') ? lDaily._reviewerSignedName.trim() : '';
+            var needsLocalRevPin = !!(lRawRevSig && !lDaily.configSnapshot && !lSignedNameTrim && !lDaily._reviewerSignedEmptyName && prevLocalRevName !== nextRevName);
+            var needsScopeUpgrade = !!(scopeDiff && lScope === 'edu');
+            if (needsScopeUpgrade || needsLocalRevPin) {
+              var localCopy = deepCloneJson(lDaily);
               localCopy.date = dk;
-              localCopy.rosterSignScope = 'all';
-              mergeWorkerSigsOnly(localCopy, bRec.daily);
+              if (needsLocalRevPin) {
+                if (!prevLocalRevName) {
+                  localCopy._reviewerSignedEmptyName = true;
+                  localCopy._reviewerSignedName = '';
+                } else {
+                  localCopy._reviewerSignedName = prevLocalRevName;
+                }
+              }
+              if (needsScopeUpgrade) {
+                localCopy.rosterSignScope = 'all';
+                mergeWorkerSigsOnly(localCopy, bRec.daily);
+              }
               return putArchiveEntry(localCopy, Math.max(Number(lRec.updatedAt) || 0, bTs, Date.now())).then(function() {
                 keptDates.push(dk);
-                updatedDailyByDate[dk] = localCopy;
-                scopeAdjustedDates.push(dk);
+                if (needsScopeUpgrade) {
+                  updatedDailyByDate[dk] = localCopy;
+                  scopeAdjustedDates.push(dk);
+                } else if (scopeDiff && bothNonEmpty) {
+                  scopeAdjustedDates.push(dk);
+                }
               }, function(err) {
                 failedDates.push({ date: dk, err: err });
                 if (typeof console !== 'undefined' && console.warn) {
-                  console.warn('백업 일지 서명 대상 조정 저장 실패 (' + dk + '):', err);
+                  console.warn('백업 일지 유지 보정 저장 실패 (' + dk + '):', err);
                 }
               });
             }
@@ -21429,15 +22133,15 @@ function executeImportBackup() {
             return;
           }
         }
-        var normDaily = normalizeDailyRecord(bRec.daily, nextConfig, nextMemory);
+        var normDaily = normalizeDailyRecord(bRec.daily, backupConfig || { defaultPartner: nextConfig.defaultPartner || '' }, nextMemory);
         normDaily.date = dk;
         // 가져온 일지의 당시 기본정보(configSnapshot)를 잠가 PC 설정으로 덮이지 않게 보호 (codex 6)
         if (bRec.daily && bRec.daily.configSnapshot && typeof bRec.daily.configSnapshot === 'object') {
           normDaily.configSnapshot = normalizeConfigSnapshot(bRec.daily.configSnapshot);
           normDaily._snapshotLocked = true;
           normDaily._legacyNoSnapshot = false;
-        } else if (isPlainObject(parsed.config)) {
-          normDaily.configSnapshot = captureConfigSnapshot(mergeLoadedState({ config: parsed.config }).config);
+        } else if (backupConfig) {
+          normDaily.configSnapshot = captureConfigSnapshot(backupConfig);
           normDaily._snapshotLocked = true;
           normDaily._legacyNoSnapshot = false;
         } else {
@@ -21446,17 +22150,18 @@ function executeImportBackup() {
           normDaily._legacyNoSnapshot = true;
         }
         // 합치기 또는 사진 제외 백업 시 기존 사진·서명·도장 빈 값 보호 (항목 2)
-        if (lRec && lRec.daily) {
-          var preservePhotos = isBackupPhotoExcluded(parsed, bRec.daily) || isPhotoExclGlobal;
-          if (mode === 'merge' || preservePhotos) {
-            preserveMediaFromLocalDaily(normDaily, lRec.daily, preservePhotos);
-          }
-          if (mode === 'merge' && scopeDiff) {
-            var chosenWasEdu = normalizeRosterSignScope(normDaily.rosterSignScope) !== 'all';
-            normDaily.rosterSignScope = 'all';
-            if (chosenWasEdu || bothNonEmpty) {
-              scopeAdjustedDates.push(dk);
-            }
+        // 기기 쪽 서명은 가져오기 전 기기 설정으로, 백업 쪽 서명은 백업 설정으로 따로 대조
+        var preservePhotos = isBackupPhotoExcluded(parsed, bRec.daily) || isPhotoExclGlobal;
+        if (lRec && lRec.daily && (mode === 'merge' || preservePhotos)) {
+          preserveMediaFromLocalDaily(normDaily, lRec.daily, preservePhotos, revImportCfgOpts);
+        } else {
+          reconcileImportedReviewerSig(normDaily, null, false, revImportCfgOpts);
+        }
+        if (lRec && lRec.daily && mode === 'merge' && scopeDiff) {
+          var chosenWasEdu = normalizeRosterSignScope(normDaily.rosterSignScope) !== 'all';
+          normDaily.rosterSignScope = 'all';
+          if (chosenWasEdu || bothNonEmpty) {
+            scopeAdjustedDates.push(dk);
           }
         }
         if (normDaily._photosExcluded !== undefined) delete normDaily._photosExcluded;
@@ -21498,7 +22203,8 @@ function executeImportBackup() {
         openedDate = savedDates[savedDates.length - 1];
         targetDaily = deepCloneJson(updatedDailyByDate[openedDate]);
       } else if (isPlainObject(parsed.daily) && failedDates.length === 0) {
-        targetDaily = normalizeDailyRecord(parsed.daily, nextConfig, nextMemory);
+        targetDaily = normalizeDailyRecord(parsed.daily, backupConfig || { defaultPartner: nextConfig.defaultPartner || '' }, nextMemory);
+        reconcileImportedReviewerSig(targetDaily, null, false, revImportCfgOpts);
         openedDate = targetDaily.date || '';
       }
     } else {
@@ -21518,6 +22224,8 @@ function executeImportBackup() {
       if (uiMode === 'easy' && currentEasyStep === 1 && isEasySetupComplete()) {
         currentEasyStep = 2;
       }
+    } else {
+      markDailyReviewerSigOnNameTransition(prevLocalRevName, nextRevName);
     }
     return saveStateNow({ skipArchive: true, silent: true }).then(function(stateSaveRes) {
       return { stateSaveRes: stateSaveRes, openedDate: openedDate };
@@ -21887,6 +22595,113 @@ function bindEvents() {
   // 전체 초기화 (1단계 하단 버튼 → 화면 안 확인창)
   document.getElementById('btnResetAll').addEventListener('click', openResetAllModal);
 
+  // 검토자(감리자) 이름 변경 · 서명 등록 공통 핸들러 (상세 1단계 · 쉬운 ① 공유)
+  function handleReviewerNameInput(newValue, sourceId) {
+    var prevEffRev = getEffectiveReviewerName(state.config);
+    state.config.reviewer = newValue;
+    var nextEffRev = getEffectiveReviewerName(state.config);
+    markDailyReviewerSigOnNameTransition(prevEffRev, nextEffRev);
+    var cfgRevEl = document.getElementById('cfgReviewer');
+    if (cfgRevEl && sourceId !== 'cfgReviewer' && document.activeElement !== cfgRevEl) {
+      cfgRevEl.value = newValue;
+    }
+    var easyRevEl = document.getElementById('easyReviewerName');
+    if (easyRevEl && sourceId !== 'easyReviewerName' && document.activeElement !== easyRevEl) {
+      easyRevEl.value = newValue;
+    }
+    syncReviewerRegOnNameChange();
+    renderReviewerRegSection();
+    renderReviewerSignBox();
+    if (typeof renderEasyStep1 === 'function') renderEasyStep1();
+    if (typeof renderEasyStep3 === 'function') renderEasyStep3();
+    if (typeof renderEasyStep4 === 'function' && currentEasyStep === 4) renderEasyStep4();
+    if (typeof renderEasyProgressBar === 'function') renderEasyProgressBar();
+    if (currentStep === 7) renderPreviewAndValidation();
+    scheduleSave();
+  }
+
+  function handleReviewerRegDrawClick() {
+    var revName = (state.config.reviewer || '').trim();
+    openSigModal('reviewerReg', -1, '검토자(감리자)' + (revName ? ' (' + revName + ')' : '') + ' 서명 등록');
+  }
+
+  function handleReviewerRegFileChange(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    processStampImageFile(file).then(function(res) {
+      var curRevName = (state.config.reviewer || '').trim();
+      state.config.reviewerRegSignature = res.dataUrl;
+      state.config.reviewerRegConsent = false;
+      state.config.reviewerRegConsentDate = '';
+      state.config.reviewerRegName = curRevName;
+      state.config._reviewerRegCleared = false;
+      renderReviewerRegSection();
+      renderReviewerSignBox();
+      if (typeof renderEasyUi === 'function') renderEasyUi();
+      if (currentStep === 7) renderPreviewAndValidation();
+      scheduleSave();
+    }).catch(function(err) {
+      showAppAlert('서명 그림 처리 중 오류가 발생했습니다: ' + err.message, { title: '처리 오류' });
+    });
+    e.target.value = '';
+  }
+
+  function handleReviewerRegClearClick() {
+    state.config.reviewerRegSignature = '';
+    state.config.reviewerRegConsent = false;
+    state.config.reviewerRegConsentDate = '';
+    state.config.reviewerRegName = '';
+    state.config._reviewerRegCleared = true;
+    renderReviewerRegSection();
+    renderReviewerSignBox();
+    if (typeof renderEasyUi === 'function') renderEasyUi();
+    if (currentStep === 7) renderPreviewAndValidation();
+    scheduleSave();
+  }
+
+  function handleReviewerRegConsentChange(e) {
+    if (e.target.checked) {
+      var curRevName = (state.config.reviewer || '').trim();
+      var reg = getReviewerRegStatus(state.config);
+      if (!reg.regSig) {
+        e.target.checked = false;
+        state.config.reviewerRegConsent = false;
+        state.config.reviewerRegConsentDate = '';
+        renderReviewerRegSection();
+        showAppAlert('먼저 감리자(검토자) 서명 그림을 그리거나 올려 주세요.');
+        return;
+      }
+      if (!curRevName) {
+        e.target.checked = false;
+        state.config.reviewerRegConsent = false;
+        state.config.reviewerRegConsentDate = '';
+        renderReviewerRegSection();
+        showAppAlert('먼저 감리자(검토자) 이름을 입력해 주세요.');
+        return;
+      }
+      if (reg.nameChanged) {
+        e.target.checked = false;
+        state.config.reviewerRegConsent = false;
+        state.config.reviewerRegConsentDate = '';
+        renderReviewerRegSection();
+        showAppAlert('검토자 이름이 바뀌어 등록 서명을 쓰지 않습니다. 새 검토자 서명을 등록하거나, 오타만 고친 경우 이름을 되돌린 뒤 동의를 다시 체크하세요.');
+        return;
+      }
+      state.config.reviewerRegConsent = true;
+      state.config.reviewerRegConsentDate = getTodayStr();
+      state.config.reviewerRegName = curRevName;
+      state.config._reviewerRegCleared = false;
+    } else {
+      state.config.reviewerRegConsent = false;
+      state.config.reviewerRegConsentDate = '';
+    }
+    renderReviewerRegSection();
+    renderReviewerSignBox();
+    if (typeof renderEasyUi === 'function') renderEasyUi();
+    if (currentStep === 7) renderPreviewAndValidation();
+    scheduleSave();
+  }
+
   // 1단계 기본정보 바인딩
   var cfgFields = [
     ['cfgSiteName', 'siteName'], ['cfgDefaultPlace', 'defaultPlace'],
@@ -21897,8 +22712,26 @@ function bindEvents() {
   ];
   cfgFields.forEach(function(pair) {
     document.getElementById(pair[0]).addEventListener('input', function(e) {
+      if (pair[1] === 'reviewer') {
+        handleReviewerNameInput(e.target.value, 'cfgReviewer');
+        return;
+      }
+      var prevEffRevAuthor = (pair[1] === 'author') ? getEffectiveReviewerName(state.config) : '';
       state.config[pair[1]] = e.target.value;
-      if (pair[1] === 'reviewer') renderReviewerSignBox();
+      if (pair[1] === 'author') {
+        var nextEffRevAuthor = getEffectiveReviewerName(state.config);
+        markDailyReviewerSigOnNameTransition(prevEffRevAuthor, nextEffRevAuthor);
+        var easyMyEl = document.getElementById('easyMyName');
+        if (easyMyEl && document.activeElement !== easyMyEl) easyMyEl.value = e.target.value;
+        if (state.config.reviewerIsSelf) {
+          renderReviewerRegSection();
+          renderReviewerSignBox();
+          if (typeof renderEasyStep1 === 'function') renderEasyStep1();
+          if (typeof renderEasyStep3 === 'function') renderEasyStep3();
+          if (typeof renderEasyStep4 === 'function' && currentEasyStep === 4) renderEasyStep4();
+        }
+        if (typeof renderEasyProgressBar === 'function') renderEasyProgressBar();
+      }
       if (pair[1] === 'defaultPlace') {
         var wpEl = document.getElementById('workPlace');
         if (wpEl) wpEl.placeholder = e.target.value ? ('기본정보: ' + e.target.value) : '예) 사업부지 내 (1층 내외부 및 옥상)';
@@ -21920,10 +22753,36 @@ function bindEvents() {
     scheduleSave();
   });
   document.getElementById('cfgReviewerIsSelf').addEventListener('change', function(e) {
+    var prevEffRevSelf = getEffectiveReviewerName(state.config);
     state.config.reviewerIsSelf = e.target.checked;
+    var nextEffRevSelf = getEffectiveReviewerName(state.config);
+    markDailyReviewerSigOnNameTransition(prevEffRevSelf, nextEffRevSelf);
+    renderReviewerRegSection();
     renderReviewerSignBox();
+    if (typeof renderEasyUi === 'function') renderEasyUi();
+    if (currentStep === 7) renderPreviewAndValidation();
     scheduleSave();
   });
+
+  // 검토자(감리자) 서명 등록 (상세 1단계 · 쉬운 ① 공통 연결)
+  document.getElementById('btnDrawReviewerRegSig').addEventListener('click', handleReviewerRegDrawClick);
+  document.getElementById('inputReviewerRegSigFile').addEventListener('change', handleReviewerRegFileChange);
+  document.getElementById('btnClearReviewerRegSig').addEventListener('click', handleReviewerRegClearClick);
+  document.getElementById('cfgReviewerRegConsent').addEventListener('change', handleReviewerRegConsentChange);
+  var easyRevInp = document.getElementById('easyReviewerName');
+  if (easyRevInp) {
+    easyRevInp.addEventListener('input', function(e) {
+      handleReviewerNameInput(e.target.value, 'easyReviewerName');
+    });
+  }
+  var btnEasyDrawRevReg = document.getElementById('btnEasyDrawReviewerRegSig');
+  if (btnEasyDrawRevReg) btnEasyDrawRevReg.addEventListener('click', handleReviewerRegDrawClick);
+  var inpEasyRevRegFile = document.getElementById('inputEasyReviewerRegSigFile');
+  if (inpEasyRevRegFile) inpEasyRevRegFile.addEventListener('change', handleReviewerRegFileChange);
+  var btnEasyClearRevReg = document.getElementById('btnEasyClearReviewerRegSig');
+  if (btnEasyClearRevReg) btnEasyClearRevReg.addEventListener('click', handleReviewerRegClearClick);
+  var chkEasyRevRegConsent = document.getElementById('easyReviewerRegConsent');
+  if (chkEasyRevRegConsent) chkEasyRevRegConsent.addEventListener('change', handleReviewerRegConsentChange);
 
   // 결재란 추가/수정/삭제 + 칸별 본인 도장/서명 등록
   document.getElementById('btnAddApproval').addEventListener('click', function() {
@@ -22005,6 +22864,8 @@ function bindEvents() {
       renderMySigPreview();
       renderApprovals();
       renderReviewerSignBox();
+      if (typeof renderEasyUi === 'function') renderEasyUi();
+      if (currentStep === 7) renderPreviewAndValidation();
       scheduleSave();
     }).catch(function(err) {
       showAppAlert('도장/서명 그림 처리 중 오류가 발생했습니다: ' + err.message, { title: '처리 오류' });
@@ -22016,6 +22877,8 @@ function bindEvents() {
     renderMySigPreview();
     renderApprovals();
     renderReviewerSignBox();
+    if (typeof renderEasyUi === 'function') renderEasyUi();
+    if (currentStep === 7) renderPreviewAndValidation();
     scheduleSave();
   });
 
@@ -22513,8 +23376,12 @@ function bindEvents() {
   document.getElementById('reviewerSignBox').addEventListener('click', function(e) {
     var signBtn = e.target.closest('[data-reviewer-sign]');
     if (signBtn) {
-      var revName = (state.config.reviewer || '').trim();
-      openSigModal('reviewer', -1, '계획서 검토자' + (revName ? ' (' + revName + ')' : '') + ' 화면 서명');
+      var revName = getEffectiveReviewerName();
+      if (!revName) {
+        showAppAlert('먼저 감리자(검토자) 이름을 넣으세요.');
+        return;
+      }
+      openSigModal('reviewer', -1, '계획서 검토자 (' + revName + ') 화면 서명');
     }
   });
 
@@ -23189,7 +24056,17 @@ function bindEvents() {
       renderTradeCards();
     } else if (sigContext.mode === 'reviewer') {
       state.daily.reviewerSignature = '';
+      state.daily._reviewerSignedName = '';
+      state.daily._reviewerSignedEmptyName = false;
       state.daily._reviewerSigInvalidated = false;
+      renderReviewerSignBox();
+    } else if (sigContext.mode === 'reviewerReg') {
+      state.config.reviewerRegSignature = '';
+      state.config.reviewerRegConsent = false;
+      state.config.reviewerRegConsentDate = '';
+      state.config.reviewerRegName = '';
+      state.config._reviewerRegCleared = true;
+      renderReviewerRegSection();
       renderReviewerSignBox();
     }
     scheduleSave();
@@ -23232,8 +24109,25 @@ function bindEvents() {
       }
       renderTradeCards();
     } else if (sigContext.mode === 'reviewer') {
+      var ocfgSaveRev = getOutputConfig();
+      var curSaveRevName = getEffectiveReviewerName(ocfgSaveRev);
+      if (!curSaveRevName) {
+        showAppAlert('먼저 감리자(검토자) 이름을 넣으세요.');
+        return;
+      }
       state.daily.reviewerSignature = dataUrl;
+      state.daily._reviewerSignedName = curSaveRevName;
+      state.daily._reviewerSignedEmptyName = false;
       state.daily._reviewerSigInvalidated = false;
+      renderReviewerSignBox();
+    } else if (sigContext.mode === 'reviewerReg') {
+      var curRevNameSave = (state.config.reviewer || '').trim();
+      state.config.reviewerRegSignature = dataUrl;
+      state.config.reviewerRegConsent = false;
+      state.config.reviewerRegConsentDate = '';
+      state.config.reviewerRegName = curRevNameSave;
+      state.config._reviewerRegCleared = false;
+      renderReviewerRegSection();
       renderReviewerSignBox();
     }
     scheduleSave();
@@ -23328,17 +24222,18 @@ function autoRememberRecentRoster() {
 }
 
 function applyEasyMyName(rawName) {
+  var prevEffRev = getEffectiveReviewerName(state.config);
   var name = String(rawName || '');
   state.config.author = name;
-  state.config.reviewer = name;
   state.config.safetyMgr = name;
   state.config.inspector = name;
   state.config.eduName = name;
+  var nextEffRev = getEffectiveReviewerName(state.config);
+  markDailyReviewerSigOnNameTransition(prevEffRev, nextEffRev);
   if (!(state.config.eduTitle || '').trim()) {
     state.config.eduTitle = '현장대리인';
   }
   state.config.applySigAuthor = true;
-  state.config.reviewerIsSelf = true;
   var appr = state.config.approvals || [];
   var appliedAppr = false;
   appr.forEach(function(a) {
@@ -23884,10 +24779,18 @@ function renderEasyStep1() {
   var siteInp = document.getElementById('easySiteName');
   var nameInp = document.getElementById('easyMyName');
   var placeInp = document.getElementById('easyDefaultPlace');
+  var revInp = document.getElementById('easyReviewerName');
+  var revEmptyHint = document.getElementById('easyReviewerEmptyHint');
   var apprInp = document.getElementById('easyAppr0Name');
   if (siteInp && document.activeElement !== siteInp) siteInp.value = state.config.siteName || '';
   if (nameInp && document.activeElement !== nameInp) nameInp.value = state.config.author || '';
   if (placeInp && document.activeElement !== placeInp) placeInp.value = state.config.defaultPlace || '';
+  if (revInp && document.activeElement !== revInp) revInp.value = state.config.reviewer || '';
+  var curRevTrim = (state.config.reviewer || '').trim();
+  var effRevTrim = getEffectiveReviewerName(state.config);
+  if (revEmptyHint) {
+    revEmptyHint.style.display = (curRevTrim || (state.config.reviewerIsSelf && effRevTrim)) ? 'none' : 'block';
+  }
   var appr0 = (state.config.approvals && state.config.approvals[0]) ? state.config.approvals[0] : null;
   if (apprInp && document.activeElement !== apprInp) apprInp.value = (appr0 && !appr0.useMyStamp) ? (appr0.name || '') : '';
 
@@ -23906,6 +24809,7 @@ function renderEasyStep1() {
       previewEl.innerHTML = '';
     }
   }
+  renderReviewerRegSection();
 
   var completed = isEasySetupComplete() && !easyUiState.setupEditing;
   var collapsedBox = document.getElementById('easySetupCollapsedBox');
@@ -23918,9 +24822,14 @@ function renderEasyStep1() {
       if (sumEl) {
         var appr0Name = (appr0 && !appr0.useMyStamp && appr0.name) ? appr0.name : '없음';
         var defPlaceText = (state.config.defaultPlace || '').trim();
+        var regEasySum = getReviewerRegStatus(state.config);
+        var revSummaryPart = effRevTrim
+          ? (' · 감리자(검토자): <strong>' + escHtml(effRevTrim) + (state.config.reviewerIsSelf ? ' (나 자신)' : (regEasySum.active ? ' (등록 서명 자동 적용)' : '')) + '</strong>')
+          : ' · 감리자(검토자): <strong style="color:#9a5b00;">미입력 (감리자(검토자) 이름을 넣으세요)</strong>';
         sumEl.innerHTML =
           '<strong>✓ 처음 설정 완료</strong><br>' +
           '현장명: <strong>' + escHtml(state.config.siteName) + '</strong> · 내 이름: <strong>' + escHtml(state.config.author) + '</strong>' +
+          revSummaryPart +
           (defPlaceText ? (' · 기본 장소: <strong>' + escHtml(defPlaceText) + '</strong>') : '') +
           ' · 도장: <strong>' + (state.config.mySignature ? '등록됨' : '미등록') + '</strong> · 담당 결재자: <strong>' + escHtml(appr0Name) + '</strong>';
       }
@@ -24721,34 +25630,42 @@ function renderEasyStep3() {
     }
   }
 
-  // 화면 맨 아래(다음 버튼 위) 작업계획서 검토자 칸
+  // 화면 맨 아래(다음 버튼 위) 작업계획서 검토자 칸 (출력 판정 함수 resolveReviewerSignState와 단일 기준 공유)
   var reviewerEl = document.getElementById('easyReviewerBox');
   if (reviewerEl) {
-    var ocfgEasyRev = getOutputConfig();
-    var revName = (ocfgEasyRev.reviewer || '').trim();
-    var safeEasyRevMySig = sanitizeImageDataUrl(ocfgEasyRev.mySignature, MAX_SIG_DATAURL_BYTES);
-    var isSelfWithStamp = !!(ocfgEasyRev.reviewerIsSelf && safeEasyRevMySig);
-    var revSig = sanitizeImageDataUrl(state.daily.reviewerSignature, MAX_SIG_DATAURL_BYTES);
+    var rsEasyRev = resolveReviewerSignState();
+    var revName = rsEasyRev.revName;
     var revRightHtml = '';
-    if (isSelfWithStamp) {
+    if (rsEasyRev.source === 'self') {
       revRightHtml =
         '<span class="easy-sign-auto-tag">✓ 내 도장 자동 적용</span>' +
-        buildSafeImgHtml(safeEasyRevMySig, { className: 'easy-sign-thumb stamp-checker-bg', alt: '검토자 내 도장', maxBytes: MAX_SIG_DATAURL_BYTES });
-    } else if (revSig) {
+        buildSafeImgHtml(rsEasyRev.sig, { className: 'easy-sign-thumb stamp-checker-bg', alt: '검토자 내 도장', maxBytes: MAX_SIG_DATAURL_BYTES });
+    } else if (rsEasyRev.source === 'daily') {
       revRightHtml =
-        '<span class="easy-sign-done-tag">✓ 서명됨</span>' +
-        buildSafeImgHtml(revSig, { className: 'easy-sign-thumb', alt: '검토자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        '<span class="easy-sign-done-tag">' + (rsEasyRev.regAllowed ? '✓ 오늘 직접 서명됨' : '✓ 서명됨') + '</span>' +
+        buildSafeImgHtml(rsEasyRev.sig, { className: 'easy-sign-thumb', alt: '검토자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
         '<button type="button" class="btn btn-sm" data-easy-reviewer-sign="1">다시 서명</button>';
+    } else if (rsEasyRev.source === 'reg') {
+      revRightHtml =
+        '<span class="easy-sign-auto-tag">✓ 등록 서명 자동 적용</span>' +
+        buildSafeImgHtml(rsEasyRev.sig, { className: 'easy-sign-thumb stamp-checker-bg', alt: '검토자 등록 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
+        '<button type="button" class="btn btn-sm" data-easy-reviewer-sign="1">오늘 직접 서명</button>';
     } else {
       revRightHtml =
-        (state.daily._reviewerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '') +
+        (!revName
+          ? '<span class="hint" style="color:#9a5b00;font-weight:700;">이름 먼저 입력</span>'
+          : (rsEasyRev.needsResign
+            ? '<span class="sig-resign-badge">다시 서명 필요</span>'
+            : (rsEasyRev.selfMissingStamp ? '<span class="hint">미서명 (내 도장 없음)</span>' : '<span class="hint">미서명</span>'))) +
         '<button type="button" class="btn btn-sm btn-primary" data-easy-reviewer-sign="1">서명</button>';
     }
     reviewerEl.innerHTML =
-      '<div class="easy-sign-role-row is-reviewer' + ((isSelfWithStamp || revSig) ? ' is-signed' : '') + '">' +
+      '<div class="easy-sign-role-row is-reviewer' + (rsEasyRev.hasEffectiveSig ? ' is-signed' : '') + '">' +
         '<div class="easy-sign-role-left">' +
           '<span class="easy-role-badge is-reviewer">검토자</span>' +
-          '<span class="easy-sign-role-name">작업계획서 검토자 ' + escHtml(revName || '(이름 미입력)') + '</span>' +
+          '<span class="easy-sign-role-name">작업계획서 검토자 ' +
+            (revName ? escHtml(revName) : '<span style="color:#9a5b00;font-weight:700;">(먼저 감리자(검토자) 이름을 넣으세요)</span>') +
+          '</span>' +
         '</div>' +
         '<div class="easy-sign-role-right">' + revRightHtml + '</div>' +
       '</div>';
@@ -25642,6 +26559,16 @@ function bindEasyEvents() {
   });
   document.getElementById('easyMyName').addEventListener('input', function(e) {
     applyEasyMyName(e.target.value);
+    var cfgAuthEl = document.getElementById('cfgAuthor');
+    if (cfgAuthEl && document.activeElement !== cfgAuthEl) cfgAuthEl.value = e.target.value;
+    if (state.config.reviewerIsSelf) {
+      renderReviewerRegSection();
+      renderReviewerSignBox();
+      renderEasyStep1();
+      renderEasyStep3();
+      if (currentEasyStep === 4) renderEasyStep4();
+      if (currentStep === 7) renderPreviewAndValidation();
+    }
     renderEasyProgressBar();
     scheduleSave();
   });
@@ -26166,8 +27093,12 @@ function bindEasyEvents() {
     easyReviewerEl.addEventListener('click', function(e) {
       var revSignBtn = e.target.closest('[data-easy-reviewer-sign]');
       if (revSignBtn) {
-        var revName = (state.config.reviewer || '').trim();
-        openSigModal('reviewer', -1, '계획서 검토자' + (revName ? ' (' + revName + ')' : '') + ' 화면 서명');
+        var revName = getEffectiveReviewerName();
+        if (!revName) {
+          showAppAlert('먼저 감리자(검토자) 이름을 넣으세요.');
+          return;
+        }
+        openSigModal('reviewer', -1, '계획서 검토자 (' + revName + ') 화면 서명');
       }
     });
   }
@@ -27099,6 +28030,11 @@ window.__SAFETY_APP__ = {
   cloneDailyWithoutSigsAndPhotos: cloneDailyWithoutSigsAndPhotos,
   getEffectiveRosterEduTitle: getEffectiveRosterEduTitle,
   getEffectiveTbmPhotoCaption: getEffectiveTbmPhotoCaption,
+  getEffectiveReviewerName: getEffectiveReviewerName,
+  getEffectiveReviewerSignature: getEffectiveReviewerSignature,
+  resolveReviewerSignState: resolveReviewerSignState,
+  normalizeReviewerRegFields: normalizeReviewerRegFields,
+  getReviewerRegStatus: getReviewerRegStatus,
   APP_VERSION: APP_VERSION,
   APP_RELEASE_DATE: APP_RELEASE_DATE,
   APP_AUTHOR: APP_AUTHOR,
