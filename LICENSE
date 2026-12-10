@@ -1,0 +1,64 @@
+Copyright (c) 2026 NOPPAKKU. All rights reserved.
+© 2026 NOPPAKKU. 모든 권리 보유.
+
+================================================================
+한국어 안내 (Korean)
+================================================================
+
+1. 권리 보유 및 무단 사용 금지
+   이 저장소와 웹 서비스에 포함된 모든 소스 코드, 화면 구성, 문구, 서식,
+   이미지 및 아이콘은 대한민국 저작권법 및 관련 국제 조약에 따라 보호됩니다.
+   저작권자(NOPPAKKU)의 사전 서면 허락 없이 전부 또는 일부를 복제, 수정,
+   배포, 재게시(미러링·포크 후 게시 포함), 상업적 이용 또는 판매할 수 없습니다.
+
+2. 정품 주소에서의 사용 허락
+   정품 주소(https://noppakku.github.io/safety-log/)에 접속하여 개인 또는
+   건설현장 업무용 안전서류를 작성·출력하는 '사용'은 허용됩니다.
+   이는 서비스 이용을 허락하는 것이며, 소스 코드나 저작물에 대한 권리 이전
+   또는 복제·수정·재배포 허락을 뜻하지 않습니다.
+
+3. 공개 저장소 고지
+   이 파일들이 공개 저장소(GitHub)에 게시되어 있다는 사실은 오픈소스
+   라이선스(MIT, Apache, GPL 등) 부여나 자유로운 복제·수정·재배포 허락을
+   의미하지 않습니다.
+
+4. 무보증 및 책임 한계
+   이 소프트웨어는 '있는 그대로(AS-IS)' 제공되며, 명시적·묵시적 보증을
+   하지 않습니다. 이 도구로 작성·출력한 안전서류 내용의 정확성·적법성 및
+   현장 제출 전 최종 확인 책임은 전적으로 사용자에게 있습니다.
+
+5. 문의
+   사용·허락 관련 문의는 GitHub 저장소 소유자(noppakku)에게 남겨 주시기
+   바랍니다.
+
+================================================================
+English Notice
+================================================================
+
+1. All Rights Reserved
+   All source code, user interface, text, document templates, images, and icons
+   in this repository and web application are protected by copyright law.
+   No part of this work may be copied, modified, distributed, republished
+   (including mirrors or hosted forks), used commercially, or sold without
+   prior written permission from the copyright holder (NOPPAKKU).
+
+2. Permitted Use at the Official URL
+   You are permitted to access and use this application at the official URL
+   (https://noppakku.github.io/safety-log/) for personal or construction-site
+   work to prepare and export safety logs. This grants a right to use the
+   hosted application only and does not transfer any intellectual property
+   rights or grant permission to copy, modify, or redistribute the code.
+
+3. Public Repository Notice
+   The availability of these files in a public repository does not constitute
+   an open-source license and does not grant permission to reuse, modify, or
+   redistribute the work.
+
+4. Disclaimer of Warranty
+   THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. THE USER IS SOLELY RESPONSIBLE FOR REVIEWING AND VERIFYING ALL
+   GENERATED SAFETY DOCUMENTS PRIOR TO OFFICIAL SUBMISSION OR FIELD USE.
+
+5. Contact
+   For inquiries or permission requests, please contact the repository owner
+   on GitHub (noppakku).

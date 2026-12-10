@@ -1,4 +1,4 @@
-<!-- © 2026 NOPPAKKU. 무단 수정·재배포를 금합니다. -->
+<!-- © 2026 NOPPAKKU. 모든 권리 보유. 무단 복제·수정·재배포를 금합니다. -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -3491,15 +3491,27 @@ body.mode-detail .easy-only { display: none !important; }
   line-height: 1.5;
   color: var(--ink-subtle);
   word-break: keep-all;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .app-footer-copyright {
   margin-top: 2px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.app-footer-official {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-subtle);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 @media (max-width: 720px) {
   .app-footer {
     padding: 6px 12px 20px;
     font-size: 11.5px;
+  }
+  .app-footer-official {
+    font-size: 10.5px;
   }
 }
 
@@ -5834,7 +5846,7 @@ body.mode-detail .easy-only { display: none !important; }
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.7';
+var APP_VERSION = 'v1.8';
 var APP_RELEASE_DATE = '2026-12-10';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
@@ -27317,9 +27329,13 @@ function renderAppFooter() {
   line1.textContent = '안전일지 생성기 ' + versionLabel + ' · ' + APP_RELEASE_DATE + ' · 제작 ' + APP_AUTHOR;
   var line2 = document.createElement('div');
   line2.className = 'app-footer-copyright';
-  line2.textContent = '© 2026 ' + APP_AUTHOR + '. 무단 수정·재배포를 금합니다.';
+  line2.textContent = '© 2026 ' + APP_AUTHOR + '. 모든 권리 보유. 무단 복제·수정·재배포를 금합니다.';
+  var line3 = document.createElement('div');
+  line3.className = 'app-footer-official';
+  line3.textContent = '정품 주소: ' + APP_OFFICIAL_URL;
   el.appendChild(line1);
   el.appendChild(line2);
+  el.appendChild(line3);
 }
 
 function getGuideUrl(href) {
