@@ -26349,6 +26349,14 @@ function injectPwaLinksIfEligible(loc) {
     ic.href = './icon-192.png';
     head.appendChild(ic);
   }
+  if (!document.getElementById('pwaFaviconLink')) {
+    var fav = document.createElement('link');
+    fav.id = 'pwaFaviconLink';
+    fav.rel = 'icon';
+    fav.type = 'image/png';
+    fav.href = './icon-192.png';
+    head.appendChild(fav);
+  }
   return true;
 }
 
