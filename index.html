@@ -4240,10 +4240,38 @@ body.mode-detail .easy-only { display: none !important; }
   font-size: 12.5px;
   color: #991b1b;
 }
+#swUpdateBannerMsg {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.sw-update-title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+.sw-update-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.sw-update-banner .btn.sw-update-apply-btn {
+  background: #c2410c;
+  border-color: #c2410c;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+  padding: 8px 16px;
+}
+.sw-update-banner .btn.sw-update-apply-btn:hover,
+.sw-update-banner .btn.sw-update-apply-btn:focus-visible {
+  background: #9a3412;
+  border-color: #9a3412;
+}
 .sw-update-banner {
-  background: #e8f0fc;
-  color: #174ea6;
-  border-bottom: 2px solid #1f5fc8;
+  background: #fff4e6;
+  color: #7c2d12;
+  border-bottom: 3px solid #e8590c;
   padding: 10px 14px;
   font-size: 13.5px;
   font-weight: 600;
@@ -4259,7 +4287,7 @@ body.mode-detail .easy-only { display: none !important; }
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: #174ea6;
+  color: #7c2d12;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -4271,7 +4299,7 @@ body.mode-detail .easy-only { display: none !important; }
 }
 .sw-update-changelog-link:hover,
 .sw-update-changelog-link:focus-visible {
-  background: rgba(31, 95, 200, 0.12);
+  background: rgba(232, 89, 12, 0.14);
 }
 .migration-guide-box {
   background: #f0f6ff;
@@ -5121,7 +5149,7 @@ html[data-theme="flatblue"] .app-header .btn-primary { background: #0f62fe; bord
 html[data-theme="flatblue"] .tab-bar,
 html[data-theme="flatblue"] .easy-tab-bar { background: #ffffff; }
 
-html[data-theme="dark"] {
+html:is([data-theme="dark"],[data-theme="neonmag"]) {
   --primary: #ffffff;
   --primary-hover: #e4e6eb;
   --primary-soft: #22262f;
@@ -5142,71 +5170,71 @@ html[data-theme="dark"] {
   --radius: 12px;
   --font-ui: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', '맑은 고딕', sans-serif;
 }
-html[data-theme="dark"] .save-status,
-html[data-theme="dark"] .app-footer-version-text {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .save-status,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-footer-version-text {
   font-family: 'JetBrains Mono', ui-monospace, Consolas, 'Pretendard Variable', sans-serif;
 }
-html[data-theme="dark"] body { background: #0a0a0a; color: #f2f3f5; }
-html[data-theme="dark"] .app-header,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .easy-card,
-html[data-theme="dark"] .modal-box,
-html[data-theme="dark"] .row-item,
-html[data-theme="dark"] .easy-trade-tile,
-html[data-theme="dark"] .easy-worker-card,
-html[data-theme="dark"] .doc-check-item,
-html[data-theme="dark"] .roster-scope-btn,
-html[data-theme="dark"] .guide-banner-box,
-html[data-theme="dark"] .easy-progress-wrap {
+html:is([data-theme="dark"],[data-theme="neonmag"]) body { background: #0a0a0a; color: #f2f3f5; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-header,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .card,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-card,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .modal-box,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .row-item,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-trade-tile,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-card,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .doc-check-item,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .roster-scope-btn,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .guide-banner-box,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-progress-wrap {
   background: #121316 !important;
   color: #f2f3f5 !important;
   border-color: #2a2d35 !important;
 }
-html[data-theme="dark"] .guide-banner-box *,
-html[data-theme="dark"] .easy-progress-wrap { color: #e2e6ef; }
-html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .guide-banner-box *,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-progress-wrap { color: #e2e6ef; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) input:not([type="checkbox"]):not([type="radio"]),
+html:is([data-theme="dark"],[data-theme="neonmag"]) select,
+html:is([data-theme="dark"],[data-theme="neonmag"]) textarea {
   background: #181a20 !important;
   color: #f2f3f5 !important;
   border-color: #343844 !important;
 }
-html[data-theme="dark"] .btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .btn {
   background: #1a1c22;
   color: #f2f3f5;
   border-color: rgba(255,255,255,0.22);
   border-radius: 9999px;
 }
-html[data-theme="dark"] .btn-primary {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .btn-primary {
   background: #ffffff !important;
   color: #0a0a0a !important;
   border-color: #ffffff !important;
 }
-html[data-theme="dark"] .easy-trade-tile.selected,
-html[data-theme="dark"] .roster-scope-btn.is-active {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-trade-tile.selected,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .roster-scope-btn.is-active {
   background: #22262f !important;
   border-color: #ffffff !important;
   color: #ffffff !important;
 }
-html[data-theme="dark"] .tab-btn.active,
-html[data-theme="dark"] .easy-tab-btn.active {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .tab-btn.active,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-tab-btn.active {
   background: #1c1e24;
   color: #ffffff;
   border-bottom-color: #ffffff;
 }
-html[data-theme="dark"] .easy-auto-subitem {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-subitem {
   background: #181a20;
   border-color: #2a2d35;
   color: #f2f3f5;
 }
-html[data-theme="dark"] .easy-auto-subitem.is-manual {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-subitem.is-manual {
   background: #292111;
   border-color: #5c4616;
 }
-html[data-theme="dark"] .easy-auto-risk-key {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-risk-key {
   color: #cbd5e1;
 }
-html[data-theme="dark"] .app-footer { background: #0a0a0a; border-top-color: #212327; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-footer { background: #0a0a0a; border-top-color: #212327; }
 
 /* ===== 78차: 테마별 글자 가독성 보정 (WCAG AA 4.5:1 기준, 측정 기록/검토75_테마가독성) ===== */
 html[data-theme="flatblue"] .easy-auto-badge { color: #0043ce; }
@@ -5235,34 +5263,34 @@ html[data-theme="console2001"] [style*="#9a5b00"] { color: #7a4600 !important; }
 html[data-theme="console2001"] .easy-opt-badge { background: #3d4f97; color: #ffffff; }
 html[data-theme="console2001"] .easy-req-badge { color: #b0000e; }
 html[data-theme="console2001"] .app-footer-security-note { color: #aab4e8; }
-html[data-theme="dark"] .easy-trade-card,
-html[data-theme="dark"] .easy-photo-slot,
-html[data-theme="dark"] .easy-sign-role-row.is-manager,
-html[data-theme="dark"] .easy-sign-role-row.is-manager.is-missing,
-html[data-theme="dark"] .easy-sign-role-row.is-reviewer {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-trade-card,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-photo-slot,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-sign-role-row.is-manager,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-sign-role-row.is-manager.is-missing,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-sign-role-row.is-reviewer {
   background: #121316 !important;
   border-color: #2a2d35 !important;
   color: #f2f3f5;
 }
-html[data-theme="dark"] .subtrade-box,
-html[data-theme="dark"] .easy-auto-head,
-html[data-theme="dark"] .easy-auto-head.is-clickable,
-html[data-theme="dark"] .easy-worker-noedu-badge,
-html[data-theme="dark"] .reviewer-reg-warn,
-html[data-theme="dark"] .app-guide-link-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .subtrade-box,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-head,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-head.is-clickable,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-noedu-badge,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .reviewer-reg-warn,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-guide-link-btn {
   background: #1c1e24 !important;
   border-color: #2a2d35 !important;
   color: #f2f3f5;
 }
-html[data-theme="dark"] .easy-auto-badge { background: #22262f; color: #e4e6eb; }
-html[data-theme="dark"] .easy-worker-gender-btn,
-html[data-theme="dark"] .easy-worker-edit-btn,
-html[data-theme="dark"] .easy-worker-del-btn { background: #1c1e24; border-color: #343844; }
-html[data-theme="dark"] .easy-worker-gender-btn,
-html[data-theme="dark"] .easy-worker-edit-btn { color: #e4e6eb; }
-html[data-theme="dark"] .seg-btn.active-ok { color: #0a0a0a; }
-html[data-theme="dark"] .easy-role-badge.is-manager { color: #fbbf24; border-color: #8c5a00; }
-html[data-theme="dark"] [style*="#9a5b00"] { color: #f59e0b !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-badge { background: #22262f; color: #e4e6eb; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-gender-btn,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-edit-btn,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-del-btn { background: #1c1e24; border-color: #343844; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-gender-btn,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-edit-btn { color: #e4e6eb; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .seg-btn.active-ok { color: #0a0a0a; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-role-badge.is-manager { color: #fbbf24; border-color: #8c5a00; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) [style*="#9a5b00"] { color: #f59e0b !important; }
 
 /* ===== 78차 2회: 검수(AGY) 지적·넓힌 측정 반영 ===== */
 html[data-theme="console2001"] { --on-primary: #21242e; }
@@ -5279,43 +5307,43 @@ html[data-theme="console2001"] .today-summary-trade-btn.is-current .today-sum-ma
 html[data-theme="console2001"] .trade-card-tab:not(.is-active) { background: #dfe6f5; }
 html[data-theme="console2001"] .trade-card-tab:not(.is-active) .trade-tab-mark.is-ok { color: #18505f; }
 .batch-sig-watermark { color: #6b7280; } /* 78차: 서명 칸 안내 글씨 #c7ccd2(1.62:1) → 4.83:1 */
-html[data-theme="dark"] .app-toast,
-html[data-theme="dark"] .app-toast.open { background: #1c1e24 !important; color: #f2f3f5 !important; border: 1px solid #343844; }
-html[data-theme="dark"] .app-toast-msg,
-html[data-theme="dark"] .app-toast-close { color: #f2f3f5 !important; }
-html[data-theme="dark"] .archive-item.is-current { background: #1a2335 !important; }
-html[data-theme="dark"] .trade-card-num,
-html[data-theme="dark"] .archive-badge-cur,
-html[data-theme="dark"] .changelog-latest-badge { background: #ffffff; color: #0a0a0a !important; }
-html[data-theme="dark"] #btnEasyPrintPdf.is-ready,
-html[data-theme="dark"] #btnPrintAll.is-ready,
-html[data-theme="dark"] .btn-primary.is-ready,
-html[data-theme="dark"] .mobile-bottom-next.is-done,
-html[data-theme="dark"] .seg-btn.active-bad,
-html[data-theme="dark"] .btn-danger-solid { color: #0a0a0a !important; }
-html[data-theme="dark"] .check-row.is-na,
-html[data-theme="dark"] .worker-row.is-absent,
-html[data-theme="dark"] .easy-worker-pill.is-no-sig,
-html[data-theme="dark"] .easy-worker-pill.is-resign,
-html[data-theme="dark"] .w-no-sig-tag,
-html[data-theme="dark"] .pdf-save-guide,
-html[data-theme="dark"] .edu-law-notice,
-html[data-theme="dark"] .export-opt-check,
-html[data-theme="dark"] .transfer-email-details,
-html[data-theme="dark"] .transfer-migration-details,
-html[data-theme="dark"] .changelog-item.is-latest,
-html[data-theme="dark"] .easy-auto-row.is-manual,
-html[data-theme="dark"] .easy-auto-editor-group,
-html[data-theme="dark"] .easy-quickstart-box,
-html[data-theme="dark"] .easy-quick-workers-wrap {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-toast,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-toast.open { background: #1c1e24 !important; color: #f2f3f5 !important; border: 1px solid #343844; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-toast-msg,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .app-toast-close { color: #f2f3f5 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .archive-item.is-current { background: #1a2335 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-card-num,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .archive-badge-cur,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .changelog-latest-badge { background: #ffffff; color: #0a0a0a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnEasyPrintPdf.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnPrintAll.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .btn-primary.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .mobile-bottom-next.is-done,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .seg-btn.active-bad,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .btn-danger-solid { color: #0a0a0a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .check-row.is-na,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .worker-row.is-absent,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-pill.is-no-sig,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-pill.is-resign,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .w-no-sig-tag,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pdf-save-guide,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .edu-law-notice,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .export-opt-check,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .transfer-email-details,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .transfer-migration-details,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .changelog-item.is-latest,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-row.is-manual,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-editor-group,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-quickstart-box,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-quick-workers-wrap {
   background: #1c1e24 !important;
   border-color: #343844 !important;
   color: #f2f3f5;
 }
-html[data-theme="dark"] .easy-bad-item.is-bad { background: #2b1416 !important; border-color: #5c2328 !important; color: #f2f3f5; }
-html[data-theme="dark"] .easy-auto-row-label { color: #cbd5e1 !important; }
-html[data-theme="dark"] .pdf-save-guide-title { color: #93c5fd !important; }
-html[data-theme="dark"] .easy-worker-pill.is-no-sig .easy-worker-sig-tag { color: #b4b8c2 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-bad-item.is-bad { background: #2b1416 !important; border-color: #5c2328 !important; color: #f2f3f5; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-auto-row-label { color: #cbd5e1 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pdf-save-guide-title { color: #93c5fd !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .easy-worker-pill.is-no-sig .easy-worker-sig-tag { color: #b4b8c2 !important; }
 /* 서명 캔버스 및 출력 미리보기는 어떤 테마에서도 흰 종이 + 검정 잉크 불변 유지 */
 html[data-theme] canvas.sig-canvas,
 html[data-theme] #sigCanvas,
@@ -5437,14 +5465,14 @@ html[data-theme] #printArea {
 }
 .privacy-modal-list li strong { display: block; margin-bottom: 2px; color: var(--ink); }
 .privacy-modal-foot { display: flex; justify-content: flex-end; }
-html[data-theme="dark"] .privacy-calm-strip {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .privacy-calm-strip {
   background: #122119 !important; color: #e2f5e9 !important; border-color: #234733 !important; border-left-color: #4ade80 !important;
 }
-html[data-theme="dark"] .privacy-calm-strip-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .privacy-calm-strip-btn {
   background: #182b20 !important; color: #86efac !important; border-color: #4ade80 !important;
 }
-html[data-theme="dark"] .privacy-modal-lead { background: #12261c !important; color: #e2f5e9 !important; }
-html[data-theme="dark"] .privacy-modal-list li { background: #181a20 !important; color: #f2f3f5 !important; border-color: #2a2d35 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .privacy-modal-lead { background: #12261c !important; color: #e2f5e9 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .privacy-modal-list li { background: #181a20 !important; color: #f2f3f5 !important; border-color: #2a2d35 !important; }
 
 /* ===== 2단계 관리자 모드 · 공용 명부 선택 창 · 어제 일지 덮어쓰기 ===== */
 #secretAdminAuthModal { z-index: 2600 !important; }
@@ -5566,12 +5594,12 @@ html[data-theme="dark"] .privacy-modal-list li { background: #181a20 !important;
   .admin-roster-inputs { grid-template-columns: 1fr 1fr; }
   .admin-diag-grid { grid-template-columns: 1fr; }
 }
-html[data-theme="dark"] .admin-toggle-row,
-html[data-theme="dark"] .admin-roster-form,
-html[data-theme="dark"] .admin-diag-item,
-html[data-theme="dark"] .admin-roster-item,
-html[data-theme="dark"] .admin-picker-card { background: #181a20 !important; border-color: #2a2d35 !important; }
-html[data-theme="dark"] .admin-roster-notice { background: #292111 !important; color: #fde68a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-toggle-row,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-roster-form,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-diag-item,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-roster-item,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-picker-card { background: #181a20 !important; border-color: #2a2d35 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-roster-notice { background: #292111 !important; color: #fde68a !important; }
 
 /* ===== 65차 2회차: T1(설정 분리) · T4(휴대폰 아래 고정 막대) · T5(단계 줄 통합 상태) · T13(서명 대상 접기) ===== */
 .easy-tab-btn[hidden],
@@ -5595,7 +5623,7 @@ html[data-theme="dark"] .admin-roster-notice { background: #292111 !important; c
   color: #7c4a00;
   font-weight: 700;
 }
-html[data-theme="dark"] #btnHeaderSettings.has-missing {
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnHeaderSettings.has-missing {
   background: #292111 !important;
   border-color: #6b5320 !important;
   color: #fde68a !important;
@@ -5827,28 +5855,28 @@ html[data-theme="dark"] #btnHeaderSettings.has-missing {
     padding-bottom: 4px;
   }
 }
-html[data-theme="dark"] .mobile-bottom-bar {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .mobile-bottom-bar {
   background: rgba(18, 19, 22, 0.96) !important;
   border-top-color: #2a2d35 !important;
 }
-html[data-theme="dark"] .settings-return-bar {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .settings-return-bar {
   background: #1a2335 !important;
   border-color: #365282 !important;
 }
-html[data-theme="dark"] .settings-return-title { color: #dbeafe !important; }
-html[data-theme="dark"] .step-missing-bar {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .settings-return-title { color: #dbeafe !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .step-missing-bar {
   background: #292111 !important;
   border-color: #5c481c !important;
 }
-html[data-theme="dark"] .step-missing-bar-label { color: #fde68a !important; }
-html[data-theme="dark"] .step-missing-jump-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .step-missing-bar-label { color: #fde68a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .step-missing-jump-btn {
   background: #181a20 !important;
   border-color: #6b5320 !important;
   color: #fde68a !important;
 }
-html[data-theme="dark"] .tab-status.is-ok { background: #143521; color: #86efac; }
-html[data-theme="dark"] .tab-status.is-todo { background: #3b2d0c; color: #fde68a; }
-html[data-theme="dark"] .roster-scope-summary-text strong { color: #93c5fd !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .tab-status.is-ok { background: #143521; color: #86efac; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .tab-status.is-todo { background: #3b2d0c; color: #fde68a; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .roster-scope-summary-text strong { color: #93c5fd !important; }
 html[data-theme="console2001"] .mobile-bottom-bar {
   background: #21242e !important;
   border-top: 3px solid #3d4f97 !important;
@@ -6117,32 +6145,32 @@ html[data-theme="console2001"] .mobile-bottom-bar {
   }
 }
 
-html[data-theme="dark"] .yesterday-carried-bar {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .yesterday-carried-bar {
   background: #1a2335 !important;
   border-color: #365282 !important;
 }
-html[data-theme="dark"] .yesterday-carried-text { color: #e2e8f0 !important; }
-html[data-theme="dark"] .detail-subtab-bar {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .yesterday-carried-text { color: #e2e8f0 !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .detail-subtab-bar {
   background: #14171f !important;
   border-color: #2a2d35 !important;
 }
-html[data-theme="dark"] .detail-subtab-btn.active {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .detail-subtab-btn.active {
   background: #1f2430 !important;
   color: #93c5fd !important;
   border-color: #3b82f6 !important;
 }
-html[data-theme="dark"] .pre-output-check-row.is-ok {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-check-row.is-ok {
   background: rgba(22, 163, 74, 0.14) !important;
   border-color: rgba(74, 222, 128, 0.35) !important;
 }
-html[data-theme="dark"] .pre-output-check-row.is-todo {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-check-row.is-todo {
   background: #292111 !important;
   border-color: #5c481c !important;
 }
-html[data-theme="dark"] .pre-output-row-status.is-ok { color: #86efac !important; }
-html[data-theme="dark"] .pre-output-row-status.is-todo { color: #fde68a !important; }
-html[data-theme="dark"] .pre-output-check-badge.is-ok { background: #143521 !important; color: #86efac !important; }
-html[data-theme="dark"] .pre-output-check-badge.is-todo { background: #3b2d0c !important; color: #fde68a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-row-status.is-ok { color: #86efac !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-row-status.is-todo { color: #fde68a !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-check-badge.is-ok { background: #143521 !important; color: #86efac !important; }
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pre-output-check-badge.is-todo { background: #3b2d0c !important; color: #fde68a !important; }
 
 /* ===== 66차: T10 휴대폰(600px 이하) 머리글 1줄 + [☰ 메뉴] ===== */
 .header-menu-toggle {
@@ -6272,12 +6300,12 @@ html[data-theme="dark"] .pre-output-check-badge.is-todo { background: #3b2d0c !i
     font-size: 12px;
   }
 }
-html[data-theme="dark"] .header-menu-panel {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .header-menu-panel {
   background: #181a20 !important;
   border-color: #343844 !important;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
 }
-html[data-theme="dark"] .header-actions.is-menu-open .header-menu-toggle {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .header-actions.is-menu-open .header-menu-toggle {
   background: #22262f;
   border-color: #ffffff;
   color: #ffffff;
@@ -6581,56 +6609,56 @@ html[data-theme="flatblue"] .header-menu-panel {
     font-size: 12px;
   }
 }
-html[data-theme="dark"] .msds-auto-notice,
-html[data-theme="dark"] .msds-m6-note {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-auto-notice,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-m6-note {
   background: #33290e;
   border-color: #7c5f18;
   color: #fde68a;
 }
-html[data-theme="dark"] .msds-target-hint {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-target-hint {
   background: #172554;
   border-color: #1e40af;
   color: #dbeafe;
 }
-html[data-theme="dark"] .msds-target-hint strong {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-target-hint strong {
   color: #93c5fd;
 }
-html[data-theme="dark"] .msds-sometimes-hint {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-sometimes-hint {
   background: #1e2430;
   border-color: #364152;
   color: #cbd5e1;
 }
-html[data-theme="dark"] .msds-rare-row {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-rare-row {
   background: #181a20;
   border-color: #475569;
   color: #94a3b8;
 }
-html[data-theme="dark"] .msds-rare-enable-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-rare-enable-btn {
   color: #93c5fd;
 }
-html[data-theme="dark"] .msds-class-sub-badge {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-class-sub-badge {
   background: #172554;
   border-color: #1e40af;
   color: #93c5fd;
 }
-html[data-theme="dark"] .msds-class-subnote.is-overridden {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-class-subnote.is-overridden {
   color: #fbbf24;
 }
-html[data-theme="dark"] .msds-class-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-class-btn {
   background: #181a20;
   border-color: #343844;
   color: #cbd5e1;
 }
-html[data-theme="dark"] .msds-body-panel,
-html[data-theme="dark"] .msds-mat-edit-card {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-body-panel,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-mat-edit-card {
   background: #181a20;
   border-color: #343844;
 }
-html[data-theme="dark"] .msds-details {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-details {
   background: #20232b;
   border-color: #343844;
 }
-html[data-theme="dark"] .trade-card-badge.msds-on {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-card-badge.msds-on {
   background: #3b2d0c;
   color: #fde68a;
 }
@@ -6786,37 +6814,37 @@ html[data-theme="dark"] .trade-card-badge.msds-on {
     font-size: 13.5px;
   }
 }
-html[data-theme="dark"] .trade-card-tab {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-card-tab {
   background: #181a20;
   border-color: #343844;
   color: #e2e8f0;
 }
-html[data-theme="dark"] .trade-card-tab:hover {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-card-tab:hover {
   background: #1e293b;
   border-color: #60a5fa;
 }
-html[data-theme="dark"] .trade-card-tab.is-active {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-card-tab.is-active {
   background: #2563eb;
   border-color: #3b82f6;
   color: #ffffff;
 }
-html[data-theme="dark"] .trade-tab-mark.is-ok {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-tab-mark.is-ok {
   color: #4ade80;
 }
-html[data-theme="dark"] .trade-tab-mark.is-missing {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-tab-mark.is-missing {
   background: #fb923c;
 }
-html[data-theme="dark"] .trade-pager-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-pager-btn {
   background: #181a20;
   border-color: #343844;
   color: #e2e8f0;
 }
-html[data-theme="dark"] .trade-pager-next {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .trade-pager-next {
   background: #1e293b;
   border-color: #60a5fa;
   color: #93c5fd;
 }
-html[data-theme="dark"] .msds-len-warn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-len-warn {
   background: #2b1d12;
   border-color: #9a3412;
   color: #fdba74;
@@ -7032,43 +7060,43 @@ html[data-theme="flatblue"] .today-summary-missing-ok,
 html[data-theme="flatblue"] .today-summary-cta {
   border-radius: 0 !important;
 }
-html[data-theme="dark"] .today-summary-card {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-card {
   background: #121316;
   border-color: #343844;
   color: #f2f3f5;
   box-shadow: none;
 }
-html[data-theme="dark"] .today-summary-title {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-title {
   color: #93c5fd;
 }
-html[data-theme="dark"] .today-summary-trade-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-trade-btn {
   color: #e2e8f0;
 }
-html[data-theme="dark"] .today-summary-trade-btn:hover,
-html[data-theme="dark"] .today-summary-trade-btn.is-current {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-trade-btn:hover,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-trade-btn.is-current {
   background: #1e293b;
   border-color: #3b82f6;
   color: #93c5fd;
 }
-html[data-theme="dark"] .today-sum-mark.is-ok {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-sum-mark.is-ok {
   color: #4ade80;
 }
-html[data-theme="dark"] .today-sum-mark.is-missing {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-sum-mark.is-missing {
   background: #fb923c;
 }
-html[data-theme="dark"] .today-sum-miss {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-sum-miss {
   color: #fdba74;
 }
-html[data-theme="dark"] .today-summary-missing-btn {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-btn {
   background: #2b1d12;
   border-color: #9a3412;
   color: #fdba74;
 }
-html[data-theme="dark"] .today-summary-missing-btn:hover {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-btn:hover {
   background: #3b2414;
   border-color: #ea580c;
 }
-html[data-theme="dark"] .today-summary-missing-ok {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-ok {
   background: #12261c;
   border-color: #166534;
   color: #4ade80;
@@ -7394,21 +7422,21 @@ html[data-theme="dark"] .today-summary-missing-ok {
     grid-template-columns: 1fr;
   }
 }
-html[data-theme="dark"] .posting-period-box,
-html[data-theme="dark"] .posting-item {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-period-box,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-item {
   background: #181a20 !important;
   border-color: #343844 !important;
   color: #f2f3f5 !important;
 }
-html[data-theme="dark"] .posting-badge.is-law {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-badge.is-law {
   background: #4c1122;
   color: #fda4af;
 }
-html[data-theme="dark"] .posting-badge.is-rec {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-badge.is-rec {
   background: #0c334a;
   color: #7dd3fc;
 }
-html[data-theme="dark"] .posting-item-empty {
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-item-empty {
   background: #2b210e;
   color: #fde68a;
 }
@@ -7925,6 +7953,125 @@ html[data-theme="flatblue"] .posting-badge {
     print-color-adjust: exact;
   }
 }
+
+/* ===== 82차: 새 테마 3종 (조용한 메모장 · 숲 초록 크림 · 형광 잡지) — 입력 화면 전용, 출력물 그대로 ===== */
+html[data-theme="memo"] {
+  --primary: #005bab; /* 82차 가독성: #0075de(연한 파랑 바탕 위 3.79:1) → 진하게 */
+  --primary-hover: #004a8c;
+  --primary-soft: #dcecfa;
+  --on-primary: #ffffff;
+  --ink: #1a1a1a;
+  --ink-muted: #5d5b54;
+  --ink-subtle: #6b6964;
+  --canvas: #f6f5f4;
+  --surface-1: #ffffff;
+  --surface-2: #f0eeec;
+  --hairline: #e5e3df;
+  --success: #1b7a35;
+  --success-soft: #d9f3e1;
+  --danger: #a8243c;
+  --danger-soft: #fde0ec;
+  --warning: #8a5a00;
+  --warning-soft: #fef7d6;
+  --radius: 8px;
+  --font-ui: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="memo"] body { background: #f6f5f4; }
+html[data-theme="memo"] .app-header { background: #ffffff; border-bottom-color: #e5e3df; box-shadow: none; }
+html[data-theme="memo"] .app-title,
+html[data-theme="memo"] .card-title,
+html[data-theme="memo"] .easy-step-title { letter-spacing: -0.3px; }
+html[data-theme="memo"] .card,
+html[data-theme="memo"] .easy-card,
+html[data-theme="memo"] .modal-box { box-shadow: none; border-color: #e5e3df; }
+html[data-theme="memo"] .btn { border-radius: 6px; }
+html[data-theme="memo"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="memo"] select,
+html[data-theme="memo"] textarea { background: #fafaf9; }
+html[data-theme="memo"] input:not([type="checkbox"]):not([type="radio"]):not(:focus),
+html[data-theme="memo"] select:not(:focus),
+html[data-theme="memo"] textarea:not(:focus) { border-color: #c8c4be; }
+
+html[data-theme="forest"] {
+  --primary: #00754a;
+  --primary-hover: #006241;
+  --primary-soft: #d4e9e2;
+  --on-primary: #ffffff;
+  --ink: #1e3932;
+  --ink-muted: #33433d;
+  --ink-subtle: #55625d;
+  --canvas: #f2f0eb;
+  --surface-1: #ffffff;
+  --surface-2: #edebe9;
+  --hairline: #dcd8cf;
+  --success: #006241;
+  --success-soft: #d4e9e2;
+  --danger: #c82014;
+  --danger-soft: #fbe7e5;
+  --warning: #8a5a00;
+  --warning-soft: #faf6ee;
+  --radius: 12px;
+  --font-ui: 'Gothic A1', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="forest"] body { background: #f2f0eb; }
+html[data-theme="forest"] .app-title,
+html[data-theme="forest"] .card-title,
+html[data-theme="forest"] .easy-step-title { color: #006241; font-weight: 800; }
+html[data-theme="forest"] .card,
+html[data-theme="forest"] .easy-card,
+html[data-theme="forest"] .modal-box { border-radius: 12px; box-shadow: 0 0 0.5px rgba(0,0,0,0.14), 0 1px 1px rgba(0,0,0,0.24); }
+html[data-theme="forest"] .btn { border-radius: 50px; }
+html[data-theme="forest"] .today-sum-mark.is-ok,
+html[data-theme="forest"] .trade-tab-mark.is-ok { color: #006241; }
+html[data-theme="forest"] .btn:active { transform: scale(0.97); }
+html[data-theme="forest"] input:not([type="checkbox"]):not([type="radio"]):not(:focus),
+html[data-theme="forest"] select:not(:focus),
+html[data-theme="forest"] textarea:not(:focus) { border-color: #c9c5bb; }
+
+/* 형광 잡지: 미니멀 다크의 어두운 화면 규칙을 함께 쓰고 색·글꼴만 덮어씀 */
+html[data-theme="neonmag"] {
+  --primary: #3cffd0;
+  --primary-hover: #2ee6bb;
+  --primary-soft: #1f1a3d;
+  --on-primary: #000000;
+  --ink: #ffffff;
+  --ink-muted: #c9c9c9;
+  --ink-subtle: #a3a3a3;
+  --canvas: #131313;
+  --surface-1: #131313;
+  --surface-2: #2d2d2d;
+  --hairline: #3a3a3a;
+  --radius: 20px;
+  --font-ui: 'Gothic A1', 'Malgun Gothic', '맑은 고딕', sans-serif;
+}
+html[data-theme="neonmag"] body { background: #131313; color: #ffffff; }
+html[data-theme="neonmag"] .app-header { border-bottom: 1px solid #3cffd0 !important; }
+html[data-theme="neonmag"] .app-title,
+html[data-theme="neonmag"] .card-title,
+html[data-theme="neonmag"] .easy-step-title { font-family: 'Black Han Sans', 'Gothic A1', 'Malgun Gothic', sans-serif; font-weight: 400; letter-spacing: 0; }
+html[data-theme="neonmag"] .card,
+html[data-theme="neonmag"] .easy-card { border: 1px solid #5a5a5a !important; border-radius: 20px; }
+html[data-theme="neonmag"] .btn,
+html[data-theme="neonmag"] .tab-btn,
+html[data-theme="neonmag"] .easy-tab-btn,
+html[data-theme="neonmag"] .save-status { font-family: 'Nanum Gothic Coding', ui-monospace, Consolas, 'Gothic A1', monospace; letter-spacing: 0.5px; }
+html[data-theme="neonmag"] .btn { border-radius: 24px; }
+html[data-theme="neonmag"] .btn-primary {
+  background: #3cffd0 !important;
+  color: #000000 !important;
+  border-color: #3cffd0 !important;
+}
+html[data-theme="neonmag"] .tab-btn.active,
+html[data-theme="neonmag"] .easy-tab-btn.active {
+  color: #3cffd0;
+  border-bottom-color: #3cffd0;
+}
+html[data-theme="neonmag"] .easy-trade-tile.selected,
+html[data-theme="neonmag"] .roster-scope-btn.is-active {
+  background: #1f1a3d !important;
+  border-color: #3cffd0 !important;
+  color: #ffffff !important;
+}
 </style>
 </head>
 <body class="mode-easy">
@@ -7932,10 +8079,10 @@ html[data-theme="flatblue"] .posting-badge {
 <div id="inAppBrowserBanner" class="inapp-browser-banner" role="alert" hidden></div>
 <div id="swUpdateBanner" class="sw-update-banner" role="status" hidden>
   <div class="sw-update-banner-inner">
-    <span id="swUpdateBannerMsg">새 버전이 있습니다 — 지금 저장하고 다시 열면 최신 화면이 적용됩니다.</span>
+    <span id="swUpdateBannerMsg"><span class="sw-update-title">🔔 새 버전이 나왔습니다!</span><span class="sw-update-sub">버튼을 누르면 새 화면으로 바뀝니다. 쓰던 내용은 그대로 남습니다.</span></span>
     <div class="btn-row">
       <button type="button" class="sw-update-changelog-link" id="btnSwUpdateChangelog">바뀐 점 보기</button>
-      <button type="button" class="btn btn-sm btn-primary" id="btnApplySwUpdate">다시 열기</button>
+      <button type="button" class="btn btn-sm sw-update-apply-btn" id="btnApplySwUpdate">⟳ 지금 업데이트</button>
       <button type="button" class="btn btn-sm" id="btnDismissSwUpdate">나중에</button>
     </div>
   </div>
@@ -9758,11 +9905,18 @@ html[data-theme="flatblue"] .posting-badge {
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.16';
+var APP_VERSION = 'v1.17';
 var APP_RELEASE_DATE = '2026-12-12';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
 var APP_CHANGELOG = [
+  {
+    version: 'v1.17',
+    date: '2026-12-12',
+    items: [
+      '새 버전 알림을 눈에 띄는 주황색 띠와 [지금 업데이트] 버튼으로 바꿨습니다. 눌러도 쓰던 내용은 그대로 남습니다.'
+    ]
+  },
   {
     version: 'v1.16',
     date: '2026-12-12',
@@ -40309,7 +40463,7 @@ function applySwUpdate() {
   // 사진 처리 중이거나 저장 실패 상태이면 새로고침 보류·안내 (codex 8)
   if (pendingPhotoJobs > 0) {
     return showAppAlert(
-      '사진 처리 중(' + pendingPhotoJobs + '장)입니다. 사진 처리가 끝난 뒤 다시 [다시 열기]를 눌러 주세요.',
+      '사진 처리 중(' + pendingPhotoJobs + '장)입니다. 사진 처리가 끝난 뒤 다시 [지금 업데이트]를 눌러 주세요.',
       { title: '업데이트 잠시 보류' }
     ).then(function() { return false; });
   }
@@ -40320,14 +40474,14 @@ function applySwUpdate() {
   return savePromise.then(function(saveRes) {
     if (pendingPhotoJobs > 0) {
       return showAppAlert(
-        '사진 처리가 아직 끝나지 않아 새 버전으로 다시 열기를 잠시 보류했습니다. 처리가 끝난 뒤 다시 눌러 주세요.',
+        '사진 처리가 아직 끝나지 않아 업데이트를 잠시 보류했습니다. 처리가 끝난 뒤 다시 눌러 주세요.',
         { title: '업데이트 잠시 보류' }
       ).then(function() { return false; });
     }
     if (!saveRes || saveRes.ok === false || lastSaveFailed) {
       userRequestedSwReload = false;
       return showAppAlert(
-        '현재 일지를 저장하지 못해 새 버전으로 다시 열기를 보류했습니다.\n입력 중인 내용은 화면에 그대로 유지됩니다. 먼저 백업 파일을 내려받거나 저장 공간을 확인해 주세요.',
+        '현재 일지를 저장하지 못해 업데이트를 보류했습니다.\n입력 중인 내용은 화면에 그대로 유지됩니다. 먼저 백업 파일을 내려받거나 저장 공간을 확인해 주세요.',
         { title: '저장 실패로 업데이트 보류' }
       ).then(function() { return false; });
     }
@@ -40464,6 +40618,9 @@ var SECRET_THEMES = [
   { id: 'bento', name: '소프트 벤토', desc: '둥근 벤토 카드 · 명조 제목 + 깔끔한 고딕', swatches: ['#f5f5f5', '#fc7a9b', '#151515'], themeColor: '#f5f5f5', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'] },
   { id: 'console2001', name: '콘솔 크롬 2001', desc: '페리윙클 금속 패널 · 도트 픽셀 복고 글꼴', swatches: ['#7a8aba', '#21242e', '#f68d1f'], themeColor: '#21242e', fontUrls: ['https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css'] },
   { id: 'flatblue', name: '평면 각진 블루', desc: '완전 직각 · 엔지니어링 산세리프 글꼴', swatches: ['#f4f4f4', '#161616', '#0f62fe'], themeColor: '#161616', fontUrls: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap'] },
+  { id: 'memo', name: '조용한 메모장', desc: '흰 바탕 · 옅은 회색 선 · 파란 버튼 하나만 강조', swatches: ['#ffffff', '#f6f5f4', '#005bab'], themeColor: '#ffffff', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap'] },
+  { id: 'forest', name: '숲 초록 크림', desc: '크림 바탕 · 초록 제목 · 둥근 알약 버튼', swatches: ['#f2f0eb', '#1e3932', '#00754a'], themeColor: '#f2f0eb', fontUrls: ['https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&display=swap'] },
+  { id: 'neonmag', name: '형광 잡지', desc: '거의 검은 바탕 · 형광 민트 버튼 · 굵은 제목 글꼴', swatches: ['#131313', '#3cffd0', '#5200ff'], themeColor: '#131313', fontUrls: ['https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;800&family=Black+Han+Sans&family=Nanum+Gothic+Coding:wght@400;700&display=swap'] },
   { id: 'dark', name: '미니멀 다크', desc: '순검정 바탕 · 깔끔한 산세리프 + 고정폭 숫자', swatches: ['#0a0a0a', '#121316', '#ffffff'], themeColor: '#0a0a0a', fontUrls: ['https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css', 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap'] }
 ];
 
