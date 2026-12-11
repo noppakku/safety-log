@@ -7374,51 +7374,6 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-ok {
   }
 }
 
-/* 84차: 취급 화학물질(MSDS) 목록 A4 출력 서식 (MSDS 교육일지와 같은 글꼴·선 굵기) */
-.msds-list-meta-table td {
-  font-size: 9pt;
-  padding: 4px 6px;
-}
-.msds-list-table th {
-  background: #f2f2f2;
-  font-weight: 700;
-  text-align: center;
-  font-size: 8.3pt;
-}
-.msds-list-table td {
-  font-size: 8pt;
-  line-height: 1.32;
-  vertical-align: top;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-  word-wrap: break-word;
-}
-.msds-list-table td.msds-list-mid {
-  text-align: center;
-  vertical-align: middle;
-}
-.msds-list-prod {
-  display: block;
-  margin-top: 1px;
-  font-size: 7.6pt;
-  color: #222222;
-}
-.msds-list-footnotes {
-  margin-top: 6px;
-  font-size: 7.8pt;
-  line-height: 1.45;
-  color: #333333;
-}
-.msds-list-footnotes div + div {
-  margin-top: 2px;
-}
-@media print {
-  .msds-list-table th {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-}
-
 /* === 70차: 현장 게시 서류 모달 및 A4 게시물 인쇄 서식 === */
 .posting-modal-box {
   max-width: 640px;
@@ -7577,6 +7532,12 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-ok {
   line-height: 1.48;
   word-break: keep-all;
 }
+.posting-item-strip-hint {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
 .posting-item-law {
   margin-top: 4px;
   font-size: 12px;
@@ -7673,8 +7634,88 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-item-empty {
 }
 html[data-theme="flatblue"] .posting-period-box,
 html[data-theme="flatblue"] .posting-item,
-html[data-theme="flatblue"] .posting-badge {
+html[data-theme="flatblue"] .posting-badge,
+html[data-theme="flatblue"] .posting-new-strip {
   border-radius: 0 !important;
+}
+
+/* 85차: 출력 화면 '새로 생긴 날' 게시판 바로 인쇄 띠 (쉬운·상세 공통) */
+.posting-new-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid #d97706;
+  border-radius: var(--radius);
+  background: #fef9e7;
+  color: #1a1a1a;
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.posting-new-strip[hidden] {
+  display: none !important;
+}
+.posting-new-strip-text {
+  flex: 1 1 220px;
+  min-width: 0;
+  font-weight: 600;
+  color: inherit;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.posting-new-strip-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.posting-new-strip-actions .btn {
+  white-space: normal;
+  word-break: keep-all;
+  flex: 1 1 auto;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #b45309;
+  font-weight: 700;
+  min-height: 36px;
+}
+.posting-new-strip-actions .btn:hover {
+  background: #fef3c7;
+  border-color: #92400e;
+  color: #1e293b;
+}
+.posting-new-strip-actions .btn[hidden] {
+  display: none !important;
+}
+html[data-theme="bento"] .posting-new-strip {
+  border-radius: 12px;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-new-strip {
+  background: #231e12 !important;
+  border-color: #9a6700 !important;
+  color: #f8fafc !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-new-strip-actions .btn {
+  background: #2d2618 !important;
+  border-color: #d97706 !important;
+  color: #fef3c7 !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .posting-new-strip-actions .btn:hover {
+  background: #3d321c !important;
+  color: #ffffff !important;
+}
+@media print {
+  .posting-new-strip {
+    display: none !important;
+  }
 }
 
 /* 게시물 A4 세로 출력 서식 (MSDS 관리 요령 · 위험성평가 결과 알림 · 비상연락망) */
@@ -7716,10 +7757,31 @@ html[data-theme="flatblue"] .posting-badge {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
+.posting-msds-name-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
 .posting-msds-name {
   font-size: 12.5pt;
   font-weight: 700;
   color: #111111;
+}
+.posting-msds-ex-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid #9a3412;
+  border-radius: 3px;
+  background: #fff7ed;
+  color: #7c2d12;
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 .posting-msds-trades {
   font-size: 10.5pt;
@@ -7804,6 +7866,11 @@ html[data-theme="flatblue"] .posting-badge {
   text-align: center;
   font-weight: 700;
   vertical-align: middle;
+}
+.posting-risk-check {
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 .posting-emg-table {
   width: 100%;
@@ -8663,6 +8730,13 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <div class="easy-pc-transfer-row" style="margin-top:10px;">
         <button type="button" class="btn easy-btn-lg" id="btnEasySendToPc" style="width:100%;">PC로 보내기</button>
       </div>
+      <div class="posting-new-strip no-print" id="easyPostingStrip" role="status" hidden>
+        <div class="posting-new-strip-text" id="easyPostingStripText"></div>
+        <div class="posting-new-strip-actions">
+          <button type="button" class="btn btn-sm" id="btnEasyPostingStripRisk" data-posting-strip-print="risk" hidden>위험성평가 알림 인쇄</button>
+          <button type="button" class="btn btn-sm" id="btnEasyPostingStripMsds" data-posting-strip-print="msds" hidden>MSDS 관리요령 인쇄</button>
+        </div>
+      </div>
       <div class="pdf-save-guide" id="easyPdfSaveGuide">
         <div class="pdf-save-guide-title">PDF로 저장하는 법</div>
         <ul class="pdf-save-guide-list">
@@ -9153,6 +9227,13 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
           <button type="button" class="btn" id="btnDetailSendToPc">PC로 보내기</button>
           <span id="xlsxFileNameHint" style="font-size:13px; color:var(--ink-muted);"></span>
         </div>
+        <div class="posting-new-strip no-print" id="detailPostingStrip" role="status" hidden>
+          <div class="posting-new-strip-text" id="detailPostingStripText"></div>
+          <div class="posting-new-strip-actions">
+            <button type="button" class="btn btn-sm" id="btnDetailPostingStripRisk" data-posting-strip-print="risk" hidden>위험성평가 알림 인쇄</button>
+            <button type="button" class="btn btn-sm" id="btnDetailPostingStripMsds" data-posting-strip-print="msds" hidden>MSDS 관리요령 인쇄</button>
+          </div>
+        </div>
         <div class="pdf-save-guide" id="detailPdfSaveGuide">
           <div class="pdf-save-guide-title">PDF로 저장하는 법</div>
           <ul class="pdf-save-guide-list">
@@ -9171,7 +9252,6 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="plan">작업계획서</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="edu">교육일지</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="msds" hidden>MSDS 일지</button>
-            <button type="button" class="btn btn-sm preview-filter-btn" data-filter="msdsList" hidden>MSDS 목록</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="check">점검표</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="tbm">TBM일지</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="photo">사진대지</button>
@@ -9691,7 +9771,6 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="plan">작업계획서</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="edu">교육일지</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="msds" hidden>MSDS 일지</button>
-      <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="msdsList" hidden>MSDS 목록</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="check">점검표</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="tbm">TBM일지</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="photo">사진대지</button>
@@ -10001,7 +10080,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <strong class="posting-item-title">MSDS 물질 관리 요령</strong>
             <span class="posting-item-count" id="postingMsdsCount"></span>
           </div>
-          <div class="posting-item-desc">건설공사는 MSDS 원본 대신 이 관리 요령을 게시할 수 있습니다(근로자가 요청하면 MSDS 원본 게시).</div>
+          <div class="posting-item-desc">건설공사는 MSDS 원본 대신 이 관리 요령을 게시할 수 있습니다(근로자가 요청하면 MSDS 원본 게시).<div class="posting-item-strip-hint">(새로 생긴 날은 출력 화면의 📌 띠에서 바로 인쇄할 수 있습니다)</div></div>
           <div class="posting-item-law">근거: 산업안전보건법 제114조제2항, 같은 법 시행규칙 제167조제2항·제168조</div>
           <div class="posting-item-empty" id="postingMsdsEmptyHint" hidden>이 기간에 고른 화학물질(MSDS)이 없습니다.</div>
         </div>
@@ -10017,7 +10096,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <strong class="posting-item-title">위험성평가 결과 알림</strong>
             <span class="posting-item-count" id="postingRiskCount"></span>
           </div>
-          <div class="posting-item-desc">선택한 기간의 공종별 유해·위험요인과 개선대책을 모아 게시판용으로 만듭니다. (위험성 수준은 우리 현장 판단 기준표에 따라 자동으로 채워지며, 직접 고른 수준이 있으면 그 값이 찍힙니다.)</div>
+          <div class="posting-item-desc">선택한 기간의 공종별 유해·위험요인과 개선대책을 모아 게시판용으로 만듭니다. (위험성 수준은 우리 현장 판단 기준표에 따라 자동으로 채워지며, 직접 고른 수준이 있으면 그 값이 찍힙니다.)<div class="posting-item-strip-hint">(새로 생긴 날은 출력 화면의 📌 띠에서 바로 인쇄할 수 있습니다)</div></div>
           <div class="posting-item-law">근거: 산업안전보건법 제36조제4항, 같은 법 시행규칙 제37조의3</div>
           <div class="posting-item-empty" id="postingRiskEmptyHint" hidden>이 기간에 저장된 위험성평가 내용이 없습니다.</div>
         </div>
@@ -10150,17 +10229,15 @@ var APP_CHANGELOG = [
     date: '2026-12-12',
     items: [
       '새 버전 알림을 눈에 띄는 주황색 띠와 [지금 업데이트] 버튼으로 바꿨습니다. 눌러도 쓰던 내용은 그대로 남습니다.',
-      'MSDS 대상 공종이 있는 날에는 출력물에 「취급 화학물질(MSDS) 목록」 1장이 함께 나옵니다.',
-      '위험성평가 결과 알림의 위험성 수준이 현장 판단 기준에 따라 자동으로 들어갑니다.'
+      '새 공종·새 화학물질이 생긴 날에는 출력 화면의 📌 띠에서 게시판용 MSDS 관리 요령·위험성평가 결과 알림을 바로 인쇄합니다.',
+      '위험성평가 결과 알림의 위험성 수준이 현장 판단 기준에 따라 자동으로 들어가고, 이행 확인 칸을 더했습니다.'
     ]
   },
   {
     version: 'v1.16',
     date: '2026-12-12',
     items: [
-      '참석자 명단의 근로자 직종을 공종 이름으로 맞추고, 서명 대신 도장이 들어간 사람은 화면에서 손서명을 받도록 알려 줍니다.',
-      'PC에서 스크롤할 때 화면이 깜빡이거나 멈추던 문제와, 창 안에서 글자를 끌어 고를 때 창이 닫히던 문제를 고쳤습니다.',
-      '흐리거나 잘 안 보이던 화면 글자를 더 또렷하게 고쳤습니다.'
+      '참석자 명단의 근로자 직종을 공종 이름으로 맞추고, 서명 대신 도장이 들어간 사람은 화면에서 손서명을 받도록 알려 줍니다.'
     ]
   },
   {
@@ -10176,8 +10253,7 @@ var APP_CHANGELOG = [
     version: 'v1.14',
     date: '2026-12-11',
     items: [
-      '결재칸에 이름과 도장·서명이 함께 찍히고, 엑셀·한글의 결재칸·표 모양을 PDF에 맞췄습니다.',
-      '휴대폰에서 서명할 때 선이 튀거나 화면이 새로고침되는 문제를 고쳤습니다.'
+      '결재칸에 이름과 도장·서명이 함께 찍히고, 엑셀·한글의 결재칸·표 모양을 PDF에 맞췄습니다.'
     ]
   },
   {
@@ -10189,31 +10265,10 @@ var APP_CHANGELOG = [
     ]
   },
   {
-    version: 'v1.12',
-    date: '2026-12-10',
-    items: [
-      '도장·서명이 PDF·엑셀·한글에서 같은 크기로 찍힙니다.'
-    ]
-  },
-  {
     version: 'v1.11',
     date: '2026-12-10',
     items: [
       '[한글 받기]로 그날 서류를 한글 파일(.hwpx)로 받을 수 있습니다.'
-    ]
-  },
-  {
-    version: 'v1.10',
-    date: '2026-12-10',
-    items: [
-      '엑셀에서 모든 시트를 한꺼번에 인쇄할 때 엑셀이 꺼지던 문제를 고쳤습니다.'
-    ]
-  },
-  {
-    version: 'v1.9',
-    date: '2026-12-10',
-    items: [
-      '화면 맨 아래 [업데이트 내역] 버튼으로 바뀐 내용을 볼 수 있습니다.'
     ]
   },
   {
@@ -10243,8 +10298,7 @@ var APP_CHANGELOG = [
     version: 'v1.4',
     date: '2026-12-10',
     items: [
-      '컴퓨터에서 내 메일로 백업을 보낼 수 있습니다.',
-      '백업을 합칠 때 기존 사진·도장과 짝이 맞는 서명이 지워지지 않게 보호했습니다.'
+      '컴퓨터에서 내 메일로 백업을 보낼 수 있습니다.'
     ]
   },
   {
@@ -24365,7 +24419,7 @@ function buildMsdsPagesHtml() {
   return outHtml;
 }
 
-/* ===== 84차: 취급 화학물질(MSDS) 목록 PDF 출력 ===== */
+/* ===== MSDS 대상 공종·대표 물질 판정 도우미 (게시물·신규 알림 띠 공용) ===== */
 function getMsdsListOutputConfig(dailyOverride, cfgOverride) {
   if (cfgOverride) return cfgOverride;
   if (dailyOverride) {
@@ -24426,301 +24480,6 @@ function getMsdsListDefaultMaterialsForCard(card) {
       isExample: true
     };
   }).filter(function(m) { return !!(m.name || '').trim(); });
-}
-
-function buildMsdsListRows(dailyOverride, cfgOverride) {
-  var targetCards = getMsdsListTargetCards(dailyOverride, cfgOverride);
-  if (targetCards.length === 0) return { cards: [], rows: [], hasExample: false };
-
-  var rows = [];
-  var exactMap = {};
-  var tradeMatMap = {};
-
-  targetCards.forEach(function(c) {
-    var tradeLabel = getCardMajorShortName(c) || getCardTradeLabel(c);
-    var normTrade = String(tradeLabel || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    var selected = normalizeMsdsMaterials(c.msdsMaterials);
-    var isExCard = (selected.length === 0);
-    var sourceMats = isExCard
-      ? getMsdsListDefaultMaterialsForCard(c)
-      : selected.map(function(m) {
-          return {
-            key: m.key || '',
-            name: m.name || '',
-            product: m.product || '',
-            hazard: m.hazard || '',
-            handling: m.handling || '',
-            ppe: m.ppe || '',
-            firstAid: m.firstAid || '',
-            isExample: false
-          };
-        });
-
-    sourceMats.forEach(function(m) {
-      var cleanName = String(m.name || '').trim();
-      if (!cleanName) return;
-      var cleanProd = String(m.product || '').trim();
-      var normName = cleanName.replace(/\s+/g, ' ').toLowerCase();
-      var normProd = cleanProd.replace(/\s+/g, ' ').toLowerCase();
-      var tmKey = normTrade + '\x1f' + normName;
-      var exKey = tmKey + '\x1f' + normProd;
-
-      var hazard = String(m.hazard || '').trim();
-      var handling = String(m.handling || '').trim();
-      var ppe = String(m.ppe || '').trim();
-      var handlingPpe = [handling, ppe].filter(Boolean).join(' / ');
-      var firstAid = String(m.firstAid || '').trim();
-
-      var tmInfo = tradeMatMap[tmKey];
-      if (m.isExample) {
-        if (tmInfo && (tmInfo.hasSelected || tmInfo.exampleIdx !== -1)) return;
-        var newIdxEx = rows.length;
-        rows.push({
-          no: 0,
-          cardId: c.id || '',
-          tradeLabel: tradeLabel,
-          key: m.key || '',
-          name: cleanName,
-          product: cleanProd,
-          hazard: hazard,
-          handling: handling,
-          ppe: ppe,
-          handlingPpe: handlingPpe,
-          firstAid: firstAid,
-          isExample: true
-        });
-        exactMap[exKey] = newIdxEx;
-        tradeMatMap[tmKey] = { hasSelected: false, exampleIdx: newIdxEx };
-      } else {
-        if (Object.prototype.hasOwnProperty.call(exactMap, exKey)) {
-          var existIdx = exactMap[exKey];
-          var existRow = rows[existIdx];
-          existRow.isExample = false;
-          if (hazard) existRow.hazard = hazard;
-          if (handling) existRow.handling = handling;
-          if (ppe) existRow.ppe = ppe;
-          if (handlingPpe) existRow.handlingPpe = handlingPpe;
-          if (firstAid) existRow.firstAid = firstAid;
-          if (!tradeMatMap[tmKey]) tradeMatMap[tmKey] = { hasSelected: true, exampleIdx: -1 };
-          else {
-            tradeMatMap[tmKey].hasSelected = true;
-            if (tradeMatMap[tmKey].exampleIdx === existIdx) tradeMatMap[tmKey].exampleIdx = -1;
-          }
-          return;
-        }
-        if (tmInfo && !tmInfo.hasSelected && tmInfo.exampleIdx !== -1) {
-          var repIdx = tmInfo.exampleIdx;
-          rows[repIdx] = {
-            no: 0,
-            cardId: c.id || '',
-            tradeLabel: tradeLabel,
-            key: m.key || '',
-            name: cleanName,
-            product: cleanProd,
-            hazard: hazard,
-            handling: handling,
-            ppe: ppe,
-            handlingPpe: handlingPpe,
-            firstAid: firstAid,
-            isExample: false
-          };
-          exactMap[exKey] = repIdx;
-          tmInfo.hasSelected = true;
-          tmInfo.exampleIdx = -1;
-          return;
-        }
-        var newIdx = rows.length;
-        rows.push({
-          no: 0,
-          cardId: c.id || '',
-          tradeLabel: tradeLabel,
-          key: m.key || '',
-          name: cleanName,
-          product: cleanProd,
-          hazard: hazard,
-          handling: handling,
-          ppe: ppe,
-          handlingPpe: handlingPpe,
-          firstAid: firstAid,
-          isExample: false
-        });
-        exactMap[exKey] = newIdx;
-        if (!tradeMatMap[tmKey]) tradeMatMap[tmKey] = { hasSelected: true, exampleIdx: -1 };
-        else tradeMatMap[tmKey].hasSelected = true;
-      }
-    });
-  });
-
-  var hasExample = false;
-  for (var i = 0; i < rows.length; i++) {
-    rows[i].no = i + 1;
-    if (rows[i].isExample) hasExample = true;
-  }
-  return { cards: targetCards, rows: rows, hasExample: hasExample };
-}
-
-function estimateMsdsListRowHeightMm(row) {
-  if (!row) return 11;
-  var tradeLines = estimateWrappedVisualLines(row.tradeLabel || '', 6.5);
-  var nameLines = estimateWrappedVisualLines(row.name || '', 9.5) +
-    ((row.product || '').trim() ? estimateWrappedVisualLines('(' + row.product.trim() + ')', 10) : 0) +
-    (row.isExample ? 1.2 : 0);
-  var hazLines = estimateWrappedVisualLines(row.hazard || '-', 12.5);
-  var handPpeLines = estimateWrappedVisualLines(row.handlingPpe || '-', 15.5);
-  var aidLines = estimateWrappedVisualLines(row.firstAid || '-', 11);
-  var maxLines = Math.max(2, tradeLines, nameLines, hazLines, handPpeLines, aidLines);
-  return Math.max(10.5, maxLines * 3.8 + 3.4);
-}
-
-function planMsdsListPages(dailyOverride, cfgOverride) {
-  var built = buildMsdsListRows(dailyOverride, cfgOverride);
-  var rows = built.rows;
-  if (rows.length === 0) {
-    return { cards: built.cards, rows: [], pages: [], hasExample: false };
-  }
-  var ocfg = getMsdsListOutputConfig(dailyOverride, cfgOverride);
-  var siteLines = estimateWrappedVisualLines(ocfg.siteName || '', 22);
-  var PAGE_BUDGET_MM = 266;
-  var titleH = 12;
-  var metaH = 9.5 + Math.max(0, siteLines - 1) * 4.5;
-  var tableHeadH = 10.5;
-  var footnoteH = built.hasExample ? 14 : 9;
-  var availNormal = Math.max(60, PAGE_BUDGET_MM - titleH - metaH - tableHeadH);
-  var availWithFootnote = Math.max(50, availNormal - footnoteH);
-
-  var rowHeights = rows.map(estimateMsdsListRowHeightMm);
-  var totalRowH = rowHeights.reduce(function(a, b) { return a + b; }, 0);
-  if (totalRowH <= availWithFootnote) {
-    return { cards: built.cards, rows: rows, pages: [rows], hasExample: built.hasExample };
-  }
-
-  var pages = [];
-  var curPage = [];
-  var curH = 0;
-  for (var i = 0; i < rows.length; i++) {
-    var rh = rowHeights[i];
-    if (curPage.length > 0 && curH + rh > availNormal) {
-      pages.push(curPage);
-      curPage = [rows[i]];
-      curH = rh;
-    } else {
-      curPage.push(rows[i]);
-      curH += rh;
-    }
-  }
-  if (curPage.length > 0) pages.push(curPage);
-
-  var lastIdx = pages.length - 1;
-  var lastRows = pages[lastIdx];
-  var lastH = lastRows.reduce(function(acc, r) { return acc + estimateMsdsListRowHeightMm(r); }, 0);
-  if (lastRows.length > 1 && lastH > availWithFootnote) {
-    var keep = [];
-    var move = [];
-    var accH = 0;
-    for (var k = 0; k < lastRows.length; k++) {
-      var h = estimateMsdsListRowHeightMm(lastRows[k]);
-      if (keep.length === 0 || (k < lastRows.length - 1 && accH + h <= availNormal)) {
-        keep.push(lastRows[k]);
-        accH += h;
-      } else {
-        move.push(lastRows[k]);
-      }
-    }
-    if (move.length > 0) {
-      pages[lastIdx] = keep;
-      pages.push(move);
-    }
-  }
-
-  return { cards: built.cards, rows: rows, pages: pages, hasExample: built.hasExample };
-}
-
-function buildMsdsListPagesHtml(dailyOverride, cfgOverride) {
-  var plan = planMsdsListPages(dailyOverride, cfgOverride);
-  if (plan.pages.length === 0) return '';
-
-  var d = dailyOverride || (typeof state !== 'undefined' && state && state.daily) || {};
-  var ocfg = getMsdsListOutputConfig(dailyOverride, cfgOverride);
-  var siteName = ocfg.siteName || '';
-  var dateKorDow = formatKorDateWithDow(d.date);
-  var author = ocfg.author || '';
-
-  var metaTableHtml =
-    '<table class="msds-main-table msds-list-meta-table">' +
-      '<colgroup>' +
-        '<col style="width:10%;"><col style="width:36%;">' +
-        '<col style="width:8%;"><col style="width:24%;">' +
-        '<col style="width:9%;"><col style="width:13%;">' +
-      '</colgroup>' +
-      '<tr>' +
-        '<td class="msds-lbl">현장명</td>' +
-        '<td>' + formatKeepAllBreaksHtml(siteName) + '</td>' +
-        '<td class="msds-lbl">일자</td>' +
-        '<td class="msds-c" style="white-space:nowrap;">' + escHtml(dateKorDow) + '</td>' +
-        '<td class="msds-lbl">작성자</td>' +
-        '<td class="msds-c">' + escHtml(author) + '</td>' +
-      '</tr>' +
-    '</table>';
-
-  var footnotesHtml =
-    '<div class="msds-list-footnotes">' +
-      '<div>※ 산업안전보건법 제114조·같은 법 시행규칙 제168조에 따른 관리 요령 요약입니다. 실제 사용 제품의 MSDS와 다르면 제품 MSDS를 따릅니다.</div>' +
-      (plan.hasExample ? '<div>※ \'예시\' 표시는 카드에서 물질을 고르지 않아 공종 대표 물질을 적은 것입니다.</div>' : '') +
-    '</div>';
-
-  var pageCount = plan.pages.length;
-  var outHtml = '';
-  for (var p = 0; p < pageCount; p++) {
-    var chunk = plan.pages[p];
-    var titleSuffix = pageCount > 1 ? (' (' + (p + 1) + '/' + pageCount + ')') : '';
-    var isLastPage = (p === pageCount - 1);
-
-    var rowsHtml = chunk.map(function(row) {
-      var prodHtml = (row.product || '').trim()
-        ? '<span class="msds-list-prod">(' + escHtml(row.product.trim()) + ')</span>'
-        : '';
-      var exHtml = row.isExample
-        ? '<span class="msds-ex">예시 — 실제 제품 확인</span>'
-        : '';
-      return '<tr>' +
-        '<td class="msds-list-mid">' + escHtml(String(row.no)) + '</td>' +
-        '<td class="msds-list-mid">' + formatKeepAllBreaksHtml(row.tradeLabel) + '</td>' +
-        '<td>' + escHtml(row.name) + prodHtml + exHtml + '</td>' +
-        '<td>' + nl2br(row.hazard || '-') + '</td>' +
-        '<td>' + nl2br(row.handlingPpe || '-') + '</td>' +
-        '<td>' + nl2br(row.firstAid || '-') + '</td>' +
-        '<td class="msds-list-mid" style="white-space:nowrap;">□ 확인</td>' +
-      '</tr>';
-    }).join('');
-
-    outHtml += '<div class="doc-sheet sheet-daily msds-sheet msds-list-sheet" data-doc="msdsList">' +
-      '<div class="msds-doc-title">취급 화학물질(MSDS) 목록' + escHtml(titleSuffix) + '</div>' +
-      metaTableHtml +
-      '<table class="msds-main-table msds-mat-table msds-list-table" style="margin-top:6px;">' +
-        '<colgroup>' +
-          '<col style="width:5%;">' +
-          '<col style="width:11%;">' +
-          '<col style="width:16%;">' +
-          '<col style="width:19%;">' +
-          '<col style="width:23%;">' +
-          '<col style="width:17%;">' +
-          '<col style="width:9%;">' +
-        '</colgroup>' +
-        '<tr>' +
-          '<th>No</th>' +
-          '<th>사용 공종</th>' +
-          '<th>물질명</th>' +
-          '<th>유해·위험성</th>' +
-          '<th>취급 주의·보호구</th>' +
-          '<th>응급조치</th>' +
-          '<th>MSDS 비치</th>' +
-        '</tr>' +
-        rowsHtml +
-      '</table>' +
-      (isLastPage ? footnotesHtml : '') +
-    '</div>';
-  }
-  return outHtml;
 }
 
 function getChecklistNoteOutput(c) {
@@ -26287,24 +26046,21 @@ function buildRosterPagesHtml() {
 function getDocPageCounts() {
   var eduCards = getEduEnabledCards();
   var msdsPlan = planMsdsPages();
-  var msdsListPlan = planMsdsListPages();
   var hasRoster = shouldOutputRoster();
   var planPages = buildWorkPlanPageChunks().length;
   var eduPages = eduCards.reduce(function(acc, c) { return acc + planEduCardPages(c).pages.length; }, 0);
   var msdsPages = msdsPlan.pages.length;
-  var msdsListPages = msdsListPlan.pages.length;
   var checkPages = 1;
   var tbmPages = planTbmLayout().pageCount;
   var photoList = getTbmPhotosForPhotoSheet();
   var photoPages = Math.max(1, Math.ceil(photoList.length / 2));
   var rosterPages = hasRoster ? Math.max(1, Math.ceil(buildRosterEntries().length / 30)) : 0;
-  var totalPages = planPages + eduPages + msdsPages + msdsListPages + checkPages + tbmPages + photoPages + rosterPages;
-  var docTypes = 4 + (eduPages > 0 ? 1 : 0) + (msdsPages > 0 ? 1 : 0) + (msdsListPages > 0 ? 1 : 0) + (rosterPages > 0 ? 1 : 0);
+  var totalPages = planPages + eduPages + msdsPages + checkPages + tbmPages + photoPages + rosterPages;
+  var docTypes = 4 + (eduPages > 0 ? 1 : 0) + (msdsPages > 0 ? 1 : 0) + (rosterPages > 0 ? 1 : 0);
   return {
     plan: planPages,
     edu: eduPages,
     msds: msdsPages,
-    msdsList: msdsListPages,
     check: checkPages,
     tbm: tbmPages,
     photo: photoPages,
@@ -26313,17 +26069,15 @@ function getDocPageCounts() {
     docTypes: docTypes,
     hasEdu: eduCards.length > 0,
     hasMsds: msdsPages > 0,
-    hasMsdsList: msdsListPages > 0,
     hasRoster: hasRoster
   };
 }
 
 function buildAllDocsHtml() {
-  // 출력 순서: 작업계획서 → 교육일지(공종별) → MSDS 교육일지 → MSDS 목록 → 점검표 → TBM → 사진대지 → 명단(교육 실시 공종 있을 때만)
+  // 출력 순서: 작업계획서 → 교육일지(공종별) → MSDS 교육일지 → 점검표 → TBM → 사진대지 → 명단(교육 실시 공종 있을 때만)
   return buildWorkPlanPagesHtml() +
     buildEduPagesHtml() +
     buildMsdsPagesHtml() +
-    buildMsdsListPagesHtml() +
     buildChecklistPageHtml() +
     buildTbmPageHtml() +
     buildPhotoPagesHtml() +
@@ -26416,8 +26170,7 @@ function renderPreviewAndValidation() {
   var pc = getDocPageCounts();
   var orderDescEl = document.getElementById('printOrderDesc');
   if (orderDescEl) {
-    var msdsOrderSeg = (pc.hasMsds ? (' → MSDS 교육일지(' + pc.msds + '장)') : '') +
-      (pc.hasMsdsList ? (' → MSDS 목록(' + pc.msdsList + '장)') : '');
+    var msdsOrderSeg = pc.hasMsds ? (' → MSDS 교육일지(' + pc.msds + '장)') : '';
     if (pc.hasEdu) {
       orderDescEl.innerHTML =
         '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 교육일지(공종별 ' + pc.edu + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
@@ -26435,16 +26188,10 @@ function renderPreviewAndValidation() {
   var dailyBtn = document.getElementById('btnPrintDaily');
   if (dailyBtn) {
     dailyBtn.textContent = (pc.hasEdu || pc.hasMsds)
-      ? (pc.hasMsdsList
-        ? '작업계획서 제외 인쇄 (교육·MSDS목록·점검·TBM·사진·명단)'
-        : '작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)')
+      ? '작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)'
       : (pc.hasRoster
-        ? (pc.hasMsdsList
-          ? '작업계획서 제외 인쇄 (MSDS목록·점검·TBM·사진·명단)'
-          : '작업계획서 제외 인쇄 (점검·TBM·사진·명단)')
-        : (pc.hasMsdsList
-          ? '작업계획서 제외 인쇄 (MSDS목록·점검·TBM·사진)'
-          : '작업계획서 제외 인쇄 (점검·TBM·사진)'));
+        ? '작업계획서 제외 인쇄 (점검·TBM·사진·명단)'
+        : '작업계획서 제외 인쇄 (점검·TBM·사진)');
   }
 
   var filterLabels = {
@@ -26452,7 +26199,6 @@ function renderPreviewAndValidation() {
     plan: '작업계획서 (' + pc.plan + ')',
     edu: pc.edu > 0 ? ('교육일지 (' + pc.edu + ')') : '교육일지 (없음)',
     msds: pc.msds > 0 ? ('MSDS 일지 (' + pc.msds + ')') : 'MSDS 일지 (없음)',
-    msdsList: pc.msdsList > 0 ? ('MSDS 목록 (' + pc.msdsList + ')') : 'MSDS 목록 (없음)',
     check: '점검표 (' + pc.check + ')',
     tbm: 'TBM일지 (' + pc.tbm + ')',
     photo: '사진대지 (' + pc.photo + ')',
@@ -26462,10 +26208,11 @@ function renderPreviewAndValidation() {
     var fk = btn.dataset.filter;
     if (filterLabels[fk]) btn.textContent = filterLabels[fk];
     if (fk === 'msds') btn.hidden = (pc.msds === 0);
-    if (fk === 'msdsList') btn.hidden = (pc.msdsList === 0);
-    var isDisabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'msdsList' && pc.msdsList === 0) || (fk === 'roster' && pc.roster === 0);
+    var isDisabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'roster' && pc.roster === 0);
     btn.disabled = isDisabled;
   });
+
+  if (typeof refreshPostingStrip === 'function') refreshPostingStrip();
 
   var prev = document.getElementById('previewContainer');
   var renderPrevNow = function() {
@@ -28779,123 +28526,6 @@ function populateDailyDocsWorkbook(wb) {
   }
 
   // =========================================================================
-  // 출력 순서 2-C: 취급 화학물질(MSDS) 목록 (MSDS 대상 공종 있을 때만 생성 · MSDS교육일지 다음)
-  // =========================================================================
-  var msdsListPlanX = planMsdsListPages();
-  if (msdsListPlanX.pages.length > 0) {
-    var mlGrid = buildAlignedColumnGrid([0, 5, 10, 16, 32, 46, 51, 54, 74, 78, 87, 91, 100]);
-    var mlC = mlGrid.totalCols;
-    var mlPageCountX = msdsListPlanX.pages.length;
-    var sMsdsList = wb.addSheet(sanitizeExcelSheetName('MSDS목록', usedSheetNames), mlGrid.widths, mlPageCountX);
-    var setMlBox = function(r1, p1, r2, p2, val, stId, rh) {
-      var sp = mlGrid.span(p1, p2);
-      if (r1 === r2 && sp.c1 === sp.c2) {
-        sMsdsList.setCell(r1, sp.c1, val, stId, rh);
-      } else {
-        sMsdsList.setMerged(r1, sp.c1, r2, sp.c2, val, stId, rh);
-      }
-      return sp;
-    };
-
-    var mlDateKorDow = formatKorDateWithDow(state.daily.date);
-    var mlSiteW = wrapKoreanExcelText(siteName, 20);
-    var mlMetaH = Math.max(22, mlSiteW.split('\n').length * 14 + 8);
-    var mlr = 1;
-
-    for (var mlp = 0; mlp < mlPageCountX; mlp++) {
-      if (mlp > 0) {
-        sMsdsList.addRowBreak(mlr - 1);
-      }
-      var mlPageStartR = mlr;
-      var mlRowMeta = [];
-      var mlChunk = msdsListPlanX.pages[mlp];
-      var mlTitleSuffix = mlPageCountX > 1 ? (' (' + (mlp + 1) + '/' + mlPageCountX + ')') : '';
-      var isMlLast = (mlp === mlPageCountX - 1);
-
-      sMsdsList.setMerged(mlr, 1, mlr, mlC, '취급 화학물질(MSDS) 목록' + mlTitleSuffix, 8, 26); mlr++;
-      setMlBox(mlr, 0, mlr, 10, '현장명', 10, mlMetaH);
-      setMlBox(mlr, 10, mlr, 46, mlSiteW, 6, mlMetaH);
-      setMlBox(mlr, 46, mlr, 54, '일자', 10, mlMetaH);
-      setMlBox(mlr, 54, mlr, 78, mlDateKorDow, 5, mlMetaH);
-      setMlBox(mlr, 78, mlr, 87, '작성자', 10, mlMetaH);
-      setMlBox(mlr, 87, mlr, 100, ocfg.author || '', 5, mlMetaH); mlr++;
-
-      sMsdsList.setRowHeight(mlr, 6); mlr++;
-      setMlBox(mlr, 0, mlr, 5, 'No', 4, 24);
-      setMlBox(mlr, 5, mlr, 16, '사용 공종', 4, 24);
-      setMlBox(mlr, 16, mlr, 32, '물질명', 4, 24);
-      setMlBox(mlr, 32, mlr, 51, '유해·위험성', 4, 24);
-      setMlBox(mlr, 51, mlr, 74, '취급 주의·보호구', 4, 24);
-      setMlBox(mlr, 74, mlr, 91, '응급조치', 4, 24);
-      setMlBox(mlr, 91, mlr, 100, 'MSDS\n비치', 4, 24); mlr++;
-
-      for (var mli = 0; mli < mlChunk.length; mli++) {
-        var mlRow = mlChunk[mli];
-        var mlTradeW = wrapKoreanExcelText(mlRow.tradeLabel, 5.8);
-        var mlNameParts = [wrapKoreanExcelText(mlRow.name, 8.8)];
-        if ((mlRow.product || '').trim()) {
-          mlNameParts.push(wrapKoreanExcelText('(' + mlRow.product.trim() + ')', 8.8));
-        }
-        if (mlRow.isExample) {
-          mlNameParts.push(wrapKoreanExcelText('예시 — 실제 제품 확인', 8.8));
-        }
-        var mlNameW = mlNameParts.join('\n');
-        var mlHazW = wrapKoreanExcelText(mlRow.hazard || '-', 11.0);
-        var mlHandPpeW = wrapKoreanExcelText(mlRow.handlingPpe || '-', 13.4);
-        var mlAidW = wrapKoreanExcelText(mlRow.firstAid || '-', 9.8);
-        var mlMaxL = Math.max(
-          2,
-          mlTradeW.split('\n').length,
-          mlNameW.split('\n').length,
-          mlHazW.split('\n').length,
-          mlHandPpeW.split('\n').length,
-          mlAidW.split('\n').length
-        );
-        var mlRh = Math.max(24, Math.ceil(mlMaxL * 12.2 + 7));
-        setMlBox(mlr, 0, mlr, 5, String(mlRow.no), 15, mlRh);
-        setMlBox(mlr, 5, mlr, 16, mlTradeW, 15, mlRh);
-        setMlBox(mlr, 16, mlr, 32, mlNameW, 13, mlRh);
-        setMlBox(mlr, 32, mlr, 51, mlHazW, 13, mlRh);
-        setMlBox(mlr, 51, mlr, 74, mlHandPpeW, 13, mlRh);
-        setMlBox(mlr, 74, mlr, 91, mlAidW, 13, mlRh);
-        setMlBox(mlr, 91, mlr, 100, '□ 확인', 15, mlRh);
-        mlRowMeta.push({ row: mlr, maxL: mlMaxL, h: mlRh });
-        mlr++;
-      }
-
-      if (isMlLast) {
-        sMsdsList.setRowHeight(mlr, 6); mlr++;
-        var mlFoot1 = wrapKoreanExcelText('※ 산업안전보건법 제114조·같은 법 시행규칙 제168조에 따른 관리 요령 요약입니다. 실제 사용 제품의 MSDS와 다르면 제품 MSDS를 따릅니다.', 58);
-        var mlFoot1H = Math.max(16, mlFoot1.split('\n').length * 13 + 4);
-        sMsdsList.setMerged(mlr, 1, mlr, mlC, mlFoot1, 3, mlFoot1H); mlr++;
-        if (msdsListPlanX.hasExample) {
-          var mlFoot2 = wrapKoreanExcelText("※ '예시' 표시는 카드에서 물질을 고르지 않아 공종 대표 물질을 적은 것입니다.", 58);
-          var mlFoot2H = Math.max(16, mlFoot2.split('\n').length * 13 + 4);
-          sMsdsList.setMerged(mlr, 1, mlr, mlC, mlFoot2, 3, mlFoot2H); mlr++;
-        }
-      }
-
-      if (mlPageCountX > 1 && mlRowMeta.length > 0) {
-        var mlModelRows = wb.getModel().sheets[wb.getModel().sheets.length - 1].rows;
-        var mlPageSumH = 0;
-        for (var mlqr = mlPageStartR; mlqr < mlr; mlqr++) {
-          mlPageSumH += (mlModelRows[mlqr] && Number(mlModelRows[mlqr].height)) ? Number(mlModelRows[mlqr].height) : 18;
-        }
-        var mlMatSumH = mlRowMeta.reduce(function(acc, it) { return acc + it.h; }, 0);
-        if (mlPageSumH > 865 && mlMatSumH > 0) {
-          var mlFixedH = mlPageSumH - mlMatSumH;
-          var mlTargetH = Math.max(200, 865 - mlFixedH);
-          var mlRatio = mlTargetH / mlMatSumH;
-          mlRowMeta.forEach(function(it) {
-            var mlFloorH = Math.max(24, Math.ceil(it.maxL * 12.0 + 6));
-            sMsdsList.setRowHeight(it.row, Math.max(mlFloorH, Math.floor(it.h * mlRatio)));
-          });
-        }
-      }
-    }
-  }
-
-  // =========================================================================
   // 출력 순서 3: 일일안전점검표 (하루 1장 · PDF 열 비율[6/65/6/6/17] 및 결재칸 19mm+ 통일)
   // =========================================================================
   var chkApprSpec = outApprCount > 0 ? buildRightApprovalPctSpec(outApprCount) : null;
@@ -29964,7 +29594,7 @@ function buildHwpxFromWorkbook(model) {
 
   sheets.forEach(function(ws) {
     var isWpSheet = (ws.name === '작업계획서');
-    var isMsdsSheet = (ws.name === 'MSDS교육일지' || ws.name === 'MSDS목록');
+    var isMsdsSheet = (ws.name === 'MSDS교육일지');
     var colCount = ws.maxCol || (ws.colWidths ? ws.colWidths.length : 1);
     if (colCount < 1) return;
 
@@ -39024,8 +38654,7 @@ function renderEasyStep4() {
     outTitleEl.textContent = '서류 받기 (' + pc.docTypes + '종 · 총 ' + pc.total + '장 자동 완성)';
   }
   if (outDescEl) {
-    var msdsDescSeg = (pc.hasMsds ? (' · MSDS 교육일지(' + pc.msds + '장)') : '') +
-      (pc.hasMsdsList ? (' · MSDS 목록(' + pc.msdsList + '장)') : '');
+    var msdsDescSeg = pc.hasMsds ? (' · MSDS 교육일지(' + pc.msds + '장)') : '';
     if (pc.hasEdu) {
       outDescEl.textContent =
         '작업계획서(' + pc.plan + '장) · 안전교육 일지(' + pc.edu + '장)' + msdsDescSeg + ' · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다.';
@@ -39060,6 +38689,7 @@ function renderEasyStep4() {
         '</div>';
     }
   }
+  if (typeof refreshPostingStrip === 'function') refreshPostingStrip();
 }
 
 /* ===== E5: 쉬운 모드 서류 미리 보기 모달 (모바일 폭 맞춤 축소 포함) ===== */
@@ -39138,7 +38768,6 @@ function openEasyPreviewModal() {
     plan: '작업계획서 (' + pc.plan + ')',
     edu: pc.edu > 0 ? ('교육일지 (' + pc.edu + ')') : '교육일지 (없음)',
     msds: pc.msds > 0 ? ('MSDS 일지 (' + pc.msds + ')') : 'MSDS 일지 (없음)',
-    msdsList: pc.msdsList > 0 ? ('MSDS 목록 (' + pc.msdsList + ')') : 'MSDS 목록 (없음)',
     check: '점검표 (' + pc.check + ')',
     tbm: 'TBM (' + pc.tbm + ')',
     photo: '사진대지 (' + pc.photo + ')',
@@ -39148,8 +38777,7 @@ function openEasyPreviewModal() {
     var fk = btn.dataset.easyPreviewFilter;
     if (labels[fk]) btn.textContent = labels[fk];
     if (fk === 'msds') btn.hidden = (pc.msds === 0);
-    if (fk === 'msdsList') btn.hidden = (pc.msdsList === 0);
-    btn.disabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'msdsList' && pc.msdsList === 0) || (fk === 'roster' && pc.roster === 0);
+    btn.disabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'roster' && pc.roster === 0);
   });
   easyUiState.easyPreviewFilter = 'all';
   var renderEasyPreviewNow = function() {
@@ -44260,17 +43888,22 @@ function collectPostingDailiesInRange(startDate, endDate) {
   });
 }
 
-function collectPostingMsdsMaterials(dailyEntries) {
+function collectPostingMsdsMaterials(dailyEntries, cfgOverride) {
   var list = [];
   var byKey = {};
+  var tradesWithSelected = {};
+
+  // 1차: 대상 공종(또는 MSDS 교육 켠 공종)에서 직접 고른 물질 우선 수집
   (dailyEntries || []).forEach(function(ent) {
     var daily = ent && ent.daily;
     if (!daily) return;
-    var cards = getOutputActiveCards(daily);
-    cards.forEach(function(card) {
-      if (!card || !card.msdsEnabled) return;
-      var tradeName = getCardTradeLabel(card) || getCardMajorShortName(card) || '공종';
+    var targetCards = getMsdsListTargetCards(daily, cfgOverride);
+    targetCards.forEach(function(card) {
       var mats = normalizeMsdsMaterials(card.msdsMaterials);
+      if (mats.length === 0) return;
+      var tradeName = getCardTradeLabel(card) || getCardMajorShortName(card) || '공종';
+      var normTrade = String(tradeName).replace(/\s+/g, ' ').trim().toLowerCase();
+      tradesWithSelected[normTrade] = true;
       mats.forEach(function(m) {
         var normName = String(m.name || '').trim().replace(/\s+/g, ' ');
         if (!normName) return;
@@ -44289,12 +43922,14 @@ function collectPostingMsdsMaterials(dailyEntries) {
             handling: handling,
             ppe: ppe,
             firstAid: firstAid,
-            trades: [tradeName]
+            trades: [tradeName],
+            isExample: false
           };
           byKey[dedupKey] = item;
           list.push(item);
         } else {
           var existing = byKey[dedupKey];
+          existing.isExample = false;
           if (tradeName && existing.trades.indexOf(tradeName) === -1) {
             existing.trades.push(tradeName);
           }
@@ -44306,6 +43941,47 @@ function collectPostingMsdsMaterials(dailyEntries) {
       });
     });
   });
+
+  // 2차: 물질을 고르지 않은 MSDS 대상 공종은 대표 물질(예시) 카드로 보충
+  (dailyEntries || []).forEach(function(ent) {
+    var daily = ent && ent.daily;
+    if (!daily) return;
+    var targetCards = getMsdsListTargetCards(daily, cfgOverride);
+    targetCards.forEach(function(card) {
+      var mats = normalizeMsdsMaterials(card.msdsMaterials);
+      if (mats.length > 0) return;
+      var tradeName = getCardTradeLabel(card) || getCardMajorShortName(card) || '공종';
+      var normTrade = String(tradeName).replace(/\s+/g, ' ').trim().toLowerCase();
+      if (tradesWithSelected[normTrade]) return;
+      var exMats = getMsdsListDefaultMaterialsForCard(card);
+      exMats.forEach(function(m) {
+        var normName = String(m.name || '').trim().replace(/\s+/g, ' ');
+        if (!normName) return;
+        var dedupKey = normName.toLowerCase() + '\x1f';
+        if (!byKey[dedupKey]) {
+          var item = {
+            key: m.key || '',
+            name: normName,
+            product: '',
+            hazard: String(m.hazard || '').trim(),
+            handling: String(m.handling || '').trim(),
+            ppe: String(m.ppe || '').trim(),
+            firstAid: String(m.firstAid || '').trim(),
+            trades: [tradeName],
+            isExample: true
+          };
+          byKey[dedupKey] = item;
+          list.push(item);
+        } else {
+          var existing = byKey[dedupKey];
+          if (tradeName && existing.trades.indexOf(tradeName) === -1) {
+            existing.trades.push(tradeName);
+          }
+        }
+      });
+    });
+  });
+
   return list;
 }
 
@@ -44432,12 +44108,20 @@ function buildPostingMsdsHtml(materials, rangeInfo, cfgOverride) {
   var siteName = String(cfg.siteName || '').trim();
   var periodLabel = (rangeInfo && rangeInfo.label) ? rangeInfo.label : getTodayStr();
   var subLine = siteName ? (siteName + ' · ' + periodLabel) : periodLabel;
-  var cardsHtml = (materials || []).map(function(m) {
+  var list = Array.isArray(materials) ? materials : [];
+  var hasExample = list.some(function(m) { return !!(m && m.isExample); });
+  var cardsHtml = list.map(function(m) {
     var titleText = m.product ? (m.name + ' (' + m.product + ')') : m.name;
     var tradesText = (m.trades || []).join(', ');
-    return '<div class="posting-msds-card" data-posting-msds-card="1">' +
+    var exBadge = m.isExample
+      ? '<span class="posting-msds-ex-badge">예시 — 실제 제품명·MSDS로 고쳐 쓰세요</span>'
+      : '';
+    return '<div class="posting-msds-card" data-posting-msds-card="1"' + (m.isExample ? ' data-posting-msds-example="1"' : '') + '>' +
       '<div class="posting-msds-head">' +
-        '<span class="posting-msds-name">' + escHtml(titleText) + '</span>' +
+        '<span class="posting-msds-name-wrap">' +
+          '<span class="posting-msds-name">' + escHtml(titleText) + '</span>' +
+          exBadge +
+        '</span>' +
         '<span class="posting-msds-trades">' + escHtml(tradesText) + '</span>' +
       '</div>' +
       '<table class="posting-msds-table">' +
@@ -44449,11 +44133,13 @@ function buildPostingMsdsHtml(materials, rangeInfo, cfgOverride) {
       '</table>' +
     '</div>';
   }).join('');
+  var footHtml = '근거: 산업안전보건법 제114조제2항, 같은 법 시행규칙 제167조제2항·제168조 (건설공사는 MSDS 원본 대신 관리 요령 게시 가능, 근로자 요청 시 MSDS 원본 게시)' +
+    (hasExample ? '<br>※ ‘예시 — 실제 제품명·MSDS로 고쳐 쓰세요’ 표시 카드는 물질을 고르지 않아 공종 대표 물질을 넣은 예시입니다. 실제 사용 제품의 MSDS로 확인해 고쳐 쓰세요.' : '');
   return '<section class="doc-sheet sheet-posting" data-posting-kind="msds">' +
     '<h2 class="posting-doc-title">물질안전보건자료(MSDS) 관리 요령</h2>' +
     '<div class="posting-doc-sub">' + escHtml(subLine) + '</div>' +
     cardsHtml +
-    '<div class="posting-doc-foot">근거: 산업안전보건법 제114조제2항, 같은 법 시행규칙 제167조제2항·제168조 (건설공사는 MSDS 원본 대신 관리 요령 게시 가능, 근로자 요청 시 MSDS 원본 게시)</div>' +
+    '<div class="posting-doc-foot">' + footHtml + '</div>' +
   '</section>';
 }
 
@@ -44468,18 +44154,20 @@ function buildPostingRiskHtml(riskRows, rangeInfo, cfgOverride) {
       '<td>' + nl2br(r.hazard || '') + '</td>' +
       '<td class="posting-risk-level" data-posting-risk-level="1">' + escHtml(normalizeRiskLevel(r.level)) + '</td>' +
       '<td>' + nl2br(r.measure || '') + '</td>' +
+      '<td class="posting-risk-check">□ 완료</td>' +
     '</tr>';
   }).join('');
   return '<section class="doc-sheet sheet-posting" data-posting-kind="risk">' +
     '<h2 class="posting-doc-title">위험성평가 결과 알림</h2>' +
     '<div class="posting-doc-sub">' + escHtml(subLine) + '</div>' +
     '<table class="posting-risk-table">' +
-      '<colgroup><col style="width:17%;"><col style="width:33%;"><col style="width:16%;"><col style="width:34%;"></colgroup>' +
+      '<colgroup><col style="width:15%;"><col style="width:30%;"><col style="width:14%;"><col style="width:29%;"><col style="width:12%;"></colgroup>' +
       '<thead><tr>' +
         '<th>공종</th>' +
         '<th>유해·위험요인</th>' +
         '<th>위험성 수준(현장 기준)</th>' +
         '<th>개선대책</th>' +
+        '<th>이행 확인</th>' +
       '</tr></thead>' +
       '<tbody>' + bodyHtml + '</tbody>' +
     '</table>' +
@@ -44653,34 +44341,58 @@ function cleanupPostingPrintState() {
   document.body.classList.remove('print-only-posting');
 }
 
-function triggerPostingPrint(kind) {
+function triggerPostingPrint(kind, opts) {
   var k = String(kind || '').trim();
-  if (k !== 'msds' && k !== 'risk' && k !== 'hotwork' && k !== 'confined' && k !== 'emergency') {
+  var o = opts || {};
+  var fromStrip = (o.source === 'strip');
+  if (fromStrip) {
+    if (k !== 'msds' && k !== 'risk') {
+      return Promise.resolve({ ok: false, reason: 'invalid-kind' });
+    }
+  } else if (k !== 'msds' && k !== 'risk' && k !== 'hotwork' && k !== 'confined' && k !== 'emergency') {
     return Promise.resolve({ ok: false, reason: 'invalid-kind' });
   }
-  var seq = ++postingPrintSeq;
-  var isStaticPosting = (k === 'emergency' || k === 'confined');
-  var rangeInfo = getPostingDateRange();
-  if (!isStaticPosting && rangeInfo.invalid) {
-    showAppAlert('기간의 시작일과 끝일을 모두 고르고, 시작일이 끝일보다 늦지 않게 해 주세요.', { title: '기간 확인' });
-    return Promise.resolve({ ok: false, reason: 'invalid-range' });
+  if (fromStrip && uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
+    syncAllAutoFieldsForEasy();
   }
-  var loadPromise = isStaticPosting
-    ? Promise.resolve([])
-    : collectPostingDailiesInRange(rangeInfo.start, rangeInfo.end);
+  var seq = ++postingPrintSeq;
+  var capturedUid = (state && state.daily) ? ensureDailyUid(state.daily) : '';
+  var isStaticPosting = (!fromStrip && (k === 'emergency' || k === 'confined'));
+  var rangeInfo;
+  var loadPromise;
+  if (fromStrip) {
+    var curDate = String((state && state.daily && state.daily.date) || getTodayStr()).trim();
+    rangeInfo = { invalid: false, mode: 'today', start: curDate, end: curDate, label: curDate };
+    loadPromise = Promise.resolve([{ date: curDate, daily: state.daily }]);
+  } else {
+    rangeInfo = getPostingDateRange();
+    if (!isStaticPosting && rangeInfo.invalid) {
+      showAppAlert('기간의 시작일과 끝일을 모두 고르고, 시작일이 끝일보다 늦지 않게 해 주세요.', { title: '기간 확인' });
+      return Promise.resolve({ ok: false, reason: 'invalid-range' });
+    }
+    loadPromise = isStaticPosting
+      ? Promise.resolve([])
+      : collectPostingDailiesInRange(rangeInfo.start, rangeInfo.end);
+  }
 
   return loadPromise.then(function(entries) {
     if (seq !== postingPrintSeq) return { ok: false, reason: 'superseded' };
-    if (!isStaticPosting) {
+    if (fromStrip) {
+      if (!state || !state.daily || ensureDailyUid(state.daily) !== capturedUid) {
+        return { ok: false, reason: 'superseded' };
+      }
+    } else if (!isStaticPosting) {
       var nowRange = getPostingDateRange();
       if (nowRange.start !== rangeInfo.start || nowRange.end !== rangeInfo.end) {
         return { ok: false, reason: 'superseded' };
       }
     }
-    var cfg = (state && state.config) ? state.config : {};
+    var cfg = fromStrip
+      ? getMsdsListOutputConfig(state && state.daily)
+      : ((state && state.config) ? state.config : {});
     var html = '';
     if (k === 'msds') {
-      var mats = collectPostingMsdsMaterials(entries);
+      var mats = collectPostingMsdsMaterials(entries, cfg);
       if (mats.length === 0) {
         showAppAlert('이 기간에 고른 화학물질(MSDS)이 없습니다.', { title: 'MSDS 물질 관리 요령' });
         return { ok: false, empty: true, kind: k };
@@ -44711,8 +44423,14 @@ function triggerPostingPrint(kind) {
 
     return new Promise(function(resolve) {
       setTimeout(function() {
-        var pModal = document.getElementById('postingModal');
-        if (seq !== postingPrintSeq || !(pModal && pModal.classList.contains('open'))) {
+        var stillValid = false;
+        if (fromStrip) {
+          stillValid = (seq === postingPrintSeq && !!(state && state.daily && ensureDailyUid(state.daily) === capturedUid));
+        } else {
+          var pModal = document.getElementById('postingModal');
+          stillValid = (seq === postingPrintSeq && !!(pModal && pModal.classList.contains('open')));
+        }
+        if (!stillValid) {
           cleanupPostingPrintState();
           resolve({ ok: false, reason: 'superseded' });
           return;
@@ -44731,6 +44449,172 @@ function triggerPostingPrint(kind) {
         resolve({ ok: true, kind: k, html: html });
       }, 80);
     });
+  });
+}
+
+/* ===== 85차: '새로 생긴 날' 출력 화면 게시판 바로 인쇄 띠 ===== */
+var postingStripCheckSeq = 0;
+var postingStripLastUid = '';
+
+function evaluatePostingStripDiff(todayDaily, pastEntries, cfgOverride) {
+  var empty = { show: false, hasNewRisk: false, hasNewMsds: false, labels: [], newRisks: [], newMsdsTrades: [], newMsdsMats: [] };
+  if (!todayDaily || typeof todayDaily !== 'object') return empty;
+  var curDate = String(todayDaily.date || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(curDate) || curDate === ADMIN_SAMPLE_DATE) return empty;
+  if (isInitialDefaultOnly(todayDaily)) return empty;
+
+  var curCfg = getMsdsListOutputConfig(todayDaily, cfgOverride);
+  var fallbackCfg = cfgOverride || (typeof state !== 'undefined' && state && state.config) || {};
+  var filteredPast = (Array.isArray(pastEntries) ? pastEntries : []).filter(function(ent) {
+    if (!ent || !ent.daily) return false;
+    var dk = String(ent.date || ent.daily.date || '').trim();
+    if (!dk || dk === curDate || dk === ADMIN_SAMPLE_DATE) return false;
+    return true;
+  });
+
+  // ⓐ 위험성평가 줄 비교 (collectPostingRiskRows와 같은 공종+유해·위험요인 기준)
+  var makeRiskKey = function(r) {
+    return String((r && r.trade) || '').trim().toLowerCase() + '\x1f' + String((r && r.hazard) || '').trim().toLowerCase();
+  };
+  var pastRisks = collectPostingRiskRows(filteredPast, fallbackCfg);
+  var pastRiskSet = {};
+  pastRisks.forEach(function(r) { pastRiskSet[makeRiskKey(r)] = true; });
+  var todayRisks = collectPostingRiskRows([{ date: curDate, daily: todayDaily }], curCfg);
+  var newRisks = todayRisks.filter(function(r) { return !pastRiskSet[makeRiskKey(r)]; });
+  var hasNewRisk = newRisks.length > 0;
+
+  // ⓑ MSDS 대상 공종 또는 고른 물질 이름 비교
+  var pastTargetTrades = {};
+  var pastSelectedMats = {};
+  filteredPast.forEach(function(ent) {
+    var d = ent && ent.daily;
+    if (!d) return;
+    var tCards = getMsdsListTargetCards(d, cfgOverride);
+    tCards.forEach(function(c) {
+      var tLbl = String(getCardTradeLabel(c) || getCardMajorShortName(c) || '').replace(/\s+/g, ' ').trim();
+      if (tLbl) pastTargetTrades[tLbl.toLowerCase()] = true;
+      var mats = normalizeMsdsMaterials(c.msdsMaterials);
+      mats.forEach(function(m) {
+        var mName = String(m.name || '').replace(/\s+/g, ' ').trim();
+        if (mName) pastSelectedMats[mName.toLowerCase()] = true;
+      });
+    });
+  });
+
+  var todayTargetCards = getMsdsListTargetCards(todayDaily, cfgOverride);
+  var newMsdsTrades = [];
+  var seenNewMsdsTrade = {};
+  var newMsdsMats = [];
+  var seenNewMsdsMat = {};
+  todayTargetCards.forEach(function(c) {
+    var tLbl = String(getCardTradeLabel(c) || getCardMajorShortName(c) || '').replace(/\s+/g, ' ').trim();
+    if (tLbl) {
+      var tKey = tLbl.toLowerCase();
+      if (!pastTargetTrades[tKey] && !seenNewMsdsTrade[tKey]) {
+        seenNewMsdsTrade[tKey] = true;
+        newMsdsTrades.push(tLbl);
+      }
+    }
+    var mats = normalizeMsdsMaterials(c.msdsMaterials);
+    mats.forEach(function(m) {
+      var mName = String(m.name || '').replace(/\s+/g, ' ').trim();
+      if (mName) {
+        var mKey = mName.toLowerCase();
+        if (!pastSelectedMats[mKey] && !seenNewMsdsMat[mKey]) {
+          seenNewMsdsMat[mKey] = true;
+          newMsdsMats.push(mName);
+        }
+      }
+    });
+  });
+  var hasNewMsds = (newMsdsTrades.length > 0 || newMsdsMats.length > 0);
+  if (!hasNewRisk && !hasNewMsds) return empty;
+
+  var labels = [];
+  var seenLbl = {};
+  var pushLbl = function(txt) {
+    var clean = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    var lk = clean.toLowerCase();
+    if (seenLbl[lk]) return;
+    seenLbl[lk] = true;
+    labels.push(clean);
+  };
+  newMsdsTrades.forEach(pushLbl);
+  newRisks.forEach(function(r) { pushLbl(r.trade); });
+  newMsdsMats.forEach(pushLbl);
+
+  return {
+    show: true,
+    hasNewRisk: hasNewRisk,
+    hasNewMsds: hasNewMsds,
+    labels: labels,
+    newRisks: newRisks,
+    newMsdsTrades: newMsdsTrades,
+    newMsdsMats: newMsdsMats
+  };
+}
+
+function applyPostingStripUi(info) {
+  var show = !!(info && info.show && (info.hasNewRisk || info.hasNewMsds));
+  var summaryText = '';
+  if (show) {
+    var lbls = Array.isArray(info.labels) ? info.labels : [];
+    var shown = lbls.slice(0, 3);
+    var extra = lbls.length - shown.length;
+    var parenText = shown.length > 0
+      ? (' (' + shown.join(' · ') + (extra > 0 ? (' 외 ' + extra + '건') : '') + ')')
+      : '';
+    summaryText = '📌 새로 생긴 항목이 있습니다' + parenText + ' — 게시판용:';
+  }
+  var pairs = [
+    { strip: 'easyPostingStrip', text: 'easyPostingStripText', risk: 'btnEasyPostingStripRisk', msds: 'btnEasyPostingStripMsds' },
+    { strip: 'detailPostingStrip', text: 'detailPostingStripText', risk: 'btnDetailPostingStripRisk', msds: 'btnDetailPostingStripMsds' }
+  ];
+  for (var i = 0; i < pairs.length; i++) {
+    var p = pairs[i];
+    var stripEl = document.getElementById(p.strip);
+    var textEl = document.getElementById(p.text);
+    var riskBtn = document.getElementById(p.risk);
+    var msdsBtn = document.getElementById(p.msds);
+    if (textEl) textEl.textContent = summaryText;
+    if (riskBtn) riskBtn.hidden = !(show && info.hasNewRisk);
+    if (msdsBtn) msdsBtn.hidden = !(show && info.hasNewMsds);
+    if (stripEl) stripEl.hidden = !show;
+  }
+}
+
+function refreshPostingStrip() {
+  var seq = ++postingStripCheckSeq;
+  if (!state || !state.daily) {
+    postingStripLastUid = '';
+    applyPostingStripUi(null);
+    return Promise.resolve({ show: false, hasNewRisk: false, hasNewMsds: false, labels: [] });
+  }
+  var capturedUid = ensureDailyUid(state.daily);
+  var curDate = String(state.daily.date || '').trim();
+  if (postingStripLastUid !== capturedUid) {
+    postingStripLastUid = capturedUid;
+    applyPostingStripUi(null);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(curDate) || curDate === ADMIN_SAMPLE_DATE || isInitialDefaultOnly(state.daily)) {
+    applyPostingStripUi(null);
+    return Promise.resolve({ show: false, hasNewRisk: false, hasNewMsds: false, labels: [] });
+  }
+  var prevStart = shiftPostingIsoDate(curDate, -7);
+  var prevEnd = shiftPostingIsoDate(curDate, -1);
+  return collectPostingDailiesInRange(prevStart, prevEnd).then(function(pastEntries) {
+    if (seq !== postingStripCheckSeq) return null;
+    if (!state || !state.daily || ensureDailyUid(state.daily) !== capturedUid) return null;
+    if (String(state.daily.date || '').trim() !== curDate) return null;
+    var diff = evaluatePostingStripDiff(state.daily, pastEntries);
+    applyPostingStripUi(diff);
+    return diff;
+  }, function() {
+    if (seq !== postingStripCheckSeq) return null;
+    if (!state || !state.daily || ensureDailyUid(state.daily) !== capturedUid) return null;
+    applyPostingStripUi(null);
+    return null;
   });
 }
 
@@ -44777,7 +44661,7 @@ function refreshPostingModalSummary() {
     if (seq !== postingRenderSeq) return null;
     var modal = document.getElementById('postingModal');
     if (!modal || !modal.classList.contains('open')) return null;
-    var mats = collectPostingMsdsMaterials(entries);
+    var mats = collectPostingMsdsMaterials(entries, state && state.config);
     var risks = collectPostingRiskRows(entries, state && state.config);
     var hotworks = collectPostingHotworkRows(entries, rangeInfo.end);
     if (sumEl) {
@@ -44881,6 +44765,15 @@ function bindPostingEvents() {
       triggerPostingPrint(pBtn.getAttribute('data-posting-print'));
     });
   }
+  ['easyPostingStrip', 'detailPostingStrip'].forEach(function(stripId) {
+    var stripEl = document.getElementById(stripId);
+    if (!stripEl) return;
+    stripEl.addEventListener('click', function(e) {
+      var pBtn = e.target.closest('[data-posting-strip-print]');
+      if (!pBtn || pBtn.hidden) return;
+      triggerPostingPrint(pBtn.getAttribute('data-posting-strip-print'), { source: 'strip' });
+    });
+  });
   var emgForm = document.getElementById('postingEmgForm');
   if (emgForm) {
     var handleEmgChange = function(e) {
@@ -44982,9 +44875,7 @@ window.__SAFETY_APP__ = {
   planMsdsPages: planMsdsPages,
   buildMsdsPagesHtml: buildMsdsPagesHtml,
   getMsdsListTargetCards: getMsdsListTargetCards,
-  buildMsdsListRows: buildMsdsListRows,
-  planMsdsListPages: planMsdsListPages,
-  buildMsdsListPagesHtml: buildMsdsListPagesHtml,
+  getMsdsListDefaultMaterialsForCard: getMsdsListDefaultMaterialsForCard,
   MSDS_MATERIAL_GROUPS: MSDS_MATERIAL_GROUPS,
   MSDS_TRADE_CHIPS: MSDS_TRADE_CHIPS,
   normalizeRosterSignScope: normalizeRosterSignScope,
@@ -45132,6 +45023,8 @@ window.__SAFETY_APP__ = {
   buildPostingConfinedHtml: buildPostingConfinedHtml,
   buildPostingEmergencyHtml: buildPostingEmergencyHtml,
   triggerPostingPrint: triggerPostingPrint,
+  evaluatePostingStripDiff: evaluatePostingStripDiff,
+  refreshPostingStrip: refreshPostingStrip,
   createDefaultEmergencyContacts: createDefaultEmergencyContacts,
   normalizeEmergencyContacts: normalizeEmergencyContacts,
   getEffectiveEmergencyContacts: getEffectiveEmergencyContacts
