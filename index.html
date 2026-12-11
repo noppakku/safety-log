@@ -16,16 +16,16 @@
   --on-primary: #ffffff;
   --ink: #1a1a1a;
   --ink-muted: #555555;
-  --ink-subtle: #8a8a8a;
+  --ink-subtle: #6b6b6b; /* 78차 가독성: #8a8a8a(3.45:1) → 5.33:1 */
   --canvas: #ffffff;
   --surface-1: #f4f5f7;
   --surface-2: #e3e5e8;
   --hairline: #dcdfe3;
-  --success: #1e8e3e;
+  --success: #137333; /* 78차 가독성: #1e8e3e(4.21:1) → 5.95:1 */
   --success-soft: #e6f4ea;
-  --danger: #d93025;
+  --danger: #b3261e; /* 78차 가독성: #d93025(4.05:1) → 5.55:1 */
   --danger-soft: #fce8e6;
-  --warning: #b07400;
+  --warning: #8a5a00; /* 78차 가독성: #b07400(3.89:1) → 약 6:1 */
   --warning-soft: #fef7e0;
   --radius: 4px;
   --font-ui: 'Pretendard', 'Pretendard Variable', 'IBM Plex Sans KR', 'Malgun Gothic', '맑은 고딕', system-ui, -apple-system, sans-serif;
@@ -4948,14 +4948,14 @@ html[data-theme="ivory"] {
   --on-primary: #faf9f5;
   --ink: #141413;
   --ink-muted: #5e5d59;
-  --ink-subtle: #87867f;
+  --ink-subtle: #6b6a63; /* 78차 가독성 */
   --canvas: #f5f4ed;
   --surface-1: #faf9f5;
   --surface-2: #e8e6dc;
   --hairline: #dedcd1;
   --success: #3d6b4c;
   --success-soft: #e6efe8;
-  --danger: #b85d3b;
+  --danger: #9a4d2e; /* 78차 가독성 */
   --danger-soft: #f7efe8;
   --warning: #9a5b13;
   --warning-soft: #f7efe2;
@@ -4986,7 +4986,7 @@ html[data-theme="bento"] {
   --hairline: #e6e6e6;
   --success: #175447;
   --success-soft: #b9e8de;
-  --danger: #c63759;
+  --danger: #a8284a; /* 78차 가독성 */
   --danger-soft: #fde8ee;
   --warning: #9a6200;
   --warning-soft: #f7e5c6;
@@ -5017,10 +5017,10 @@ html[data-theme="console2001"] {
   --ink-muted: #3d4f97;
   --ink-subtle: #5a5f8c;
   --canvas: #ffffff;
-  --surface-1: #7a8aba;
+  --surface-1: #dfe6f5; /* 78차 가독성: 안쪽 판을 밝게(#7a8aba 위 남색 글씨 2.23:1 → 6.07:1). 바탕 화면 색은 body에서 그대로 */
   --surface-2: #9fbee7;
   --hairline: #3d4f97;
-  --success: #206479;
+  --success: #18505f; /* 78차 가독성 */
   --success-soft: #c0d5e6;
   --danger: #e60012;
   --danger-soft: #ffd9dc;
@@ -5029,10 +5029,24 @@ html[data-theme="console2001"] {
   --radius: 4px;
   --font-ui: 'Galmuri11', 'Gulim', '굴림', 'Malgun Gothic', sans-serif;
 }
+html[data-theme="console2001"],
 html[data-theme="console2001"] body {
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
-    #7a8aba;
+  background: #7a8aba;
+}
+/* 79차: body 바탕이 줄무늬 막(z-index -1)을 덮지 않게, 바탕은 html에만 칠함 */
+html[data-theme="console2001"] body { background: transparent; }
+/* 76차: 가는 줄무늬를 긴 본문 전체에 깔면 스크롤 때마다 다시 그려 화면이 비거나 깜빡이고 휠이 먹통처럼 느려짐
+   → 화면 크기만 한 고정 막 한 장에만 그림(스크롤해도 다시 그리지 않음) */
+html[data-theme="console2001"] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);
+}
+@media print {
+  html[data-theme="console2001"] body::before { display: none !important; }
 }
 html[data-theme="console2001"] .app-header {
   background:
@@ -5062,7 +5076,7 @@ html[data-theme="console2001"] .btn {
 }
 html[data-theme="console2001"] .btn-primary {
   background: linear-gradient(180deg, #ffa94a 0%, #f68d1f 100%);
-  color: #ffffff;
+  color: #21242e; /* 78차 가독성: 흰 글씨 1.9:1 → 8.13:1 */
   border-top-color: #ffd39c; border-left-color: #ffd39c;
   border-right-color: #9e4f00; border-bottom-color: #9e4f00;
 }
@@ -5083,7 +5097,7 @@ html[data-theme="flatblue"] {
   --surface-1: #f4f4f4;
   --surface-2: #e0e0e0;
   --hairline: #d0d0d0;
-  --success: #24a148;
+  --success: #198038; /* 78차 가독성: #24a148(3.35:1) → 5.02:1 */
   --success-soft: #defbe6;
   --danger: #da1e28;
   --danger-soft: #fff1f1;
@@ -5194,6 +5208,114 @@ html[data-theme="dark"] .easy-auto-risk-key {
 }
 html[data-theme="dark"] .app-footer { background: #0a0a0a; border-top-color: #212327; }
 
+/* ===== 78차: 테마별 글자 가독성 보정 (WCAG AA 4.5:1 기준, 측정 기록/검토75_테마가독성) ===== */
+html[data-theme="flatblue"] .easy-auto-badge { color: #0043ce; }
+html[data-theme="console2001"] .seg-btn.active,
+html[data-theme="console2001"] .trade-card-tab.is-active .trade-tab-label { color: #21242e !important; }
+html[data-theme="console2001"] .archive-count-pill,
+html[data-theme="console2001"] .trade-card-badge,
+html[data-theme="console2001"] .today-summary-title,
+html[data-theme="console2001"] .detail-subtab-btn.active,
+html[data-theme="console2001"] .easy-auto-badge,
+html[data-theme="console2001"] .easy-edu-summary-line,
+html[data-theme="console2001"] .easy-worker-card-head span,
+html[data-theme="console2001"] .easy-trade-card-title,
+html[data-theme="console2001"] .subtrade-add-btn,
+html[data-theme="console2001"] .trade-pager-btn,
+html[data-theme="console2001"] .today-summary-trade-name,
+html[data-theme="console2001"] .easy-worker-sig-tag.is-action-tag,
+html[data-theme="console2001"] .easy-role-badge.is-reviewer,
+html[data-theme="console2001"] .posting-item-count,
+html[data-theme="console2001"] .roster-scope-summary-text strong { color: #8a4500 !important; }
+html[data-theme="console2001"] #btnHeaderSettings,
+html[data-theme="console2001"] .posting-badge.is-link { color: #21242e !important; }
+html[data-theme="console2001"] .trade-card-tab .trade-tab-mark.is-ok { color: #ffffff; }
+html[data-theme="console2001"] .trade-card-tab.is-active .trade-tab-mark.is-ok { color: #21242e; }
+html[data-theme="console2001"] [style*="#9a5b00"] { color: #7a4600 !important; }
+html[data-theme="console2001"] .easy-opt-badge { background: #3d4f97; color: #ffffff; }
+html[data-theme="console2001"] .easy-req-badge { color: #b0000e; }
+html[data-theme="console2001"] .app-footer-security-note { color: #aab4e8; }
+html[data-theme="dark"] .easy-trade-card,
+html[data-theme="dark"] .easy-photo-slot,
+html[data-theme="dark"] .easy-sign-role-row.is-manager,
+html[data-theme="dark"] .easy-sign-role-row.is-manager.is-missing,
+html[data-theme="dark"] .easy-sign-role-row.is-reviewer {
+  background: #121316 !important;
+  border-color: #2a2d35 !important;
+  color: #f2f3f5;
+}
+html[data-theme="dark"] .subtrade-box,
+html[data-theme="dark"] .easy-auto-head,
+html[data-theme="dark"] .easy-auto-head.is-clickable,
+html[data-theme="dark"] .easy-worker-noedu-badge,
+html[data-theme="dark"] .reviewer-reg-warn,
+html[data-theme="dark"] .app-guide-link-btn {
+  background: #1c1e24 !important;
+  border-color: #2a2d35 !important;
+  color: #f2f3f5;
+}
+html[data-theme="dark"] .easy-auto-badge { background: #22262f; color: #e4e6eb; }
+html[data-theme="dark"] .easy-worker-gender-btn,
+html[data-theme="dark"] .easy-worker-edit-btn,
+html[data-theme="dark"] .easy-worker-del-btn { background: #1c1e24; border-color: #343844; }
+html[data-theme="dark"] .easy-worker-gender-btn,
+html[data-theme="dark"] .easy-worker-edit-btn { color: #e4e6eb; }
+html[data-theme="dark"] .seg-btn.active-ok { color: #0a0a0a; }
+html[data-theme="dark"] .easy-role-badge.is-manager { color: #fbbf24; border-color: #8c5a00; }
+html[data-theme="dark"] [style*="#9a5b00"] { color: #f59e0b !important; }
+
+/* ===== 78차 2회: 검수(AGY) 지적·넓힌 측정 반영 ===== */
+html[data-theme="console2001"] { --on-primary: #21242e; }
+html[data-theme="console2001"] .archive-badge-cur,
+html[data-theme="console2001"] .changelog-latest-badge { color: #21242e !important; }
+html[data-theme="console2001"] a:not(.btn),
+html[data-theme="console2001"] .easy-auto-subtag,
+html[data-theme="console2001"] .batch-sig-progress,
+html[data-theme="console2001"] .batch-sig-role-badge,
+html[data-theme="console2001"] .tbm-sync-badge.is-auto,
+html[data-theme="console2001"] .transfer-email-details > summary,
+html[data-theme="console2001"] .transfer-migration-details > summary { color: #8a4500 !important; }
+html[data-theme="console2001"] .today-summary-trade-btn.is-current .today-sum-mark.is-ok { color: #14532d; }
+html[data-theme="console2001"] .trade-card-tab:not(.is-active) { background: #dfe6f5; }
+html[data-theme="console2001"] .trade-card-tab:not(.is-active) .trade-tab-mark.is-ok { color: #18505f; }
+.batch-sig-watermark { color: #6b7280; } /* 78차: 서명 칸 안내 글씨 #c7ccd2(1.62:1) → 4.83:1 */
+html[data-theme="dark"] .app-toast,
+html[data-theme="dark"] .app-toast.open { background: #1c1e24 !important; color: #f2f3f5 !important; border: 1px solid #343844; }
+html[data-theme="dark"] .app-toast-msg,
+html[data-theme="dark"] .app-toast-close { color: #f2f3f5 !important; }
+html[data-theme="dark"] .archive-item.is-current { background: #1a2335 !important; }
+html[data-theme="dark"] .trade-card-num,
+html[data-theme="dark"] .archive-badge-cur,
+html[data-theme="dark"] .changelog-latest-badge { background: #ffffff; color: #0a0a0a !important; }
+html[data-theme="dark"] #btnEasyPrintPdf.is-ready,
+html[data-theme="dark"] #btnPrintAll.is-ready,
+html[data-theme="dark"] .btn-primary.is-ready,
+html[data-theme="dark"] .mobile-bottom-next.is-done,
+html[data-theme="dark"] .seg-btn.active-bad,
+html[data-theme="dark"] .btn-danger-solid { color: #0a0a0a !important; }
+html[data-theme="dark"] .check-row.is-na,
+html[data-theme="dark"] .worker-row.is-absent,
+html[data-theme="dark"] .easy-worker-pill.is-no-sig,
+html[data-theme="dark"] .easy-worker-pill.is-resign,
+html[data-theme="dark"] .w-no-sig-tag,
+html[data-theme="dark"] .pdf-save-guide,
+html[data-theme="dark"] .edu-law-notice,
+html[data-theme="dark"] .export-opt-check,
+html[data-theme="dark"] .transfer-email-details,
+html[data-theme="dark"] .transfer-migration-details,
+html[data-theme="dark"] .changelog-item.is-latest,
+html[data-theme="dark"] .easy-auto-row.is-manual,
+html[data-theme="dark"] .easy-auto-editor-group,
+html[data-theme="dark"] .easy-quickstart-box,
+html[data-theme="dark"] .easy-quick-workers-wrap {
+  background: #1c1e24 !important;
+  border-color: #343844 !important;
+  color: #f2f3f5;
+}
+html[data-theme="dark"] .easy-bad-item.is-bad { background: #2b1416 !important; border-color: #5c2328 !important; color: #f2f3f5; }
+html[data-theme="dark"] .easy-auto-row-label { color: #cbd5e1 !important; }
+html[data-theme="dark"] .pdf-save-guide-title { color: #93c5fd !important; }
+html[data-theme="dark"] .easy-worker-pill.is-no-sig .easy-worker-sig-tag { color: #b4b8c2 !important; }
 /* 서명 캔버스 및 출력 미리보기는 어떤 테마에서도 흰 종이 + 검정 잉크 불변 유지 */
 html[data-theme] canvas.sig-canvas,
 html[data-theme] #sigCanvas,
@@ -6560,7 +6682,7 @@ html[data-theme="dark"] .trade-card-badge.msds-on {
   line-height: 1;
 }
 .trade-tab-mark.is-ok {
-  color: #16a34a;
+  color: #15803d;
   font-weight: 800;
   font-size: 15px;
 }
@@ -6585,6 +6707,12 @@ html[data-theme="dark"] .trade-card-badge.msds-on {
 .trade-card,
 .easy-trade-card {
   scroll-margin-top: 76px;
+}
+/* 79차: PC 넓은 화면은 머리글을 접지 않으므로, 화면 안 이동(scrollIntoView)이 늘 펼친 머리글 아래에 멈추게 함 */
+@media (min-width: 601px) {
+  html { scroll-padding-top: calc(var(--app-header-h, 104px) + 10px); }
+  .trade-card,
+  .easy-trade-card { scroll-margin-top: 0; }
 }
 .trade-card-pager {
   display: flex;
@@ -6715,10 +6843,9 @@ html[data-theme="dark"] .msds-len-warn {
   .app-main:not(.is-summary-hidden) .today-summary-aside {
     display: block;
     position: sticky;
-    top: 122px;
-    max-height: calc(100vh - 138px);
+    top: calc(var(--app-header-h, 104px) + 18px); /* 79차: 실제 머리글 높이에 맞춤(두 줄 머리글에서 잘림 방지) */
+    max-height: calc(100vh - var(--app-header-h, 104px) - 34px);
     overflow-y: auto;
-    transition: top .18s ease;
   }
   .app-header.is-compact ~ .easy-main:not(.is-summary-hidden) .today-summary-aside,
   .app-header.is-compact ~ .app-main:not(.is-summary-hidden) .today-summary-aside {
@@ -6804,7 +6931,7 @@ html[data-theme="dark"] .msds-len-warn {
   line-height: 1;
 }
 .today-sum-mark.is-ok {
-  color: #16a34a;
+  color: #15803d;
   font-weight: 800;
   font-size: 15px;
 }
@@ -9631,11 +9758,20 @@ html[data-theme="flatblue"] .posting-badge {
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.15';
-var APP_RELEASE_DATE = '2026-12-11';
+var APP_VERSION = 'v1.16';
+var APP_RELEASE_DATE = '2026-12-12';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
 var APP_CHANGELOG = [
+  {
+    version: 'v1.16',
+    date: '2026-12-12',
+    items: [
+      '참석자 명단의 근로자 직종을 공종 이름으로 맞추고, 서명 대신 도장이 들어간 사람은 화면에서 손서명을 받도록 알려 줍니다.',
+      'PC에서 스크롤할 때 화면이 깜빡이거나 멈추던 문제와, 창 안에서 글자를 끌어 고를 때 창이 닫히던 문제를 고쳤습니다.',
+      '흐리거나 잘 안 보이던 화면 글자를 더 또렷하게 고쳤습니다.'
+    ]
+  },
   {
     version: 'v1.15',
     date: '2026-12-11',
@@ -17411,7 +17547,7 @@ function renderDetailManagerSignList() {
     var partnerTag = (c.partner || '').trim();
     var mgrName = (c.manager || '').trim();
     var mgrGender = c.managerGender === '여' ? '여' : '남';
-    var mgrSig = sanitizeImageDataUrl(c.managerSignature, MAX_SIG_DATAURL_BYTES);
+    var mgrSig = getHandSignatureOnly(c.managerSignature);
     var isAdminOn = (typeof adminModeEnabled !== 'undefined' && adminModeEnabled);
     var cardStat = getCardWorkerStats(c.id);
     var countLabel = cardStat.managerCount > 0
@@ -17469,7 +17605,7 @@ function renderDetailManagerSignList() {
                 ? ('<span class="easy-sign-done-tag">✓ 서명됨</span>' +
                    buildSafeImgHtml(mgrSig, { className: 'easy-sign-thumb', alt: '작업책임자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
                    '<button type="button" class="btn btn-sm" data-detail-mgr-sign="' + cIdx + '">다시 서명</button>')
-                : ((c._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '') +
+                : ((isStampOnlyPersonSig(c.managerSignature) ? STAMP_ONLY_SIG_BADGE_HTML : (c._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '')) +
                    '<button type="button" class="btn btn-sm btn-primary" data-detail-mgr-sign="' + cIdx + '">서명</button>'))
             : '<span style="font-size:12px;color:var(--ink-muted);">이름 입력 후 서명</span>') +
         '</div>' +
@@ -20371,10 +20507,10 @@ function renderWorkers() {
               '<button type="button" class="seg-btn ' + (w.attended === false ? 'active-bad' : '') + '" data-w-att="' + idx + '" data-v="0">미참석</button>' +
             '</div>' +
             ((isRosterAllWorkersMode() || g.anyEduEnabled)
-              ? ('<button type="button" class="btn btn-xs w-sign-btn ' + (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES) ? 'btn-primary' : '') + '" data-w-sign="' + idx + '">' + (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES) ? '서명완료' : '서명') + '</button>' +
-                 (sanitizeImageDataUrl(w.signature, MAX_SIG_DATAURL_BYTES)
+              ? ('<button type="button" class="btn btn-xs w-sign-btn ' + (getHandSignatureOnly(w.signature) ? 'btn-primary' : '') + '" data-w-sign="' + idx + '">' + (getHandSignatureOnly(w.signature) ? '서명완료' : '서명') + '</button>' +
+                 (getHandSignatureOnly(w.signature)
                    ? buildSafeImgHtml(w.signature, { className: 'sig-thumb-sm', alt: '서명', maxBytes: MAX_SIG_DATAURL_BYTES })
-                   : (w._sigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '')))
+                   : (isStampOnlyPersonSig(w.signature) ? STAMP_ONLY_SIG_BADGE_HTML : (w._sigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : ''))))
               : '<span class="w-no-sig-tag">교육 없음</span>') +
           '</div>' +
         '</div>' +
@@ -21673,7 +21809,7 @@ function buildBatchSignQueue() {
         roleLabel: tLbl + ' · 참석 근로자',
         roleClass: '',
         subInfo: subParts.join(' · '),
-        hasSig: !!(w.signature && w.signature.indexOf('data:image/') === 0)
+        hasSig: !!getHandSignatureOnly(w.signature)
       });
     });
   });
@@ -21706,7 +21842,7 @@ function buildBatchSignQueue() {
     entry.subInfo = '작업계획서 · ' + entry.tradeLabels.join(', ');
     entry.hasSig = entry.cardIndices.every(function(ci) {
       var sig = state.daily.cards[ci] && state.daily.cards[ci].managerSignature;
-      return !!(sig && sig.indexOf('data:image/') === 0);
+      return !!getHandSignatureOnly(sig);
     });
   });
 
@@ -21893,12 +22029,12 @@ function getBatchItemHasCurrentSig(item) {
   if (!item) return false;
   if (item.kind === 'worker') {
     var w = state.daily.workers && state.daily.workers[item.workerIndex];
-    return !!(w && w.signature && w.signature.indexOf('data:image/') === 0);
+    return !!(w && getHandSignatureOnly(w.signature));
   }
   if (item.kind === 'cardManager') {
     return (item.cardIndices || []).length > 0 && item.cardIndices.every(function(ci) {
       var c = state.daily.cards && state.daily.cards[ci];
-      return !!(c && c.managerSignature && c.managerSignature.indexOf('data:image/') === 0);
+      return !!(c && getHandSignatureOnly(c.managerSignature));
     });
   }
   if (item.kind === 'reviewer') {
@@ -22271,6 +22407,12 @@ function getHandSignatureOnly(sigDataUrl) {
   if (!spec || spec.kind !== 'signature') return '';
   return safeSig;
 }
+
+// 근로자·작업책임자 칸에 손서명이 아닌 도장 그림만 있는지(출력에서 빠지므로 화면에서 '손서명 필요'로 안내)
+function isStampOnlyPersonSig(sigDataUrl) {
+  return !!sanitizeImageDataUrl(sigDataUrl, MAX_SIG_DATAURL_BYTES) && !getHandSignatureOnly(sigDataUrl);
+}
+var STAMP_ONLY_SIG_BADGE_HTML = '<span class="sig-resign-badge" title="도장은 명단·교육일지·TBM에 찍히지 않습니다. 손서명을 받아 주세요.">도장은 안 찍힘 · 손서명 필요</span>';
 
 function buildWorkPlanOverlayImgHtml(sigDataUrl, altText, maxWidthMm) {
   var safeSig = resolveWorkPlanExportSig(sigDataUrl);
@@ -24526,7 +24668,7 @@ function buildParticipantEntries(dailyOverride, onlyEduEnabled) {
         card: c,
         worker: w,
         idx: item.idx,
-        role: (w.role || '').trim() || getCardTradeLabel(c),
+        role: getCardTradeLabel(c), // 77차(사용자 결정 가안): 같은 공종 근로자 직종은 공종 이름으로 통일(명부의 '작업자'·직접 적은 직종 섞임 방지)
         name: w.name || '',
         gender: w.gender === '여' ? '여' : '남',
         attended: w.attended !== false,
@@ -25196,7 +25338,7 @@ function evaluateRequiredChecklist() {
   var revOk = activeCards.length > 0 ? !!rsCheckRev.hasEffectiveSig : !!rsCheckRev.revName;
   var sigBreakdown = summarizeBatchQueueBreakdown(queue);
   var hasAnyMgrMissingSig = activeCards.some(function(c) {
-    return !(c.managerSignature && c.managerSignature.indexOf('data:image/') === 0);
+    return !getHandSignatureOnly(c.managerSignature);
   });
   var sigQueueOk = activeCards.length > 0 && sigTotal > 0 && sigRemain === 0 && !hasAnyMgrMissingSig;
   var sigOk = sigQueueOk && !missingRevName;
@@ -32223,6 +32365,22 @@ function executeImportBackup() {
    ========================================================= */
 
 function bindEvents() {
+  // 창 안에서 누른 채 끌다가(글자 선택 등) 창 바깥에서 손을 떼면 창이 닫히던 문제 막기:
+  // 창 바깥 어두운 부분을 누르고 그 자리에서 뗀 경우에만 '바깥 눌러 닫기'가 동작함(모든 창 공통)
+  var modalPressTarget = null;
+  var rememberModalPress = function(e) { modalPressTarget = e.target; };
+  document.addEventListener('mousedown', rememberModalPress, true);
+  document.addEventListener('touchstart', rememberModalPress, { capture: true, passive: true });
+  document.addEventListener('click', function(e) {
+    var pressed = modalPressTarget;
+    modalPressTarget = null;
+    var t = e.target;
+    if (!t || !t.classList || !t.classList.contains('modal-backdrop')) return;
+    if (e.detail === 0 || !pressed || pressed === t) return; // 키보드·코드로 누른 경우는 그대로
+    e.stopImmediatePropagation();
+    e.stopPropagation();
+  }, true);
+
   // 공용 '자동으로 다시 채우기' 모달 및 전역 '빈 칸 모두 자동 채우기' 이벤트
   document.getElementById('btnAutoFillEmpty').addEventListener('click', function() { executeAutoFillModal('empty'); });
   document.getElementById('btnAutoFillReplaceAll').addEventListener('click', function() { executeAutoFillModal('replace'); });
@@ -37160,7 +37318,7 @@ function renderEasyStep3() {
         // 공종 카드별 작업책임자 줄 (③ 사람·서명에서 직접 이름·성별·서명 입력 + 관리자 명부 선택)
         var mgrName = (c.manager || '').trim();
         var mgrGender = c.managerGender === '여' ? '여' : '남';
-        var mgrSig = sanitizeImageDataUrl(c.managerSignature, MAX_SIG_DATAURL_BYTES);
+        var mgrSig = getHandSignatureOnly(c.managerSignature);
         var mgrRowHtml =
           '<div class="easy-sign-role-row is-manager' + (mgrName ? (mgrSig ? ' is-signed' : '') : ' is-missing') + '">' +
             '<div class="easy-sign-role-left" style="flex:1 1 220px;">' +
@@ -37178,7 +37336,7 @@ function renderEasyStep3() {
                     ? ('<span class="easy-sign-done-tag">✓ 서명됨</span>' +
                        buildSafeImgHtml(mgrSig, { className: 'easy-sign-thumb', alt: '작업책임자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
                        '<button type="button" class="btn btn-sm" data-easy-mgr-sign="' + cIdx + '">다시 서명</button>')
-                    : ((c._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '') +
+                    : ((isStampOnlyPersonSig(c.managerSignature) ? STAMP_ONLY_SIG_BADGE_HTML : (c._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '')) +
                        '<button type="button" class="btn btn-sm btn-primary" data-easy-mgr-sign="' + cIdx + '">서명</button>'))
                 : '<span style="font-size:12px;color:var(--ink-muted);">이름 입력 후 서명</span>') +
             '</div>' +
@@ -37239,11 +37397,12 @@ function renderEasyStep3() {
           ? '<div style="font-size:14.5px;color:var(--ink-muted);">이름을 넣고 [+ 추가]를 누르세요.</div>'
           : pillHintHtml + '<div class="easy-worker-pills">' + cardWorkers.map(function(entry) {
               var w = entry.w;
-              var signed = !!(w.signature && w.signature.indexOf('data:image/') === 0);
-              var isResign = canWorkerSign && !signed && !!w._sigInvalidated;
+              var signed = !!getHandSignatureOnly(w.signature);
+              var isStampOnly = canWorkerSign && !signed && isStampOnlyPersonSig(w.signature);
+              var isResign = canWorkerSign && !signed && (isStampOnly || !!w._sigInvalidated);
               var pillCls = canWorkerSign ? (signed ? ' is-signed' : (isResign ? ' is-resign' : '')) : ' is-no-sig';
               var sigTagText = canWorkerSign
-                ? (signed ? '✓ 서명됨' : (isResign ? '다시 서명' : '서명하기'))
+                ? (signed ? '✓ 서명됨' : (isStampOnly ? '도장 안 찍힘 · 손서명' : (isResign ? '다시 서명' : '서명하기')))
                 : '교육 없음';
               var sigTagCls = (canWorkerSign && !signed) ? 'easy-worker-sig-tag is-action-tag' : 'easy-worker-sig-tag';
               var wGen = w.gender === '여' ? '여' : '남';
@@ -39433,10 +39592,24 @@ function bindHeaderScrollCompact() {
   var header = document.querySelector('.app-header');
   if (!header) return;
   var ticking = false;
+  // 79차(사용자 결정 가안): PC 넓은 화면에서는 머리글을 접지 않음.
+  // 접고 펼 때 머리글 높이(약 60px)만큼 본문이 밀려 크롬이 스크롤 위치를 다시 옮기고, 그 때문에 또 접히는
+  // 되풀이(깜빡임·휠 먹통)가 생김 → 스크롤 중 화면 높이가 바뀌지 않게 함. 휴대폰(600px 이하)은 지금처럼 접음.
+  var isWideScreen = function() {
+    try { return !(window.matchMedia && window.matchMedia('(max-width: 600px)').matches); } catch (e) { return true; }
+  };
+  var syncHeaderHeightVar = function() {
+    try { document.documentElement.style.setProperty('--app-header-h', header.offsetHeight + 'px'); } catch (e) {}
+  };
   var update = function() {
     ticking = false;
     var y = window.scrollY || window.pageYOffset || 0;
     var isCompact = header.classList.contains('is-compact');
+    if (isWideScreen()) {
+      if (isCompact) header.classList.remove('is-compact');
+      syncHeaderHeightVar();
+      return;
+    }
     var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     if (!isCompact && y > 64 && maxScroll > 140) {
       closeHeaderMenu();
@@ -39451,6 +39624,11 @@ function bindHeaderScrollCompact() {
       requestAnimationFrame(update);
     }
   }, { passive: true });
+  window.addEventListener('resize', function() { update(); syncHeaderHeightVar(); });
+  if (typeof ResizeObserver === 'function') {
+    try { new ResizeObserver(syncHeaderHeightVar).observe(header); } catch (e) {}
+  }
+  syncHeaderHeightVar();
 }
 
 function isHeaderMenuOpen() {
@@ -42189,12 +42367,12 @@ function bindSecretStudioEvents() {
     var row = inp.closest('.easy-sign-role-row');
     if (row) {
       row.classList.toggle('is-missing', !nextName);
-      row.classList.toggle('is-signed', !!(nextName && card.managerSignature));
+      row.classList.toggle('is-signed', !!(nextName && getHandSignatureOnly(card.managerSignature)));
       var rightBox = row.querySelector('.easy-sign-role-right');
       if (rightBox) {
         var isAdminOn = (typeof adminModeEnabled !== 'undefined' && adminModeEnabled);
         var signAttr = (modeType === 'easy') ? ('data-easy-mgr-sign="' + cIdx + '"') : ('data-detail-mgr-sign="' + cIdx + '"');
-        var mgrSig = sanitizeImageDataUrl(card.managerSignature, MAX_SIG_DATAURL_BYTES);
+        var mgrSig = getHandSignatureOnly(card.managerSignature);
         rightBox.innerHTML =
           '<button type="button" class="btn btn-sm admin-roster-open-btn" data-roster-pick-mode="cardManager" data-roster-card-idx="' + cIdx + '"' + (isAdminOn ? '' : ' hidden') + '>[관리자] 명부</button>' +
           (nextName
@@ -42202,7 +42380,7 @@ function bindSecretStudioEvents() {
                 ? ('<span class="easy-sign-done-tag">✓ 서명됨</span>' +
                    buildSafeImgHtml(mgrSig, { className: 'easy-sign-thumb', alt: '작업책임자 서명', maxBytes: MAX_SIG_DATAURL_BYTES }) +
                    '<button type="button" class="btn btn-sm" ' + signAttr + '>다시 서명</button>')
-                : ((card._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '') +
+                : ((isStampOnlyPersonSig(card.managerSignature) ? STAMP_ONLY_SIG_BADGE_HTML : (card._managerSigInvalidated ? '<span class="sig-resign-badge">다시 서명 필요</span>' : '')) +
                    '<button type="button" class="btn btn-sm btn-primary" ' + signAttr + '>서명</button>'))
             : '<span style="font-size:12px;color:var(--ink-muted);">이름 입력 후 서명</span>');
         hydrateSafeImages(rightBox);
