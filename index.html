@@ -317,6 +317,22 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
   color: var(--ink-muted);
   white-space: nowrap;
 }
+.risk-level-auto-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.risk-level-auto-badge[hidden] {
+  display: none !important;
+}
 .mgr-gender-seg { flex-shrink: 0; }
 .mgr-gender-seg .seg-btn {
   min-height: 28px;
@@ -6609,6 +6625,176 @@ html[data-theme="flatblue"] .header-menu-panel {
     font-size: 12px;
   }
 }
+.admin-risk-rules-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.admin-risk-rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-top: 8px;
+  font-size: 13.5px;
+}
+.admin-risk-rules-table th,
+.admin-risk-rules-table td {
+  border-bottom: 1px solid var(--hairline);
+  padding: 8px 6px;
+  vertical-align: middle;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.admin-risk-rules-table th {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 700;
+  background: var(--surface-1);
+}
+.admin-risk-rules-col-level {
+  width: 122px;
+  text-align: center !important;
+}
+.admin-risk-rules-col-del {
+  width: 58px;
+  text-align: right !important;
+}
+.admin-risk-rule-kw-input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  font-size: 13px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.admin-risk-rule-level-group {
+  display: inline-flex;
+  gap: 3px;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+.admin-risk-rule-level-btn {
+  min-height: 30px;
+  min-width: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.admin-risk-rule-level-btn.is-active[data-v="상"] {
+  background: #d32f2f;
+  border-color: #d32f2f;
+  color: #ffffff;
+}
+.admin-risk-rule-level-btn.is-active[data-v="중"] {
+  background: #f9a825;
+  border-color: #f9a825;
+  color: #111111;
+}
+.admin-risk-rule-level-btn.is-active[data-v="하"] {
+  background: #2e7d32;
+  border-color: #2e7d32;
+  color: #ffffff;
+}
+.admin-risk-rules-default-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface-1);
+  font-size: 13px;
+}
+.admin-risk-rules-default-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+.admin-risk-rules-add-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.admin-risk-rules-add-row input[type="text"] {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+.admin-risk-rules-add-row select {
+  width: auto;
+  min-width: 68px;
+  padding: 7px 8px;
+  font-size: 13px;
+}
+.admin-risk-rules-empty {
+  text-align: center !important;
+  color: var(--ink-muted);
+  font-size: 13px;
+  padding: 14px 8px !important;
+}
+@media (max-width: 480px) {
+  .admin-risk-rules-table,
+  .admin-risk-rules-table thead,
+  .admin-risk-rules-table tbody,
+  .admin-risk-rules-table tr,
+  .admin-risk-rules-table td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .admin-risk-rules-table thead {
+    display: none;
+  }
+  .admin-risk-rules-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .admin-risk-rules-table td {
+    border-bottom: none;
+    padding: 4px 0;
+    width: 100% !important;
+    text-align: left !important;
+  }
+  .admin-risk-rules-col-level,
+  .admin-risk-rules-col-del {
+    display: inline-block !important;
+    width: auto !important;
+    margin-right: 8px;
+  }
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .risk-level-auto-badge {
+  background: #172554;
+  border-color: #1e40af;
+  color: #93c5fd;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-risk-rule-level-btn {
+  background: #181a20;
+  border-color: #343844;
+  color: #cbd5e1;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .admin-risk-rule-kw-input {
+  background: #181a20;
+  border-color: #343844;
+  color: #f1f5f9;
+}
 html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-auto-notice,
 html:is([data-theme="dark"],[data-theme="neonmag"]) .msds-m6-note {
   background: #33290e;
@@ -7183,6 +7369,51 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .today-summary-missing-ok {
     page-break-inside: avoid;
   }
   .msds-sec {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* 84차: 취급 화학물질(MSDS) 목록 A4 출력 서식 (MSDS 교육일지와 같은 글꼴·선 굵기) */
+.msds-list-meta-table td {
+  font-size: 9pt;
+  padding: 4px 6px;
+}
+.msds-list-table th {
+  background: #f2f2f2;
+  font-weight: 700;
+  text-align: center;
+  font-size: 8.3pt;
+}
+.msds-list-table td {
+  font-size: 8pt;
+  line-height: 1.32;
+  vertical-align: top;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+.msds-list-table td.msds-list-mid {
+  text-align: center;
+  vertical-align: middle;
+}
+.msds-list-prod {
+  display: block;
+  margin-top: 1px;
+  font-size: 7.6pt;
+  color: #222222;
+}
+.msds-list-footnotes {
+  margin-top: 6px;
+  font-size: 7.8pt;
+  line-height: 1.45;
+  color: #333333;
+}
+.msds-list-footnotes div + div {
+  margin-top: 2px;
+}
+@media print {
+  .msds-list-table th {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -8277,6 +8508,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
     </div>
 
     <div class="easy-card admin-msds-class-card" id="easyAdminMsdsClassCard" hidden></div>
+    <div class="easy-card admin-risk-rules-card" id="easyAdminRiskRulesCard" hidden></div>
 
     <div id="easyPwaInstallBox" class="pwa-install-box" hidden></div>
 
@@ -8607,6 +8839,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
     </div>
 
     <div class="card admin-msds-class-card" id="detailAdminMsdsClassCard" hidden></div>
+    <div class="card admin-risk-rules-card" id="detailAdminRiskRulesCard" hidden></div>
 
     <div id="detailPwaInstallBox" class="pwa-install-box" hidden></div>
 
@@ -8938,6 +9171,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="plan">작업계획서</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="edu">교육일지</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="msds" hidden>MSDS 일지</button>
+            <button type="button" class="btn btn-sm preview-filter-btn" data-filter="msdsList" hidden>MSDS 목록</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="check">점검표</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="tbm">TBM일지</button>
             <button type="button" class="btn btn-sm preview-filter-btn" data-filter="photo">사진대지</button>
@@ -9457,6 +9691,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="plan">작업계획서</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="edu">교육일지</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="msds" hidden>MSDS 일지</button>
+      <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="msdsList" hidden>MSDS 목록</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="check">점검표</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="tbm">TBM일지</button>
       <button type="button" class="btn btn-sm easy-preview-filter-btn" data-easy-preview-filter="photo">사진대지</button>
@@ -9782,7 +10017,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <strong class="posting-item-title">위험성평가 결과 알림</strong>
             <span class="posting-item-count" id="postingRiskCount"></span>
           </div>
-          <div class="posting-item-desc">선택한 기간의 공종별 유해·위험요인과 개선대책을 모아 게시판용으로 만듭니다. (입력 화면에서 고른 위험성 수준이 찍히고, 고르지 않은 칸은 인쇄 후 손으로 적어 주세요.)</div>
+          <div class="posting-item-desc">선택한 기간의 공종별 유해·위험요인과 개선대책을 모아 게시판용으로 만듭니다. (위험성 수준은 우리 현장 판단 기준표에 따라 자동으로 채워지며, 직접 고른 수준이 있으면 그 값이 찍힙니다.)</div>
           <div class="posting-item-law">근거: 산업안전보건법 제36조제4항, 같은 법 시행규칙 제37조의3</div>
           <div class="posting-item-empty" id="postingRiskEmptyHint" hidden>이 기간에 저장된 위험성평가 내용이 없습니다.</div>
         </div>
@@ -9914,7 +10149,9 @@ var APP_CHANGELOG = [
     version: 'v1.17',
     date: '2026-12-12',
     items: [
-      '새 버전 알림을 눈에 띄는 주황색 띠와 [지금 업데이트] 버튼으로 바꿨습니다. 눌러도 쓰던 내용은 그대로 남습니다.'
+      '새 버전 알림을 눈에 띄는 주황색 띠와 [지금 업데이트] 버튼으로 바꿨습니다. 눌러도 쓰던 내용은 그대로 남습니다.',
+      'MSDS 대상 공종이 있는 날에는 출력물에 「취급 화학물질(MSDS) 목록」 1장이 함께 나옵니다.',
+      '위험성평가 결과 알림의 위험성 수준이 현장 판단 기준에 따라 자동으로 들어갑니다.'
     ]
   },
   {
@@ -14449,6 +14686,7 @@ function captureConfigSnapshot(cfg) {
     eduName: c.eduName || '',
     eduPlace: c.eduPlace || '',
     defaultPartner: c.defaultPartner || '',
+    msdsTradeClasses: normalizeMsdsTradeClassesConfig(c.msdsTradeClasses),
     applySigAuthor: !!c.applySigAuthor,
     reviewerIsSelf: !!c.reviewerIsSelf,
     mySignature: sanitizeImageDataUrl(c.mySignature, MAX_SIG_DATAURL_BYTES),
@@ -14707,6 +14945,24 @@ function createTradeCard(overrides, memRef) {
   };
 }
 
+var DEFAULT_RISK_LEVEL_FALLBACK = '중';
+var DEFAULT_RISK_LEVEL_RULES = [
+  { keywords: ['추락', '떨어짐', '붕괴', '무너짐'], level: '상' },
+  { keywords: ['감전', '화재', '폭발', '질식', '산소결핍'], level: '상' },
+  { keywords: ['협착', '끼임', '충돌', '낙하'], level: '상' },
+  { keywords: ['베임', '넘어짐', '부딪힘', '근골격계'], level: '중' },
+  { keywords: ['분진', '소음', '자극'], level: '하' }
+];
+
+function createDefaultRiskLevelRules() {
+  return DEFAULT_RISK_LEVEL_RULES.map(function(rule) {
+    return {
+      keywords: rule.keywords.slice(),
+      level: rule.level
+    };
+  });
+}
+
 function createDefaultState() {
   return {
     version: 2,
@@ -14739,6 +14995,8 @@ function createDefaultState() {
       _reviewerRegCleared: false,
       partners: [],
       msdsTradeClasses: {},
+      riskLevelRules: createDefaultRiskLevelRules(),
+      riskLevelDefault: DEFAULT_RISK_LEVEL_FALLBACK,
       emergencyContacts: createDefaultEmergencyContacts(),
       myEmail: '',
       myMailProvider: 'auto',
@@ -15413,7 +15671,9 @@ function scheduleSave() {
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = setTimeout(function() {
     saveTimer = null;
-    saveStateNow();
+    // 83차: 글자 칸에 커서가 있는 동안(치는 도중)의 자동 저장에서는 관리자 명부에 모으지 않음('이'·'이호'처럼 중간 이름이 쌓이던 문제).
+    // 칸에서 나갈 때(change)·버튼 동작 뒤 자동 저장·서명·단계 이동·창 닫기 때 모음
+    saveStateNow({ skipAutoCapture: isTypingInTextField() });
   }, 300);
 }
 
@@ -15536,6 +15796,148 @@ function getRiskLevelRank(level) {
   return 0;
 }
 
+function parseRiskLevelKeywords(raw) {
+  var chunks = [];
+  if (Array.isArray(raw)) {
+    raw.forEach(function(item) {
+      if (item === null || item === undefined) return;
+      String(item).split(/[,，·ㆍ•・\r\n]+/).forEach(function(part) {
+        chunks.push(part);
+      });
+    });
+  } else if (typeof raw === 'string') {
+    raw.split(/[,，·ㆍ•・\r\n]+/).forEach(function(part) {
+      chunks.push(part);
+    });
+  }
+  var out = [];
+  chunks.forEach(function(part) {
+    var kw = String(part || '').trim();
+    if (kw && out.indexOf(kw) === -1) out.push(kw);
+  });
+  return out;
+}
+
+function formatRiskLevelKeywords(keywords) {
+  return parseRiskLevelKeywords(keywords).join(' · ');
+}
+
+function normalizeRiskLevelDefault(raw) {
+  var v = normalizeRiskLevel(raw);
+  return v || DEFAULT_RISK_LEVEL_FALLBACK;
+}
+
+function normalizeRiskLevelRules(raw) {
+  if (raw === undefined || raw === null || !Array.isArray(raw)) {
+    return createDefaultRiskLevelRules();
+  }
+  var out = [];
+  raw.forEach(function(item) {
+    if (!item || typeof item !== 'object') return;
+    var kws = parseRiskLevelKeywords(item.keywords);
+    var lvl = normalizeRiskLevel(item.level);
+    if (kws.length > 0 && lvl) {
+      out.push({ keywords: kws, level: lvl });
+    }
+  });
+  return out;
+}
+
+function isSameRiskLevelRules(a, b) {
+  var na = normalizeRiskLevelRules(a);
+  var nb = normalizeRiskLevelRules(b);
+  if (na.length !== nb.length) return false;
+  for (var i = 0; i < na.length; i++) {
+    if (na[i].level !== nb[i].level) return false;
+    if (na[i].keywords.length !== nb[i].keywords.length) return false;
+    for (var j = 0; j < na[i].keywords.length; j++) {
+      if (na[i].keywords[j] !== nb[i].keywords[j]) return false;
+    }
+  }
+  return true;
+}
+
+function isDailyRiskLevelLocked(dailyObj) {
+  return !!(dailyObj && (dailyObj._snapshotLocked || dailyObj._legacyNoSnapshot));
+}
+
+function computeRiskLevelFromHazard(hazardText, cfgRef) {
+  var text = String(hazardText || '').trim();
+  if (!text) return '';
+  var cfg = cfgRef || (typeof state !== 'undefined' && state && state.config) || null;
+  var rules = (cfg && Array.isArray(cfg.riskLevelRules))
+    ? normalizeRiskLevelRules(cfg.riskLevelRules)
+    : DEFAULT_RISK_LEVEL_RULES;
+  var fallback = normalizeRiskLevelDefault(cfg && cfg.riskLevelDefault);
+  var bestRank = 0;
+  var bestLevel = '';
+  for (var i = 0; i < rules.length; i++) {
+    var rule = rules[i];
+    var lvl = normalizeRiskLevel(rule && rule.level);
+    if (!lvl) continue;
+    var kws = Array.isArray(rule.keywords) ? rule.keywords : [];
+    var matched = false;
+    for (var j = 0; j < kws.length; j++) {
+      var kw = String(kws[j] || '').trim();
+      if (kw && text.indexOf(kw) !== -1) {
+        matched = true;
+        break;
+      }
+    }
+    if (matched) {
+      var rank = getRiskLevelRank(lvl);
+      if (rank > bestRank) {
+        bestRank = rank;
+        bestLevel = lvl;
+      }
+    }
+  }
+  return bestLevel || fallback;
+}
+
+function recalculateAutoRiskLevelsForCurrentDaily() {
+  if (!state || !state.daily || !Array.isArray(state.daily.riskRows)) return false;
+  if (isDailyRiskLevelLocked(state.daily)) return false;
+  var changed = false;
+  state.daily.riskRows.forEach(function(r) {
+    if (!r) return;
+    if (r.levelAuto === false) return;
+    var normCur = normalizeRiskLevel(r.level);
+    if (typeof r.levelAuto !== 'boolean' && normCur) {
+      r.levelAuto = false;
+      return;
+    }
+    var nextLvl = computeRiskLevelFromHazard(r.hazard, state.config);
+    if (r.level !== nextLvl || r.levelAuto !== true) {
+      r.level = nextLvl;
+      r.levelAuto = true;
+      changed = true;
+    }
+  });
+  return changed;
+}
+
+function updateRiskRowLevelDomInPlace(rowEl, row) {
+  if (!rowEl || !row) return;
+  var curLevel = normalizeRiskLevel(row.level);
+  var showAuto = !!(curLevel && row.levelAuto === true);
+  var btns = rowEl.querySelectorAll('[data-risk-level]');
+  for (var i = 0; i < btns.length; i++) {
+    var btn = btns[i];
+    var v = btn.dataset.v;
+    btn.classList.remove('active-risk-high', 'active-risk-mid', 'active-risk-low');
+    var active = (curLevel === v);
+    if (active) {
+      if (v === '상') btn.classList.add('active-risk-high');
+      else if (v === '중') btn.classList.add('active-risk-mid');
+      else if (v === '하') btn.classList.add('active-risk-low');
+    }
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+  var autoBadge = rowEl.querySelector('[data-risk-level-auto]');
+  if (autoBadge) autoBadge.hidden = !showAuto;
+}
+
 function toggleRiskRowLevel(rowIdx, rawVal, expectedDailyUid, expectedCardId, expectedSlot) {
   if (!state || !state.daily || !Array.isArray(state.daily.riskRows)) return false;
   var curUid = ensureDailyUid(state.daily);
@@ -15548,7 +15950,16 @@ function toggleRiskRowLevel(rowIdx, rawVal, expectedDailyUid, expectedCardId, ex
   if (expectedSlot !== undefined && expectedSlot !== null && curSlot !== String(expectedSlot)) return false;
   var nextVal = normalizeRiskLevel(rawVal);
   if (!nextVal) return false;
-  row.level = (normalizeRiskLevel(row.level) === nextVal) ? '' : nextVal;
+  var curLevel = normalizeRiskLevel(row.level);
+  var isAuto = (row.levelAuto === true);
+  if (!isAuto && curLevel === nextVal) {
+    // 사람이 직접 고른 버튼을 다시 눌러 취소하면 빈칸이 아니라 기준표 자동 값으로 돌아감
+    row.level = computeRiskLevelFromHazard(row.hazard, state.config);
+    row.levelAuto = true;
+  } else {
+    row.level = nextVal;
+    row.levelAuto = false;
+  }
   return true;
 }
 
@@ -15832,6 +16243,8 @@ function syncTbmRowsFromCards(targetStateOrOpts, maybeOpts) {
   }
 
   if (doRisk) {
+    var cfgForRisk = target.config || (typeof state !== 'undefined' && state && state.config) || null;
+    var preserveRiskLevels = !!(opts && opts.preserveRiskLevels) || isDailyRiskLevelLocked(target.daily);
     var prevRisk = Array.isArray(target.daily.riskRows) ? target.daily.riskRows : [];
     var autoRiskMap = {};
     var extraRisk = [];
@@ -15859,17 +16272,39 @@ function syncTbmRowsFromCards(targetStateOrOpts, maybeOpts) {
         var existing = autoRiskMap[card.id + '_' + rSlot];
         if (existing && existing.manual && opts.resetCardId !== card.id && !opts.resetRiskAll) {
           existing.level = normalizeRiskLevel(existing.level);
+          if (typeof existing.levelAuto !== 'boolean') {
+            existing.levelAuto = !existing.level;
+          }
+          if (!preserveRiskLevels && existing.levelAuto) {
+            existing.level = computeRiskLevelFromHazard(existing.hazard, cfgForRisk);
+          }
           nextRisk.push(existing);
         } else {
+          var nextHazard = rList[rSlot].hazard;
+          var existingNormLevel = existing ? normalizeRiskLevel(existing.level) : '';
+          var existingIsManualLevel = !!(existing && existingNormLevel && existing.levelAuto === false);
+          var sameHazard = !!(existing && String(existing.hazard || '').trim() === String(nextHazard || '').trim());
+          var resolvedLevel = '';
+          var resolvedAuto = true;
+          if (preserveRiskLevels && existing) {
+            resolvedLevel = existingNormLevel;
+            resolvedAuto = (typeof existing.levelAuto === 'boolean') ? existing.levelAuto : !existingNormLevel;
+          } else if (existingIsManualLevel && (!opts.resetRiskAll || sameHazard)) {
+            resolvedLevel = existingNormLevel;
+            resolvedAuto = false;
+          } else {
+            resolvedLevel = computeRiskLevelFromHazard(nextHazard, cfgForRisk);
+            resolvedAuto = true;
+          }
           nextRisk.push({
             cardId: card.id,
             autoSlot: rSlot,
             manual: false,
-            hazard: rList[rSlot].hazard,
+            hazard: nextHazard,
             measure: rList[rSlot].measure,
             applicable: (!opts.resetRiskAll && existing && (existing.applicable === 'X' || existing.applicable === 'O')) ? existing.applicable : 'O',
-            // 전체 다시 채우기라도 같은 위험요인 문구면 고른 수준 유지(70차 4회차 검수)
-            level: (existing && (!opts.resetRiskAll || String(existing.hazard || '').trim() === String(rList[rSlot].hazard || '').trim())) ? normalizeRiskLevel(existing.level) : '',
+            level: resolvedLevel,
+            levelAuto: resolvedAuto,
             note: rList[rSlot].note
           });
         }
@@ -15878,6 +16313,12 @@ function syncTbmRowsFromCards(targetStateOrOpts, maybeOpts) {
     if (!opts.resetRiskAll) {
       extraRisk.forEach(function(r) {
         r.level = normalizeRiskLevel(r.level);
+        if (typeof r.levelAuto !== 'boolean') {
+          r.levelAuto = !r.level;
+        }
+        if (!preserveRiskLevels && r.levelAuto) {
+          r.level = computeRiskLevelFromHazard(r.hazard, cfgForRisk);
+        }
         nextRisk.push(r);
       });
     }
@@ -15885,7 +16326,9 @@ function syncTbmRowsFromCards(targetStateOrOpts, maybeOpts) {
   }
 }
 
-function normalizeTbmRowsOnLoad(base) {
+function normalizeTbmRowsOnLoad(base, opts) {
+  var preserveRiskLevels = !!(opts && opts.preserveRiskLevels) || isDailyRiskLevelLocked(base.daily);
+  var cfgForRisk = base.config || (typeof state !== 'undefined' && state && state.config) || null;
   var cards = base.daily.cards || [];
   var cardMap = {};
   cards.forEach(function(c) { cardMap[c.id] = c; });
@@ -15949,12 +16392,46 @@ function normalizeTbmRowsOnLoad(base) {
   });
   base.daily.eduRows = normEdu;
 
-  // 기존 riskRows 정규화: 빈 행 제거 + 구버전 데이터 보호
+  // 기존 riskRows 정규화: 빈 행 제거 + 구버전 데이터 보호 + 잠긴 지난 일지 저장값 보존
   var rawRisk = (base.daily.riskRows || []).filter(isRiskRowNonEmpty);
   var riskSlotUsed = {};
   var normRisk = [];
+  var resolveLoadedRiskLevel = function(r) {
+    var normLvl = normalizeRiskLevel(r.level);
+    var hasAutoFlag = (typeof r.levelAuto === 'boolean');
+    if (preserveRiskLevels) {
+      return {
+        level: normLvl,
+        levelAuto: hasAutoFlag ? r.levelAuto : !normLvl
+      };
+    }
+    if (hasAutoFlag) {
+      if (r.levelAuto) {
+        return {
+          level: computeRiskLevelFromHazard(r.hazard, cfgForRisk),
+          levelAuto: true
+        };
+      }
+      if (normLvl) {
+        return { level: normLvl, levelAuto: false };
+      }
+      return {
+        level: computeRiskLevelFromHazard(r.hazard, cfgForRisk),
+        levelAuto: true
+      };
+    }
+    // 구버전 데이터(levelAuto 없음): 저장된 수준이 있으면 사람이 고른 값으로 보존, 비어 있으면 자동 계산
+    if (normLvl) {
+      return { level: normLvl, levelAuto: false };
+    }
+    return {
+      level: computeRiskLevelFromHazard(r.hazard, cfgForRisk),
+      levelAuto: true
+    };
+  };
   rawRisk.forEach(function(r) {
     var cid = (r.cardId && cardMap[r.cardId]) ? r.cardId : '';
+    var resolvedLvl = resolveLoadedRiskLevel(r);
     if (isAutoTbmSlot(r.autoSlot)) {
       if (cid) {
         if (!riskSlotUsed[cid]) riskSlotUsed[cid] = {};
@@ -15967,7 +16444,8 @@ function normalizeTbmRowsOnLoad(base) {
         hazard: r.hazard || '',
         measure: r.measure || '',
         applicable: r.applicable === 'X' ? 'X' : 'O',
-        level: normalizeRiskLevel(r.level),
+        level: resolvedLvl.level,
+        levelAuto: resolvedLvl.levelAuto,
         note: r.note || ''
       });
     } else if (cid) {
@@ -15989,7 +16467,8 @@ function normalizeTbmRowsOnLoad(base) {
           hazard: r.hazard || '',
           measure: r.measure || '',
           applicable: r.applicable === 'X' ? 'X' : 'O',
-          level: normalizeRiskLevel(r.level),
+          level: resolvedLvl.level,
+          levelAuto: resolvedLvl.levelAuto,
           note: r.note || ''
         });
       } else {
@@ -16000,7 +16479,8 @@ function normalizeTbmRowsOnLoad(base) {
           hazard: r.hazard || '',
           measure: r.measure || '',
           applicable: r.applicable === 'X' ? 'X' : 'O',
-          level: normalizeRiskLevel(r.level),
+          level: resolvedLvl.level,
+          levelAuto: resolvedLvl.levelAuto,
           note: r.note || ''
         });
       }
@@ -16012,7 +16492,8 @@ function normalizeTbmRowsOnLoad(base) {
         hazard: r.hazard || '',
         measure: r.measure || '',
         applicable: r.applicable === 'X' ? 'X' : 'O',
-        level: normalizeRiskLevel(r.level),
+        level: resolvedLvl.level,
+        levelAuto: resolvedLvl.levelAuto,
         note: r.note || ''
       });
     }
@@ -16020,10 +16501,10 @@ function normalizeTbmRowsOnLoad(base) {
   base.daily.riskRows = normRisk;
 
   // 누락된 카드의 TBM 행 자동 채움
-  syncTbmRowsFromCards(base);
+  syncTbmRowsFromCards(base, { preserveRiskLevels: preserveRiskLevels });
 }
 
-function mergeLoadedState(loaded) {
+function mergeLoadedState(loaded, opts) {
   var base = createDefaultState();
   if (!loaded || typeof loaded !== 'object') return base;
 
@@ -16069,6 +16550,8 @@ function mergeLoadedState(loaded) {
   normalizeReviewerRegFields(base.config);
   if (!Array.isArray(base.config.partners)) base.config.partners = [];
   base.config.msdsTradeClasses = normalizeMsdsTradeClassesConfig(base.config.msdsTradeClasses);
+  base.config.riskLevelRules = normalizeRiskLevelRules(loaded.config ? loaded.config.riskLevelRules : undefined);
+  base.config.riskLevelDefault = normalizeRiskLevelDefault(loaded.config ? loaded.config.riskLevelDefault : undefined);
   base.config.emergencyContacts = normalizeEmergencyContacts(base.config.emergencyContacts);
   if (loaded.config && loaded.config._easySetupDone !== undefined) {
     base.config._easySetupDone = !!loaded.config._easySetupDone;
@@ -16344,20 +16827,21 @@ function mergeLoadedState(loaded) {
   });
 
   // TBM 자동 연동 행 정규화 및 누락 카드 보충
-  normalizeTbmRowsOnLoad(base);
+  var lockRiskLevels = !!(opts && opts.lockRiskLevels) || isDailyRiskLevelLocked(base.daily);
+  normalizeTbmRowsOnLoad(base, { preserveRiskLevels: lockRiskLevels });
 
   base.version = 2;
   return base;
 }
 
-function normalizeDailyRecord(rawDaily, configRef, memoryRef) {
+function normalizeDailyRecord(rawDaily, configRef, memoryRef, opts) {
   var tempLoaded = {
     version: 2,
     config: configRef || state.config,
     memory: memoryRef || state.memory,
     daily: rawDaily || {}
   };
-  return mergeLoadedState(tempLoaded).daily;
+  return mergeLoadedState(tempLoaded, opts).daily;
 }
 
 function createBlankDailyForDate(dateStr) {
@@ -18486,6 +18970,10 @@ function runAutoFillZone(zone, mode, cardIdx) {
           var rowFilled = false;
           if (!(existing.hazard || '').trim() && rList[rSlot].hazard) {
             existing.hazard = rList[rSlot].hazard;
+            if (!isDailyRiskLevelLocked(state.daily) && existing.levelAuto !== false) {
+              existing.level = computeRiskLevelFromHazard(existing.hazard, state.config);
+              existing.levelAuto = true;
+            }
             rowFilled = true;
           }
           if (!(existing.measure || '').trim() && rList[rSlot].measure) {
@@ -18877,6 +19365,7 @@ function renderAllInputs() {
   renderReviewerRegSection();
   renderPartners();
   renderAdminMsdsClassSection();
+  renderAdminRiskRulesSection();
 
   // 2단계: 오늘 작업
   document.getElementById('workDate').value = state.daily.date || getTodayStr();
@@ -19793,6 +20282,277 @@ function handleAdminMsdsClassClick(e) {
   var clsBtn = e.target.closest('[data-msds-class-trade][data-msds-class-val]');
   if (clsBtn) {
     setAdminMsdsTradeClass(clsBtn.dataset.msdsClassTrade, clsBtn.dataset.msdsClassVal);
+  }
+}
+
+function invalidateAdminRiskRuleUndoToast() {
+  if (typeof appToastUndoMeta !== 'undefined' && appToastUndoMeta && appToastUndoMeta.isUndo && appToastUndoMeta.kind === 'adminRiskRuleDelete') {
+    closeAppToast();
+  }
+}
+
+function buildAdminRiskRulesInnerHtml(mode) {
+  var isEasy = (mode === 'easy');
+  var rules = normalizeRiskLevelRules(state && state.config ? state.config.riskLevelRules : undefined);
+  var defaultLevel = normalizeRiskLevelDefault(state && state.config ? state.config.riskLevelDefault : undefined);
+  var rowsHtml = '';
+  if (rules.length === 0) {
+    rowsHtml = '<tr><td colspan="3" class="admin-risk-rules-empty">등록된 낱말 묶음이 없습니다. 아래에서 새 묶음을 추가하거나 [처음 값으로]를 눌러 주세요.</td></tr>';
+  } else {
+    rowsHtml = rules.map(function(rule, idx) {
+      var kwText = formatRiskLevelKeywords(rule.keywords);
+      var lvlBtns = ['상', '중', '하'].map(function(lvl) {
+        var active = (rule.level === lvl);
+        return '<button type="button" class="admin-risk-rule-level-btn' + (active ? ' is-active' : '') + '" data-risk-rule-level="' + idx + '" data-v="' + lvl + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + lvl + '</button>';
+      }).join('');
+      return '<tr data-risk-rule-row="' + idx + '">' +
+        '<td>' +
+          '<input type="text" class="admin-risk-rule-kw-input" data-risk-rule-kw="' + idx + '" value="' + escHtml(kwText) + '" placeholder="예) 추락 · 떨어짐 · 붕괴" aria-label="낱말 묶음 ' + (idx + 1) + '">' +
+        '</td>' +
+        '<td class="admin-risk-rules-col-level">' +
+          '<div class="admin-risk-rule-level-group" role="group" aria-label="묶음 ' + (idx + 1) + ' 수준">' + lvlBtns + '</div>' +
+        '</td>' +
+        '<td class="admin-risk-rules-col-del">' +
+          '<button type="button" class="btn btn-xs btn-danger" data-risk-rule-del="' + idx + '">삭제</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  }
+  var defBtns = ['상', '중', '하'].map(function(lvl) {
+    var active = (defaultLevel === lvl);
+    return '<button type="button" class="admin-risk-rule-level-btn' + (active ? ' is-active' : '') + '" data-risk-default-level="' + lvl + '" data-v="' + lvl + '" aria-pressed="' + (active ? 'true' : 'false') + '">' + lvl + '</button>';
+  }).join('');
+
+  return '<div class="admin-risk-rules-head">' +
+      '<h2 class="' + (isEasy ? 'easy-card-title' : 'card-title') + '" style="margin:0;">[관리자] 위험성 수준 판단 기준표 (현장 기준)</h2>' +
+      '<button type="button" class="btn btn-sm" data-risk-rules-reset="1">처음 값으로</button>' +
+    '</div>' +
+    '<p class="' + (isEasy ? 'easy-card-desc' : 'card-desc') + '" style="margin-bottom:6px;">위험요인 문구에 아래 낱말이 들어 있으면 해당하는 위험성 수준을 자동으로 채웁니다. 여러 묶음이 겹치면 가장 높은 수준(상 &gt; 중 &gt; 하)을 쓰고, 맞는 낱말이 없으면 아래 기본 수준을 씁니다. (사업장 위험성평가에 관한 지침 제11조에 따라 우리 현장이 정한 기준)</p>' +
+    '<table class="admin-risk-rules-table">' +
+      '<thead><tr>' +
+        '<th>낱말 묶음 (쉼표 · 가운뎃점으로 구분)</th>' +
+        '<th class="admin-risk-rules-col-level">수준</th>' +
+        '<th class="admin-risk-rules-col-del">관리</th>' +
+      '</tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody>' +
+    '</table>' +
+    '<div class="admin-risk-rules-default-row">' +
+      '<span class="admin-risk-rules-default-label">맞는 낱말이 없을 때 기본 수준</span>' +
+      '<div class="admin-risk-rule-level-group" role="group" aria-label="기본 위험성 수준">' + defBtns + '</div>' +
+    '</div>' +
+    '<div class="admin-risk-rules-add-row">' +
+      '<input type="text" data-risk-rule-new-kw="1" placeholder="새 낱말 입력 (쉼표·가운뎃점 구분, 예: 화상, 동상)">' +
+      '<select data-risk-rule-new-level="1" aria-label="새 묶음 수준">' +
+        '<option value="상">상</option>' +
+        '<option value="중" selected>중</option>' +
+        '<option value="하">하</option>' +
+      '</select>' +
+      '<button type="button" class="btn btn-sm btn-primary" data-risk-rule-add="1">묶음 추가</button>' +
+    '</div>';
+}
+
+function renderAdminRiskRulesSection() {
+  var isAdmin = (typeof adminModeEnabled !== 'undefined' && !!adminModeEnabled);
+  var pairs = [
+    ['easyAdminRiskRulesCard', 'easy'],
+    ['detailAdminRiskRulesCard', 'detail']
+  ];
+  for (var i = 0; i < pairs.length; i++) {
+    var el = document.getElementById(pairs[i][0]);
+    if (!el) continue;
+    el.hidden = !isAdmin;
+    if (!isAdmin) {
+      if (el.innerHTML) el.innerHTML = '';
+    } else {
+      el.innerHTML = buildAdminRiskRulesInnerHtml(pairs[i][1]);
+    }
+  }
+}
+
+function applyRiskLevelRulesChange(opts) {
+  var o = opts || {};
+  if (!o.keepUndoToast) invalidateAdminRiskRuleUndoToast();
+  recalculateAutoRiskLevelsForCurrentDaily();
+  renderAdminRiskRulesSection();
+  renderRiskRows();
+  if (typeof renderEasyStep2 === 'function') renderEasyStep2();
+  scheduleSave();
+}
+
+function setAdminRiskRuleLevel(idx, lvlVal) {
+  if (!adminModeEnabled) return false;
+  var lvl = normalizeRiskLevel(lvlVal);
+  if (!lvl) return false;
+  var rules = normalizeRiskLevelRules(state.config.riskLevelRules);
+  if (isNaN(idx) || idx < 0 || idx >= rules.length) return false;
+  if (rules[idx].level === lvl) return true;
+  rules[idx].level = lvl;
+  state.config.riskLevelRules = rules;
+  applyRiskLevelRulesChange();
+  return true;
+}
+
+function updateAdminRiskRuleKeywords(idx, rawText) {
+  if (!adminModeEnabled) return false;
+  var rules = normalizeRiskLevelRules(state.config.riskLevelRules);
+  if (isNaN(idx) || idx < 0 || idx >= rules.length) return false;
+  var parsed = parseRiskLevelKeywords(rawText);
+  if (parsed.length === 0) {
+    renderAdminRiskRulesSection();
+    showAppToast('낱말을 1개 이상 입력해 주세요. 묶음을 없애려면 삭제 버튼을 눌러 주세요.');
+    return false;
+  }
+  rules[idx].keywords = parsed;
+  state.config.riskLevelRules = rules;
+  applyRiskLevelRulesChange();
+  return true;
+}
+
+function addAdminRiskRule(rawText, lvlVal) {
+  if (!adminModeEnabled) return false;
+  var parsed = parseRiskLevelKeywords(rawText);
+  if (parsed.length === 0) {
+    showAppToast('추가할 낱말을 입력해 주세요. (쉼표나 가운뎃점으로 여러 개 입력 가능)');
+    return false;
+  }
+  var lvl = normalizeRiskLevel(lvlVal) || DEFAULT_RISK_LEVEL_FALLBACK;
+  var rules = normalizeRiskLevelRules(state.config.riskLevelRules);
+  rules.push({ keywords: parsed, level: lvl });
+  state.config.riskLevelRules = rules;
+  applyRiskLevelRulesChange();
+  showAppToast('기준표에 낱말 묶음을 추가했습니다.');
+  return true;
+}
+
+function deleteAdminRiskRule(idx) {
+  if (!adminModeEnabled) return false;
+  var rules = normalizeRiskLevelRules(state.config.riskLevelRules);
+  if (isNaN(idx) || idx < 0 || idx >= rules.length) return false;
+  var capturedDailyUid = ensureDailyUid(state.daily);
+  var prevRules = deepCloneJson(rules);
+  var removed = rules.splice(idx, 1)[0];
+  state.config.riskLevelRules = rules;
+  var afterDeleteSnap = JSON.stringify(state.config.riskLevelRules);
+  applyRiskLevelRulesChange({ keepUndoToast: true });
+  var removedPreview = formatRiskLevelKeywords(removed.keywords);
+  showUndoToast('기준표 묶음(' + removedPreview + ')을 삭제했습니다.', {
+    kind: 'adminRiskRuleDelete',
+    targetKey: 'adminRiskRules',
+    capturedDailyUid: capturedDailyUid,
+    staleMsg: '일지나 기준표가 바뀌어 되돌릴 수 없습니다.',
+    canRestore: function() {
+      return !!adminModeEnabled && JSON.stringify(normalizeRiskLevelRules(state.config.riskLevelRules)) === afterDeleteSnap;
+    },
+    restore: function() {
+      state.config.riskLevelRules = deepCloneJson(prevRules);
+      recalculateAutoRiskLevelsForCurrentDaily();
+      renderAdminRiskRulesSection();
+      renderRiskRows();
+      if (typeof renderEasyStep2 === 'function') renderEasyStep2();
+      return saveAfterUndoRestore();
+    },
+    doneMsg: '삭제한 기준표 묶음을 되돌렸습니다.'
+  });
+  return true;
+}
+
+function setAdminRiskDefaultLevel(lvlVal) {
+  if (!adminModeEnabled) return false;
+  var lvl = normalizeRiskLevel(lvlVal);
+  if (!lvl) return false;
+  if (normalizeRiskLevelDefault(state.config.riskLevelDefault) === lvl) return true;
+  state.config.riskLevelDefault = lvl;
+  applyRiskLevelRulesChange();
+  return true;
+}
+
+function resetAdminRiskLevelRules() {
+  if (!adminModeEnabled) return Promise.resolve(false);
+  var capturedDailyUid = ensureDailyUid(state.daily);
+  return showAppConfirm(
+    '위험성 수준 판단 기준표와 기본 수준을 처음 값으로 되돌릴까요?\n지금 편집 중인 일지의 자동 수준도 처음 기준으로 다시 계산됩니다.',
+    { title: '판단 기준표 초기화', okText: '처음 값으로', danger: false }
+  ).then(function(ok) {
+    if (!ok) return false;
+    if (!adminModeEnabled || ensureDailyUid(state.daily) !== capturedDailyUid) {
+      showAppToast('화면 상태나 일지가 바뀌어 초기화를 취소했습니다.');
+      return false;
+    }
+    invalidateAdminRiskRuleUndoToast();
+    state.config.riskLevelRules = createDefaultRiskLevelRules();
+    state.config.riskLevelDefault = DEFAULT_RISK_LEVEL_FALLBACK;
+    recalculateAutoRiskLevelsForCurrentDaily();
+    renderAdminRiskRulesSection();
+    renderRiskRows();
+    if (typeof renderEasyStep2 === 'function') renderEasyStep2();
+    scheduleSave();
+    return flushPendingSave().then(function(res) {
+      if (res && res.ok === false) {
+        showAppToast('판단 기준표를 처음 값으로 바꿨지만 기기에 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 눌러 주세요.');
+        return false;
+      }
+      showAppToast('위험성 수준 판단 기준표를 처음 값으로 되돌렸습니다.');
+      return true;
+    }, function() {
+      showAppToast('판단 기준표를 처음 값으로 바꿨지만 기기에 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 눌러 주세요.');
+      return false;
+    });
+  });
+}
+
+function handleAdminRiskRulesClick(e) {
+  if (!adminModeEnabled) return;
+  var resetBtn = e.target.closest('[data-risk-rules-reset]');
+  if (resetBtn) {
+    resetAdminRiskLevelRules();
+    return;
+  }
+  var lvlBtn = e.target.closest('[data-risk-rule-level][data-v]');
+  if (lvlBtn) {
+    setAdminRiskRuleLevel(Number(lvlBtn.dataset.riskRuleLevel), lvlBtn.dataset.v);
+    return;
+  }
+  var delBtn = e.target.closest('[data-risk-rule-del]');
+  if (delBtn) {
+    deleteAdminRiskRule(Number(delBtn.dataset.riskRuleDel));
+    return;
+  }
+  var defBtn = e.target.closest('[data-risk-default-level]');
+  if (defBtn) {
+    setAdminRiskDefaultLevel(defBtn.dataset.riskDefaultLevel);
+    return;
+  }
+  var addBtn = e.target.closest('[data-risk-rule-add]');
+  if (addBtn) {
+    var card = addBtn.closest('.admin-risk-rules-card');
+    var kwInp = card && card.querySelector('[data-risk-rule-new-kw]');
+    var lvlSel = card && card.querySelector('[data-risk-rule-new-level]');
+    addAdminRiskRule(kwInp ? kwInp.value : '', lvlSel ? lvlSel.value : DEFAULT_RISK_LEVEL_FALLBACK);
+  }
+}
+
+function handleAdminRiskRulesChange(e) {
+  if (!adminModeEnabled) return;
+  var kwInp = e.target.closest('[data-risk-rule-kw]');
+  if (kwInp) {
+    updateAdminRiskRuleKeywords(Number(kwInp.dataset.riskRuleKw), kwInp.value);
+  }
+}
+
+function handleAdminRiskRulesKeydown(e) {
+  if (!adminModeEnabled || e.key !== 'Enter') return;
+  var kwInp = e.target.closest('[data-risk-rule-kw]');
+  if (kwInp) {
+    e.preventDefault();
+    updateAdminRiskRuleKeywords(Number(kwInp.dataset.riskRuleKw), kwInp.value);
+    return;
+  }
+  var newKwInp = e.target.closest('[data-risk-rule-new-kw]');
+  if (newKwInp) {
+    e.preventDefault();
+    var card = newKwInp.closest('.admin-risk-rules-card');
+    var lvlSel = card && card.querySelector('[data-risk-rule-new-level]');
+    addAdminRiskRule(newKwInp.value, lvlSel ? lvlSel.value : DEFAULT_RISK_LEVEL_FALLBACK);
   }
 }
 
@@ -20899,6 +21659,7 @@ function renderRiskRows() {
     var isLinked = isAutoTbmSlot(r.autoSlot);
     var isManual = isLinked && !!r.manual;
     var curLevel = normalizeRiskLevel(r.level);
+    var showAutoBadge = !!(curLevel && r.levelAuto === true);
     var rowCardAttr = escHtml(String(r.cardId || ''));
     var rowSlotAttr = escHtml(isLinked ? String(r.autoSlot) : '');
     var rowUidAttr = escHtml(curDailyUid);
@@ -20928,6 +21689,7 @@ function renderRiskRows() {
               '<button type="button" class="seg-btn ' + (curLevel === '중' ? 'active-risk-mid' : '') + '" data-risk-level="' + idx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="중" aria-pressed="' + (curLevel === '중' ? 'true' : 'false') + '">중</button>' +
               '<button type="button" class="seg-btn ' + (curLevel === '하' ? 'active-risk-low' : '') + '" data-risk-level="' + idx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="하" aria-pressed="' + (curLevel === '하' ? 'true' : 'false') + '">하</button>' +
             '</div>' +
+            '<span class="risk-level-auto-badge" data-risk-level-auto="1"' + (showAutoBadge ? '' : ' hidden') + '>자동</span>' +
           '</span>' +
           '<button type="button" class="btn btn-sm btn-danger" data-risk-del="' + idx + '">삭제</button>' +
         '</div>' +
@@ -23603,6 +24365,364 @@ function buildMsdsPagesHtml() {
   return outHtml;
 }
 
+/* ===== 84차: 취급 화학물질(MSDS) 목록 PDF 출력 ===== */
+function getMsdsListOutputConfig(dailyOverride, cfgOverride) {
+  if (cfgOverride) return cfgOverride;
+  if (dailyOverride) {
+    if (dailyOverride._snapshotLocked && dailyOverride.configSnapshot) {
+      return dailyOverride.configSnapshot;
+    }
+    return (typeof state !== 'undefined' && state && state.config) ? state.config : {};
+  }
+  return getOutputConfig();
+}
+
+function getMsdsListTargetCards(dailyOverride, cfgOverride) {
+  var activeCards = getOutputActiveCards(dailyOverride);
+  if (activeCards.length === 0) return [];
+  var cfg = getMsdsListOutputConfig(dailyOverride, cfgOverride);
+  return activeCards.filter(function(c) {
+    if (!c) return false;
+    var rawTrade = String(c.trade || '').trim();
+    var rawCustom = String(c.customTrade || '').trim();
+    if (!rawTrade && !rawCustom) return false;
+    var subs = (typeof getCardSubTrades === 'function')
+      ? getCardSubTrades(c)
+      : (Array.isArray(c.subTrades) ? c.subTrades : []);
+    if (c.msdsEnabled) return true;
+    return getEffectiveMsdsTradeClass(c.trade, subs, cfg) === 'target';
+  });
+}
+
+function getMsdsListDefaultMaterialsForCard(card) {
+  if (!card) return [];
+  var tradeKey = migrateLegacyTradeName(card.trade || '');
+  var chips = MSDS_TRADE_CHIPS[tradeKey];
+  if (tradeKey === '기초·골조공사(철근콘크리트)' && Array.isArray(chips)) {
+    var subs = (typeof getCardSubTrades === 'function')
+      ? getCardSubTrades(card)
+      : (Array.isArray(card.subTrades) ? card.subTrades : []);
+    var hasPour = subs.indexOf('콘크리트 타설') !== -1;
+    var hasForm = subs.indexOf('거푸집 설치·해체') !== -1;
+    if (hasPour && !hasForm) {
+      chips = chips.filter(function(ch) { return ch.key === 'M6'; });
+    } else if (hasForm && !hasPour) {
+      chips = chips.filter(function(ch) { return ch.key === 'M12'; });
+    }
+  }
+  if (!Array.isArray(chips) || chips.length === 0) {
+    chips = MSDS_DEFAULT_FALLBACK_CHIPS;
+  }
+  return chips.map(function(ch) {
+    var grp = (ch && ch.key && MSDS_MATERIAL_GROUPS[ch.key]) ? MSDS_MATERIAL_GROUPS[ch.key] : null;
+    return {
+      key: (ch && ch.key) || '',
+      name: (ch && ch.label) || (grp ? grp.name : ''),
+      product: '',
+      hazard: grp ? grp.hazard : '',
+      handling: grp ? grp.handling : '',
+      ppe: grp ? grp.ppe : '',
+      firstAid: grp ? grp.firstAid : '',
+      isExample: true
+    };
+  }).filter(function(m) { return !!(m.name || '').trim(); });
+}
+
+function buildMsdsListRows(dailyOverride, cfgOverride) {
+  var targetCards = getMsdsListTargetCards(dailyOverride, cfgOverride);
+  if (targetCards.length === 0) return { cards: [], rows: [], hasExample: false };
+
+  var rows = [];
+  var exactMap = {};
+  var tradeMatMap = {};
+
+  targetCards.forEach(function(c) {
+    var tradeLabel = getCardMajorShortName(c) || getCardTradeLabel(c);
+    var normTrade = String(tradeLabel || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var selected = normalizeMsdsMaterials(c.msdsMaterials);
+    var isExCard = (selected.length === 0);
+    var sourceMats = isExCard
+      ? getMsdsListDefaultMaterialsForCard(c)
+      : selected.map(function(m) {
+          return {
+            key: m.key || '',
+            name: m.name || '',
+            product: m.product || '',
+            hazard: m.hazard || '',
+            handling: m.handling || '',
+            ppe: m.ppe || '',
+            firstAid: m.firstAid || '',
+            isExample: false
+          };
+        });
+
+    sourceMats.forEach(function(m) {
+      var cleanName = String(m.name || '').trim();
+      if (!cleanName) return;
+      var cleanProd = String(m.product || '').trim();
+      var normName = cleanName.replace(/\s+/g, ' ').toLowerCase();
+      var normProd = cleanProd.replace(/\s+/g, ' ').toLowerCase();
+      var tmKey = normTrade + '\x1f' + normName;
+      var exKey = tmKey + '\x1f' + normProd;
+
+      var hazard = String(m.hazard || '').trim();
+      var handling = String(m.handling || '').trim();
+      var ppe = String(m.ppe || '').trim();
+      var handlingPpe = [handling, ppe].filter(Boolean).join(' / ');
+      var firstAid = String(m.firstAid || '').trim();
+
+      var tmInfo = tradeMatMap[tmKey];
+      if (m.isExample) {
+        if (tmInfo && (tmInfo.hasSelected || tmInfo.exampleIdx !== -1)) return;
+        var newIdxEx = rows.length;
+        rows.push({
+          no: 0,
+          cardId: c.id || '',
+          tradeLabel: tradeLabel,
+          key: m.key || '',
+          name: cleanName,
+          product: cleanProd,
+          hazard: hazard,
+          handling: handling,
+          ppe: ppe,
+          handlingPpe: handlingPpe,
+          firstAid: firstAid,
+          isExample: true
+        });
+        exactMap[exKey] = newIdxEx;
+        tradeMatMap[tmKey] = { hasSelected: false, exampleIdx: newIdxEx };
+      } else {
+        if (Object.prototype.hasOwnProperty.call(exactMap, exKey)) {
+          var existIdx = exactMap[exKey];
+          var existRow = rows[existIdx];
+          existRow.isExample = false;
+          if (hazard) existRow.hazard = hazard;
+          if (handling) existRow.handling = handling;
+          if (ppe) existRow.ppe = ppe;
+          if (handlingPpe) existRow.handlingPpe = handlingPpe;
+          if (firstAid) existRow.firstAid = firstAid;
+          if (!tradeMatMap[tmKey]) tradeMatMap[tmKey] = { hasSelected: true, exampleIdx: -1 };
+          else {
+            tradeMatMap[tmKey].hasSelected = true;
+            if (tradeMatMap[tmKey].exampleIdx === existIdx) tradeMatMap[tmKey].exampleIdx = -1;
+          }
+          return;
+        }
+        if (tmInfo && !tmInfo.hasSelected && tmInfo.exampleIdx !== -1) {
+          var repIdx = tmInfo.exampleIdx;
+          rows[repIdx] = {
+            no: 0,
+            cardId: c.id || '',
+            tradeLabel: tradeLabel,
+            key: m.key || '',
+            name: cleanName,
+            product: cleanProd,
+            hazard: hazard,
+            handling: handling,
+            ppe: ppe,
+            handlingPpe: handlingPpe,
+            firstAid: firstAid,
+            isExample: false
+          };
+          exactMap[exKey] = repIdx;
+          tmInfo.hasSelected = true;
+          tmInfo.exampleIdx = -1;
+          return;
+        }
+        var newIdx = rows.length;
+        rows.push({
+          no: 0,
+          cardId: c.id || '',
+          tradeLabel: tradeLabel,
+          key: m.key || '',
+          name: cleanName,
+          product: cleanProd,
+          hazard: hazard,
+          handling: handling,
+          ppe: ppe,
+          handlingPpe: handlingPpe,
+          firstAid: firstAid,
+          isExample: false
+        });
+        exactMap[exKey] = newIdx;
+        if (!tradeMatMap[tmKey]) tradeMatMap[tmKey] = { hasSelected: true, exampleIdx: -1 };
+        else tradeMatMap[tmKey].hasSelected = true;
+      }
+    });
+  });
+
+  var hasExample = false;
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].no = i + 1;
+    if (rows[i].isExample) hasExample = true;
+  }
+  return { cards: targetCards, rows: rows, hasExample: hasExample };
+}
+
+function estimateMsdsListRowHeightMm(row) {
+  if (!row) return 11;
+  var tradeLines = estimateWrappedVisualLines(row.tradeLabel || '', 6.5);
+  var nameLines = estimateWrappedVisualLines(row.name || '', 9.5) +
+    ((row.product || '').trim() ? estimateWrappedVisualLines('(' + row.product.trim() + ')', 10) : 0) +
+    (row.isExample ? 1.2 : 0);
+  var hazLines = estimateWrappedVisualLines(row.hazard || '-', 12.5);
+  var handPpeLines = estimateWrappedVisualLines(row.handlingPpe || '-', 15.5);
+  var aidLines = estimateWrappedVisualLines(row.firstAid || '-', 11);
+  var maxLines = Math.max(2, tradeLines, nameLines, hazLines, handPpeLines, aidLines);
+  return Math.max(10.5, maxLines * 3.8 + 3.4);
+}
+
+function planMsdsListPages(dailyOverride, cfgOverride) {
+  var built = buildMsdsListRows(dailyOverride, cfgOverride);
+  var rows = built.rows;
+  if (rows.length === 0) {
+    return { cards: built.cards, rows: [], pages: [], hasExample: false };
+  }
+  var ocfg = getMsdsListOutputConfig(dailyOverride, cfgOverride);
+  var siteLines = estimateWrappedVisualLines(ocfg.siteName || '', 22);
+  var PAGE_BUDGET_MM = 266;
+  var titleH = 12;
+  var metaH = 9.5 + Math.max(0, siteLines - 1) * 4.5;
+  var tableHeadH = 10.5;
+  var footnoteH = built.hasExample ? 14 : 9;
+  var availNormal = Math.max(60, PAGE_BUDGET_MM - titleH - metaH - tableHeadH);
+  var availWithFootnote = Math.max(50, availNormal - footnoteH);
+
+  var rowHeights = rows.map(estimateMsdsListRowHeightMm);
+  var totalRowH = rowHeights.reduce(function(a, b) { return a + b; }, 0);
+  if (totalRowH <= availWithFootnote) {
+    return { cards: built.cards, rows: rows, pages: [rows], hasExample: built.hasExample };
+  }
+
+  var pages = [];
+  var curPage = [];
+  var curH = 0;
+  for (var i = 0; i < rows.length; i++) {
+    var rh = rowHeights[i];
+    if (curPage.length > 0 && curH + rh > availNormal) {
+      pages.push(curPage);
+      curPage = [rows[i]];
+      curH = rh;
+    } else {
+      curPage.push(rows[i]);
+      curH += rh;
+    }
+  }
+  if (curPage.length > 0) pages.push(curPage);
+
+  var lastIdx = pages.length - 1;
+  var lastRows = pages[lastIdx];
+  var lastH = lastRows.reduce(function(acc, r) { return acc + estimateMsdsListRowHeightMm(r); }, 0);
+  if (lastRows.length > 1 && lastH > availWithFootnote) {
+    var keep = [];
+    var move = [];
+    var accH = 0;
+    for (var k = 0; k < lastRows.length; k++) {
+      var h = estimateMsdsListRowHeightMm(lastRows[k]);
+      if (keep.length === 0 || (k < lastRows.length - 1 && accH + h <= availNormal)) {
+        keep.push(lastRows[k]);
+        accH += h;
+      } else {
+        move.push(lastRows[k]);
+      }
+    }
+    if (move.length > 0) {
+      pages[lastIdx] = keep;
+      pages.push(move);
+    }
+  }
+
+  return { cards: built.cards, rows: rows, pages: pages, hasExample: built.hasExample };
+}
+
+function buildMsdsListPagesHtml(dailyOverride, cfgOverride) {
+  var plan = planMsdsListPages(dailyOverride, cfgOverride);
+  if (plan.pages.length === 0) return '';
+
+  var d = dailyOverride || (typeof state !== 'undefined' && state && state.daily) || {};
+  var ocfg = getMsdsListOutputConfig(dailyOverride, cfgOverride);
+  var siteName = ocfg.siteName || '';
+  var dateKorDow = formatKorDateWithDow(d.date);
+  var author = ocfg.author || '';
+
+  var metaTableHtml =
+    '<table class="msds-main-table msds-list-meta-table">' +
+      '<colgroup>' +
+        '<col style="width:10%;"><col style="width:36%;">' +
+        '<col style="width:8%;"><col style="width:24%;">' +
+        '<col style="width:9%;"><col style="width:13%;">' +
+      '</colgroup>' +
+      '<tr>' +
+        '<td class="msds-lbl">현장명</td>' +
+        '<td>' + formatKeepAllBreaksHtml(siteName) + '</td>' +
+        '<td class="msds-lbl">일자</td>' +
+        '<td class="msds-c" style="white-space:nowrap;">' + escHtml(dateKorDow) + '</td>' +
+        '<td class="msds-lbl">작성자</td>' +
+        '<td class="msds-c">' + escHtml(author) + '</td>' +
+      '</tr>' +
+    '</table>';
+
+  var footnotesHtml =
+    '<div class="msds-list-footnotes">' +
+      '<div>※ 산업안전보건법 제114조·같은 법 시행규칙 제168조에 따른 관리 요령 요약입니다. 실제 사용 제품의 MSDS와 다르면 제품 MSDS를 따릅니다.</div>' +
+      (plan.hasExample ? '<div>※ \'예시\' 표시는 카드에서 물질을 고르지 않아 공종 대표 물질을 적은 것입니다.</div>' : '') +
+    '</div>';
+
+  var pageCount = plan.pages.length;
+  var outHtml = '';
+  for (var p = 0; p < pageCount; p++) {
+    var chunk = plan.pages[p];
+    var titleSuffix = pageCount > 1 ? (' (' + (p + 1) + '/' + pageCount + ')') : '';
+    var isLastPage = (p === pageCount - 1);
+
+    var rowsHtml = chunk.map(function(row) {
+      var prodHtml = (row.product || '').trim()
+        ? '<span class="msds-list-prod">(' + escHtml(row.product.trim()) + ')</span>'
+        : '';
+      var exHtml = row.isExample
+        ? '<span class="msds-ex">예시 — 실제 제품 확인</span>'
+        : '';
+      return '<tr>' +
+        '<td class="msds-list-mid">' + escHtml(String(row.no)) + '</td>' +
+        '<td class="msds-list-mid">' + formatKeepAllBreaksHtml(row.tradeLabel) + '</td>' +
+        '<td>' + escHtml(row.name) + prodHtml + exHtml + '</td>' +
+        '<td>' + nl2br(row.hazard || '-') + '</td>' +
+        '<td>' + nl2br(row.handlingPpe || '-') + '</td>' +
+        '<td>' + nl2br(row.firstAid || '-') + '</td>' +
+        '<td class="msds-list-mid" style="white-space:nowrap;">□ 확인</td>' +
+      '</tr>';
+    }).join('');
+
+    outHtml += '<div class="doc-sheet sheet-daily msds-sheet msds-list-sheet" data-doc="msdsList">' +
+      '<div class="msds-doc-title">취급 화학물질(MSDS) 목록' + escHtml(titleSuffix) + '</div>' +
+      metaTableHtml +
+      '<table class="msds-main-table msds-mat-table msds-list-table" style="margin-top:6px;">' +
+        '<colgroup>' +
+          '<col style="width:5%;">' +
+          '<col style="width:11%;">' +
+          '<col style="width:16%;">' +
+          '<col style="width:19%;">' +
+          '<col style="width:23%;">' +
+          '<col style="width:17%;">' +
+          '<col style="width:9%;">' +
+        '</colgroup>' +
+        '<tr>' +
+          '<th>No</th>' +
+          '<th>사용 공종</th>' +
+          '<th>물질명</th>' +
+          '<th>유해·위험성</th>' +
+          '<th>취급 주의·보호구</th>' +
+          '<th>응급조치</th>' +
+          '<th>MSDS 비치</th>' +
+        '</tr>' +
+        rowsHtml +
+      '</table>' +
+      (isLastPage ? footnotesHtml : '') +
+    '</div>';
+  }
+  return outHtml;
+}
+
 function getChecklistNoteOutput(c) {
   if (!c) return '';
   if (c.status === '해당없음') {
@@ -25167,21 +26287,24 @@ function buildRosterPagesHtml() {
 function getDocPageCounts() {
   var eduCards = getEduEnabledCards();
   var msdsPlan = planMsdsPages();
+  var msdsListPlan = planMsdsListPages();
   var hasRoster = shouldOutputRoster();
   var planPages = buildWorkPlanPageChunks().length;
   var eduPages = eduCards.reduce(function(acc, c) { return acc + planEduCardPages(c).pages.length; }, 0);
   var msdsPages = msdsPlan.pages.length;
+  var msdsListPages = msdsListPlan.pages.length;
   var checkPages = 1;
   var tbmPages = planTbmLayout().pageCount;
   var photoList = getTbmPhotosForPhotoSheet();
   var photoPages = Math.max(1, Math.ceil(photoList.length / 2));
   var rosterPages = hasRoster ? Math.max(1, Math.ceil(buildRosterEntries().length / 30)) : 0;
-  var totalPages = planPages + eduPages + msdsPages + checkPages + tbmPages + photoPages + rosterPages;
-  var docTypes = 4 + (eduPages > 0 ? 1 : 0) + (msdsPages > 0 ? 1 : 0) + (rosterPages > 0 ? 1 : 0);
+  var totalPages = planPages + eduPages + msdsPages + msdsListPages + checkPages + tbmPages + photoPages + rosterPages;
+  var docTypes = 4 + (eduPages > 0 ? 1 : 0) + (msdsPages > 0 ? 1 : 0) + (msdsListPages > 0 ? 1 : 0) + (rosterPages > 0 ? 1 : 0);
   return {
     plan: planPages,
     edu: eduPages,
     msds: msdsPages,
+    msdsList: msdsListPages,
     check: checkPages,
     tbm: tbmPages,
     photo: photoPages,
@@ -25190,15 +26313,17 @@ function getDocPageCounts() {
     docTypes: docTypes,
     hasEdu: eduCards.length > 0,
     hasMsds: msdsPages > 0,
+    hasMsdsList: msdsListPages > 0,
     hasRoster: hasRoster
   };
 }
 
 function buildAllDocsHtml() {
-  // 출력 순서: 작업계획서 → 교육일지(공종별) → MSDS 교육일지 → 점검표 → TBM → 사진대지 → 명단(교육 실시 공종 있을 때만)
+  // 출력 순서: 작업계획서 → 교육일지(공종별) → MSDS 교육일지 → MSDS 목록 → 점검표 → TBM → 사진대지 → 명단(교육 실시 공종 있을 때만)
   return buildWorkPlanPagesHtml() +
     buildEduPagesHtml() +
     buildMsdsPagesHtml() +
+    buildMsdsListPagesHtml() +
     buildChecklistPageHtml() +
     buildTbmPageHtml() +
     buildPhotoPagesHtml() +
@@ -25291,7 +26416,8 @@ function renderPreviewAndValidation() {
   var pc = getDocPageCounts();
   var orderDescEl = document.getElementById('printOrderDesc');
   if (orderDescEl) {
-    var msdsOrderSeg = pc.hasMsds ? (' → MSDS 교육일지(' + pc.msds + '장)') : '';
+    var msdsOrderSeg = (pc.hasMsds ? (' → MSDS 교육일지(' + pc.msds + '장)') : '') +
+      (pc.hasMsdsList ? (' → MSDS 목록(' + pc.msdsList + '장)') : '');
     if (pc.hasEdu) {
       orderDescEl.innerHTML =
         '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 교육일지(공종별 ' + pc.edu + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
@@ -25300,19 +26426,25 @@ function renderPreviewAndValidation() {
         '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
     } else if (pc.hasRoster) {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지 제외, TBM 참석자 명단 포함). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지 제외, TBM 참석자 명단 포함). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
     } else {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지·참석자 명단 제외). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지·참석자 명단 제외). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
     }
   }
   var dailyBtn = document.getElementById('btnPrintDaily');
   if (dailyBtn) {
     dailyBtn.textContent = (pc.hasEdu || pc.hasMsds)
-      ? '작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)'
+      ? (pc.hasMsdsList
+        ? '작업계획서 제외 인쇄 (교육·MSDS목록·점검·TBM·사진·명단)'
+        : '작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)')
       : (pc.hasRoster
-        ? '작업계획서 제외 인쇄 (점검·TBM·사진·명단)'
-        : '작업계획서 제외 인쇄 (점검·TBM·사진)');
+        ? (pc.hasMsdsList
+          ? '작업계획서 제외 인쇄 (MSDS목록·점검·TBM·사진·명단)'
+          : '작업계획서 제외 인쇄 (점검·TBM·사진·명단)')
+        : (pc.hasMsdsList
+          ? '작업계획서 제외 인쇄 (MSDS목록·점검·TBM·사진)'
+          : '작업계획서 제외 인쇄 (점검·TBM·사진)'));
   }
 
   var filterLabels = {
@@ -25320,6 +26452,7 @@ function renderPreviewAndValidation() {
     plan: '작업계획서 (' + pc.plan + ')',
     edu: pc.edu > 0 ? ('교육일지 (' + pc.edu + ')') : '교육일지 (없음)',
     msds: pc.msds > 0 ? ('MSDS 일지 (' + pc.msds + ')') : 'MSDS 일지 (없음)',
+    msdsList: pc.msdsList > 0 ? ('MSDS 목록 (' + pc.msdsList + ')') : 'MSDS 목록 (없음)',
     check: '점검표 (' + pc.check + ')',
     tbm: 'TBM일지 (' + pc.tbm + ')',
     photo: '사진대지 (' + pc.photo + ')',
@@ -25329,7 +26462,8 @@ function renderPreviewAndValidation() {
     var fk = btn.dataset.filter;
     if (filterLabels[fk]) btn.textContent = filterLabels[fk];
     if (fk === 'msds') btn.hidden = (pc.msds === 0);
-    var isDisabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'roster' && pc.roster === 0);
+    if (fk === 'msdsList') btn.hidden = (pc.msdsList === 0);
+    var isDisabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'msdsList' && pc.msdsList === 0) || (fk === 'roster' && pc.roster === 0);
     btn.disabled = isDisabled;
   });
 
@@ -27645,6 +28779,123 @@ function populateDailyDocsWorkbook(wb) {
   }
 
   // =========================================================================
+  // 출력 순서 2-C: 취급 화학물질(MSDS) 목록 (MSDS 대상 공종 있을 때만 생성 · MSDS교육일지 다음)
+  // =========================================================================
+  var msdsListPlanX = planMsdsListPages();
+  if (msdsListPlanX.pages.length > 0) {
+    var mlGrid = buildAlignedColumnGrid([0, 5, 10, 16, 32, 46, 51, 54, 74, 78, 87, 91, 100]);
+    var mlC = mlGrid.totalCols;
+    var mlPageCountX = msdsListPlanX.pages.length;
+    var sMsdsList = wb.addSheet(sanitizeExcelSheetName('MSDS목록', usedSheetNames), mlGrid.widths, mlPageCountX);
+    var setMlBox = function(r1, p1, r2, p2, val, stId, rh) {
+      var sp = mlGrid.span(p1, p2);
+      if (r1 === r2 && sp.c1 === sp.c2) {
+        sMsdsList.setCell(r1, sp.c1, val, stId, rh);
+      } else {
+        sMsdsList.setMerged(r1, sp.c1, r2, sp.c2, val, stId, rh);
+      }
+      return sp;
+    };
+
+    var mlDateKorDow = formatKorDateWithDow(state.daily.date);
+    var mlSiteW = wrapKoreanExcelText(siteName, 20);
+    var mlMetaH = Math.max(22, mlSiteW.split('\n').length * 14 + 8);
+    var mlr = 1;
+
+    for (var mlp = 0; mlp < mlPageCountX; mlp++) {
+      if (mlp > 0) {
+        sMsdsList.addRowBreak(mlr - 1);
+      }
+      var mlPageStartR = mlr;
+      var mlRowMeta = [];
+      var mlChunk = msdsListPlanX.pages[mlp];
+      var mlTitleSuffix = mlPageCountX > 1 ? (' (' + (mlp + 1) + '/' + mlPageCountX + ')') : '';
+      var isMlLast = (mlp === mlPageCountX - 1);
+
+      sMsdsList.setMerged(mlr, 1, mlr, mlC, '취급 화학물질(MSDS) 목록' + mlTitleSuffix, 8, 26); mlr++;
+      setMlBox(mlr, 0, mlr, 10, '현장명', 10, mlMetaH);
+      setMlBox(mlr, 10, mlr, 46, mlSiteW, 6, mlMetaH);
+      setMlBox(mlr, 46, mlr, 54, '일자', 10, mlMetaH);
+      setMlBox(mlr, 54, mlr, 78, mlDateKorDow, 5, mlMetaH);
+      setMlBox(mlr, 78, mlr, 87, '작성자', 10, mlMetaH);
+      setMlBox(mlr, 87, mlr, 100, ocfg.author || '', 5, mlMetaH); mlr++;
+
+      sMsdsList.setRowHeight(mlr, 6); mlr++;
+      setMlBox(mlr, 0, mlr, 5, 'No', 4, 24);
+      setMlBox(mlr, 5, mlr, 16, '사용 공종', 4, 24);
+      setMlBox(mlr, 16, mlr, 32, '물질명', 4, 24);
+      setMlBox(mlr, 32, mlr, 51, '유해·위험성', 4, 24);
+      setMlBox(mlr, 51, mlr, 74, '취급 주의·보호구', 4, 24);
+      setMlBox(mlr, 74, mlr, 91, '응급조치', 4, 24);
+      setMlBox(mlr, 91, mlr, 100, 'MSDS\n비치', 4, 24); mlr++;
+
+      for (var mli = 0; mli < mlChunk.length; mli++) {
+        var mlRow = mlChunk[mli];
+        var mlTradeW = wrapKoreanExcelText(mlRow.tradeLabel, 5.8);
+        var mlNameParts = [wrapKoreanExcelText(mlRow.name, 8.8)];
+        if ((mlRow.product || '').trim()) {
+          mlNameParts.push(wrapKoreanExcelText('(' + mlRow.product.trim() + ')', 8.8));
+        }
+        if (mlRow.isExample) {
+          mlNameParts.push(wrapKoreanExcelText('예시 — 실제 제품 확인', 8.8));
+        }
+        var mlNameW = mlNameParts.join('\n');
+        var mlHazW = wrapKoreanExcelText(mlRow.hazard || '-', 11.0);
+        var mlHandPpeW = wrapKoreanExcelText(mlRow.handlingPpe || '-', 13.4);
+        var mlAidW = wrapKoreanExcelText(mlRow.firstAid || '-', 9.8);
+        var mlMaxL = Math.max(
+          2,
+          mlTradeW.split('\n').length,
+          mlNameW.split('\n').length,
+          mlHazW.split('\n').length,
+          mlHandPpeW.split('\n').length,
+          mlAidW.split('\n').length
+        );
+        var mlRh = Math.max(24, Math.ceil(mlMaxL * 12.2 + 7));
+        setMlBox(mlr, 0, mlr, 5, String(mlRow.no), 15, mlRh);
+        setMlBox(mlr, 5, mlr, 16, mlTradeW, 15, mlRh);
+        setMlBox(mlr, 16, mlr, 32, mlNameW, 13, mlRh);
+        setMlBox(mlr, 32, mlr, 51, mlHazW, 13, mlRh);
+        setMlBox(mlr, 51, mlr, 74, mlHandPpeW, 13, mlRh);
+        setMlBox(mlr, 74, mlr, 91, mlAidW, 13, mlRh);
+        setMlBox(mlr, 91, mlr, 100, '□ 확인', 15, mlRh);
+        mlRowMeta.push({ row: mlr, maxL: mlMaxL, h: mlRh });
+        mlr++;
+      }
+
+      if (isMlLast) {
+        sMsdsList.setRowHeight(mlr, 6); mlr++;
+        var mlFoot1 = wrapKoreanExcelText('※ 산업안전보건법 제114조·같은 법 시행규칙 제168조에 따른 관리 요령 요약입니다. 실제 사용 제품의 MSDS와 다르면 제품 MSDS를 따릅니다.', 58);
+        var mlFoot1H = Math.max(16, mlFoot1.split('\n').length * 13 + 4);
+        sMsdsList.setMerged(mlr, 1, mlr, mlC, mlFoot1, 3, mlFoot1H); mlr++;
+        if (msdsListPlanX.hasExample) {
+          var mlFoot2 = wrapKoreanExcelText("※ '예시' 표시는 카드에서 물질을 고르지 않아 공종 대표 물질을 적은 것입니다.", 58);
+          var mlFoot2H = Math.max(16, mlFoot2.split('\n').length * 13 + 4);
+          sMsdsList.setMerged(mlr, 1, mlr, mlC, mlFoot2, 3, mlFoot2H); mlr++;
+        }
+      }
+
+      if (mlPageCountX > 1 && mlRowMeta.length > 0) {
+        var mlModelRows = wb.getModel().sheets[wb.getModel().sheets.length - 1].rows;
+        var mlPageSumH = 0;
+        for (var mlqr = mlPageStartR; mlqr < mlr; mlqr++) {
+          mlPageSumH += (mlModelRows[mlqr] && Number(mlModelRows[mlqr].height)) ? Number(mlModelRows[mlqr].height) : 18;
+        }
+        var mlMatSumH = mlRowMeta.reduce(function(acc, it) { return acc + it.h; }, 0);
+        if (mlPageSumH > 865 && mlMatSumH > 0) {
+          var mlFixedH = mlPageSumH - mlMatSumH;
+          var mlTargetH = Math.max(200, 865 - mlFixedH);
+          var mlRatio = mlTargetH / mlMatSumH;
+          mlRowMeta.forEach(function(it) {
+            var mlFloorH = Math.max(24, Math.ceil(it.maxL * 12.0 + 6));
+            sMsdsList.setRowHeight(it.row, Math.max(mlFloorH, Math.floor(it.h * mlRatio)));
+          });
+        }
+      }
+    }
+  }
+
+  // =========================================================================
   // 출력 순서 3: 일일안전점검표 (하루 1장 · PDF 열 비율[6/65/6/6/17] 및 결재칸 19mm+ 통일)
   // =========================================================================
   var chkApprSpec = outApprCount > 0 ? buildRightApprovalPctSpec(outApprCount) : null;
@@ -28713,7 +29964,7 @@ function buildHwpxFromWorkbook(model) {
 
   sheets.forEach(function(ws) {
     var isWpSheet = (ws.name === '작업계획서');
-    var isMsdsSheet = (ws.name === 'MSDS교육일지');
+    var isMsdsSheet = (ws.name === 'MSDS교육일지' || ws.name === 'MSDS목록');
     var colCount = ws.maxCol || (ws.colWidths ? ws.colWidths.length : 1);
     if (colCount < 1) return;
 
@@ -30182,7 +31433,7 @@ function loadDailyFromArchive(dateKey) {
     return preSave.then(function() {
       var prevDaily = deepCloneJson(state.daily);
       var hasSavedSnap = !!(rec.daily && rec.daily.configSnapshot && typeof rec.daily.configSnapshot === 'object');
-      state.daily = normalizeDailyRecord(rec.daily, state.config, state.memory);
+      state.daily = normalizeDailyRecord(rec.daily, state.config, state.memory, { lockRiskLevels: true });
       state.daily.date = dateKey;
       state.daily._uid = generateDailyUid();
       if (hasSavedSnap) {
@@ -30459,7 +31710,7 @@ function deleteDailyFromArchive(dateKey) {
           if (remaining.length > 0) {
             var nextRec = remaining[0];
             var hasSnap = !!(nextRec.daily && nextRec.daily.configSnapshot && typeof nextRec.daily.configSnapshot === 'object');
-            state.daily = normalizeDailyRecord(nextRec.daily, state.config, state.memory);
+            state.daily = normalizeDailyRecord(nextRec.daily, state.config, state.memory, { lockRiskLevels: true });
             state.daily.date = nextRec.date;
             state.daily._uid = generateDailyUid();
             state.daily._snapshotLocked = hasSnap;
@@ -31721,6 +32972,11 @@ function diffConfigForImport(curCfg, incCfgRaw) {
     });
     if (clsChanged) changedLabels.push('MSDS 공종 분류');
   }
+  if (Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelRules') || Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelDefault')) {
+    var rulesDiff = Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelRules') && !isSameRiskLevelRules(cur.riskLevelRules, inc.riskLevelRules);
+    var defDiff = Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelDefault') && (normalizeRiskLevelDefault(cur.riskLevelDefault) !== normalizeRiskLevelDefault(inc.riskLevelDefault));
+    if (rulesDiff || defDiff) changedLabels.push('위험성 수준 판단 기준표');
+  }
   if (Object.prototype.hasOwnProperty.call(incCfgRaw, 'emergencyContacts')) {
     var curEcDiff = normalizeEmergencyContacts(cur.emergencyContacts);
     var incEcDiff = normalizeEmergencyContacts(inc.emergencyContacts);
@@ -31811,6 +33067,30 @@ function mergeConfigSafely(curCfg, incCfgRaw, mode, applyConfigTexts) {
         if (!curMsdsCls[tk]) curMsdsCls[tk] = incMsdsCls[tk];
       });
       out.msdsTradeClasses = curMsdsCls;
+    }
+  }
+
+  // 위험성 수준 판단 기준표 병합 (84차 2회차)
+  if (Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelRules')) {
+    var curRiskRules = normalizeRiskLevelRules(out.riskLevelRules);
+    var incRiskRules = normalizeRiskLevelRules(incNorm.riskLevelRules);
+    if (replaceTexts) {
+      out.riskLevelRules = incRiskRules;
+    } else if (isSameRiskLevelRules(curRiskRules, DEFAULT_RISK_LEVEL_RULES) && !isSameRiskLevelRules(incRiskRules, DEFAULT_RISK_LEVEL_RULES)) {
+      out.riskLevelRules = incRiskRules;
+    } else {
+      out.riskLevelRules = curRiskRules;
+    }
+  }
+  if (Object.prototype.hasOwnProperty.call(incCfgRaw, 'riskLevelDefault')) {
+    var curRiskDef = normalizeRiskLevelDefault(out.riskLevelDefault);
+    var incRiskDef = normalizeRiskLevelDefault(incNorm.riskLevelDefault);
+    if (replaceTexts) {
+      out.riskLevelDefault = incRiskDef;
+    } else if (curRiskDef === DEFAULT_RISK_LEVEL_FALLBACK && incRiskDef !== DEFAULT_RISK_LEVEL_FALLBACK) {
+      out.riskLevelDefault = incRiskDef;
+    } else {
+      out.riskLevelDefault = curRiskDef;
     }
   }
 
@@ -32349,7 +33629,7 @@ function executeImportBackup() {
             return;
           }
         }
-        var normDaily = normalizeDailyRecord(bRec.daily, backupConfig || { defaultPartner: nextConfig.defaultPartner || '' }, nextMemory);
+        var normDaily = normalizeDailyRecord(bRec.daily, backupConfig || { defaultPartner: nextConfig.defaultPartner || '' }, nextMemory, { lockRiskLevels: true });
         normDaily.date = dk;
         // 가져온 일지의 당시 기본정보(configSnapshot)를 잠가 PC 설정으로 덮이지 않게 보호 (codex 6)
         if (bRec.daily && bRec.daily.configSnapshot && typeof bRec.daily.configSnapshot === 'object') {
@@ -32873,6 +34153,14 @@ function bindEvents() {
   ['easyAdminMsdsClassCard', 'detailAdminMsdsClassCard'].forEach(function(cid) {
     var box = document.getElementById(cid);
     if (box) box.addEventListener('click', handleAdminMsdsClassClick);
+  });
+  ['easyAdminRiskRulesCard', 'detailAdminRiskRulesCard'].forEach(function(cid) {
+    var box = document.getElementById(cid);
+    if (box) {
+      box.addEventListener('click', handleAdminRiskRulesClick);
+      box.addEventListener('change', handleAdminRiskRulesChange);
+      box.addEventListener('keydown', handleAdminRiskRulesKeydown);
+    }
   });
   document.querySelectorAll('[data-toggle-roster-scope]').forEach(function(btn) {
     btn.addEventListener('click', function() {
@@ -34395,7 +35683,7 @@ function bindEvents() {
   });
 
   document.getElementById('btnAddRiskRow').addEventListener('click', function() {
-    state.daily.riskRows.push({ cardId: '', autoSlot: null, manual: true, hazard: '', measure: '', applicable: 'O', level: '', note: '' });
+    state.daily.riskRows.push({ cardId: '', autoSlot: null, manual: true, hazard: '', measure: '', applicable: 'O', level: '', levelAuto: true, note: '' });
     renderRiskRows();
     scheduleSave();
   });
@@ -34404,10 +35692,17 @@ function bindEvents() {
       var idx = Number(e.target.dataset.riskI);
       var row = state.daily.riskRows[idx];
       if (!row) return;
-      row[e.target.dataset.riskF] = e.target.value;
+      var fieldName = e.target.dataset.riskF;
+      row[fieldName] = e.target.value;
+      var rowEl = e.target.closest('.row-item');
+      if (fieldName === 'hazard' && !isDailyRiskLevelLocked(state.daily) && row.levelAuto !== false) {
+        row.level = computeRiskLevelFromHazard(row.hazard, state.config);
+        row.levelAuto = true;
+        updateRiskRowLevelDomInPlace(rowEl, row);
+        if (typeof renderEasyStep2 === 'function') renderEasyStep2();
+      }
       if (isAutoTbmSlot(row.autoSlot) && !row.manual) {
         row.manual = true;
-        var rowEl = e.target.closest('.row-item');
         if (rowEl) {
           rowEl.classList.add('is-manual-row');
           var badge = rowEl.querySelector('.tbm-sync-badge');
@@ -34520,7 +35815,17 @@ function bindEvents() {
         state.daily.eduRows.push({ cardId: '', autoSlot: null, manual: true, work: lbl, content: p.text1, note: lbl });
         renderEduRows();
       } else {
-        state.daily.riskRows.push({ cardId: '', autoSlot: null, manual: true, hazard: p.text1, measure: p.text2, applicable: 'O', level: '', note: lbl });
+        state.daily.riskRows.push({
+          cardId: '',
+          autoSlot: null,
+          manual: true,
+          hazard: p.text1,
+          measure: p.text2,
+          applicable: 'O',
+          level: computeRiskLevelFromHazard(p.text1, state.config),
+          levelAuto: true,
+          note: lbl
+        });
         renderRiskRows();
       }
       scheduleSave();
@@ -36619,6 +37924,7 @@ function renderEasyStep1() {
   }
   renderReviewerRegSection();
   renderAdminMsdsClassSection();
+  renderAdminRiskRulesSection();
 
   var completed = isEasySetupComplete() && !easyUiState.setupEditing;
   var collapsedBox = document.getElementById('easySetupCollapsedBox');
@@ -36872,6 +38178,7 @@ function renderEasyAutoContentBoxHtml(card, cardIdx) {
       riskEntries.map(function(it) {
         var r = it.row;
         var curLevel = normalizeRiskLevel(r.level);
+        var showAutoBadge = !!(curLevel && r.levelAuto === true);
         var rowCardAttr = escHtml(String(r.cardId || ''));
         var rowSlotAttr = escHtml(isAutoTbmSlot(r.autoSlot) ? String(r.autoSlot) : '');
         return '<div class="easy-auto-subitem' + (r.manual ? ' is-manual' : '') + '">' +
@@ -36879,13 +38186,15 @@ function renderEasyAutoContentBoxHtml(card, cardIdx) {
           '<div class="easy-auto-risk-line"><span class="easy-auto-risk-key">위험:</span>' + nl2br(r.hazard || '') + '</div>' +
           '<div class="easy-auto-risk-line"><span class="easy-auto-risk-key">대책:</span>' + nl2br(r.measure || '') + '</div>' +
           '<div class="easy-auto-risk-level-row">' +
-            '<span class="risk-level-label">수준</span>' +
-            '<div class="seg-group risk-level-seg" role="group" aria-label="위험성 수준">' +
-              '<button type="button" class="seg-btn ' + (curLevel === '상' ? 'active-risk-high' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="상" aria-pressed="' + (curLevel === '상' ? 'true' : 'false') + '">상</button>' +
-              '<button type="button" class="seg-btn ' + (curLevel === '중' ? 'active-risk-mid' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="중" aria-pressed="' + (curLevel === '중' ? 'true' : 'false') + '">중</button>' +
-              '<button type="button" class="seg-btn ' + (curLevel === '하' ? 'active-risk-low' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="하" aria-pressed="' + (curLevel === '하' ? 'true' : 'false') + '">하</button>' +
-            '</div>' +
-            '<span class="risk-level-hint">(안 골라도 됨)</span>' +
+            '<span class="risk-level-control">' +
+              '<span class="risk-level-label">수준</span>' +
+              '<div class="seg-group risk-level-seg" role="group" aria-label="위험성 수준">' +
+                '<button type="button" class="seg-btn ' + (curLevel === '상' ? 'active-risk-high' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="상" aria-pressed="' + (curLevel === '상' ? 'true' : 'false') + '">상</button>' +
+                '<button type="button" class="seg-btn ' + (curLevel === '중' ? 'active-risk-mid' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="중" aria-pressed="' + (curLevel === '중' ? 'true' : 'false') + '">중</button>' +
+                '<button type="button" class="seg-btn ' + (curLevel === '하' ? 'active-risk-low' : '') + '" data-easy-risk-level="' + it.rowIdx + '" data-risk-uid="' + rowUidAttr + '" data-risk-card="' + rowCardAttr + '" data-risk-slot="' + rowSlotAttr + '" data-v="하" aria-pressed="' + (curLevel === '하' ? 'true' : 'false') + '">하</button>' +
+              '</div>' +
+              '<span class="risk-level-auto-badge" data-risk-level-auto="1"' + (showAutoBadge ? '' : ' hidden') + '>자동</span>' +
+            '</span>' +
           '</div>' +
         '</div>';
       }).join('') +
@@ -37040,6 +38349,10 @@ function saveEasyAutoEdit(cardIdx, field, rowEl) {
         r.hazard = hTa.value;
         if (mTa) r.measure = mTa.value;
         r.manual = true;
+        if (nextH !== prevH && !isDailyRiskLevelLocked(state.daily) && r.levelAuto !== false) {
+          r.level = computeRiskLevelFromHazard(r.hazard, state.config);
+          r.levelAuto = true;
+        }
       }
     });
   } else if (field === 'eduSetup') {
@@ -37711,7 +39024,8 @@ function renderEasyStep4() {
     outTitleEl.textContent = '서류 받기 (' + pc.docTypes + '종 · 총 ' + pc.total + '장 자동 완성)';
   }
   if (outDescEl) {
-    var msdsDescSeg = pc.hasMsds ? (' · MSDS 교육일지(' + pc.msds + '장)') : '';
+    var msdsDescSeg = (pc.hasMsds ? (' · MSDS 교육일지(' + pc.msds + '장)') : '') +
+      (pc.hasMsdsList ? (' · MSDS 목록(' + pc.msdsList + '장)') : '');
     if (pc.hasEdu) {
       outDescEl.textContent =
         '작업계획서(' + pc.plan + '장) · 안전교육 일지(' + pc.edu + '장)' + msdsDescSeg + ' · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다.';
@@ -37720,10 +39034,10 @@ function renderEasyStep4() {
         '작업계획서(' + pc.plan + '장)' + msdsDescSeg + ' · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다.';
     } else if (pc.hasRoster) {
       outDescEl.textContent =
-        '작업계획서(' + pc.plan + '장) · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지 제외, TBM 참석자 명단 포함)';
+        '작업계획서(' + pc.plan + '장)' + msdsDescSeg + ' · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장) · 참석자 명단(' + pc.roster + '장)이 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지 제외, TBM 참석자 명단 포함)';
     } else {
       outDescEl.textContent =
-        '작업계획서(' + pc.plan + '장) · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장)가 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지·참석자 명단 제외)';
+        '작업계획서(' + pc.plan + '장)' + msdsDescSeg + ' · 일일안전점검표(' + pc.check + '장) · TBM일지(' + pc.tbm + '장) · 사진대지(' + pc.photo + '장)가 한 번에 만들어집니다. (오늘 공정별 교육 없음 → 안전교육 일지·참석자 명단 제외)';
     }
   }
 
@@ -37824,6 +39138,7 @@ function openEasyPreviewModal() {
     plan: '작업계획서 (' + pc.plan + ')',
     edu: pc.edu > 0 ? ('교육일지 (' + pc.edu + ')') : '교육일지 (없음)',
     msds: pc.msds > 0 ? ('MSDS 일지 (' + pc.msds + ')') : 'MSDS 일지 (없음)',
+    msdsList: pc.msdsList > 0 ? ('MSDS 목록 (' + pc.msdsList + ')') : 'MSDS 목록 (없음)',
     check: '점검표 (' + pc.check + ')',
     tbm: 'TBM (' + pc.tbm + ')',
     photo: '사진대지 (' + pc.photo + ')',
@@ -37833,7 +39148,8 @@ function openEasyPreviewModal() {
     var fk = btn.dataset.easyPreviewFilter;
     if (labels[fk]) btn.textContent = labels[fk];
     if (fk === 'msds') btn.hidden = (pc.msds === 0);
-    btn.disabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'roster' && pc.roster === 0);
+    if (fk === 'msdsList') btn.hidden = (pc.msdsList === 0);
+    btn.disabled = (fk === 'edu' && pc.edu === 0) || (fk === 'msds' && pc.msds === 0) || (fk === 'msdsList' && pc.msdsList === 0) || (fk === 'roster' && pc.roster === 0);
   });
   easyUiState.easyPreviewFilter = 'all';
   var renderEasyPreviewNow = function() {
@@ -40086,6 +41402,8 @@ window.addEventListener('beforeunload', function(e) {
 });
 
 window.addEventListener('pagehide', function() {
+  // 83차: 이름 칸에 커서를 둔 채 창을 닫으면 change가 안 생기므로 여기서 모음(한글 조합 중이면 미완성 글자라 건너뜀)
+  if (isTypingInTextField() && !textCompositionActive) captureAdminRosterSettled();
   triggerEmergencySaveOnUnload();
 });
 
@@ -40094,6 +41412,36 @@ document.addEventListener('visibilitychange', function() {
     triggerEmergencySaveOnUnload();
   }
 });
+
+// 83차: 관리자 모드에서 입력이 끝난 때(칸에서 나감·창 닫기)에만 칸의 사람을 관리자 명부에 모음
+var textCompositionActive = false;
+document.addEventListener('compositionstart', function() { textCompositionActive = true; }, true);
+document.addEventListener('compositionend', function() { textCompositionActive = false; }, true);
+function isTypingInTextField() {
+  var el = document.activeElement;
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName !== 'INPUT') return false;
+  return !/^(checkbox|radio|button|submit|reset|file|color|range|hidden|date|time|datetime-local|month|week)$/i.test(el.type || '');
+}
+function captureAdminRosterSettled() {
+  if (!adminModeEnabled) return 0;
+  // 샘플 일지(만들기·지우기 중 포함)의 인물은 따로 관리하므로 여기서 모으지 않음
+  if (state && state.daily && typeof ADMIN_SAMPLE_DATE !== 'undefined' && state.daily.date === ADMIN_SAMPLE_DATE) return 0;
+  try { return autoCapturePeopleToAdminRoster(); } catch (e) { return 0; }
+}
+document.addEventListener('change', function(e) {
+  if (!adminModeEnabled) return;
+  var t = e && e.target;
+  if (!t || !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || '')) return;
+  var uidAtChange = (state && state.daily) ? ensureDailyUid(state.daily) : '';
+  // 칸의 change 처리(일지 값 반영)가 먼저 끝난 뒤, 같은 일지·같은 칸일 때만 모음
+  setTimeout(function() {
+    if (!state || !state.daily || ensureDailyUid(state.daily) !== uidAtChange) return;
+    if (!t.isConnected) return;
+    captureAdminRosterSettled();
+  }, 0);
+}, true);
 
 /* =========================================================
    10. C1(예전 자료 옮기기) · C2(드래그앤드롭) · C3(PWA) · C5(인앱 브라우저)
@@ -40865,6 +42213,12 @@ function applyAdminMode(enabled, opts) {
   updateStudioAdminVisibility();
   if (typeof renderAdminMsdsClassSection === 'function') {
     try { renderAdminMsdsClassSection(); } catch (e) {}
+  }
+  if (typeof renderAdminRiskRulesSection === 'function') {
+    try { renderAdminRiskRulesSection(); } catch (e) {}
+  }
+  if (!adminModeEnabled && typeof invalidateAdminRiskRuleUndoToast === 'function') {
+    try { invalidateAdminRiskRuleUndoToast(); } catch (e) {}
   }
   if (typeof renderEasyQuickStartBox === 'function') {
     try { renderEasyQuickStartBox(); } catch (e) {}
@@ -42105,7 +43459,7 @@ function deleteAdminTestSample() {
       switchPromise = Promise.resolve(getArchiveEntry(today)).catch(function() { return null; }).then(function(existing) {
         if (existing && existing.daily) {
           var hasSavedSnap = !!(existing.daily.configSnapshot && typeof existing.daily.configSnapshot === 'object');
-          state.daily = normalizeDailyRecord(existing.daily, state.config, state.memory);
+          state.daily = normalizeDailyRecord(existing.daily, state.config, state.memory, { lockRiskLevels: true });
           state.daily.date = today;
           state.daily._uid = generateDailyUid();
           if (hasSavedSnap) {
@@ -42972,7 +44326,8 @@ function stripPostingRiskTradePrefix(rawHazard, trade, card) {
   return text;
 }
 
-function collectPostingRiskRows(dailyEntries) {
+function collectPostingRiskRows(dailyEntries, cfgOverride) {
+  var cfg = cfgOverride || (typeof state !== 'undefined' && state && state.config) || {};
   var rows = [];
   var byKey = {};
   (dailyEntries || []).forEach(function(ent) {
@@ -42991,6 +44346,10 @@ function collectPostingRiskRows(dailyEntries) {
       var hazard = stripPostingRiskTradePrefix(r.hazard, trade, card).replace(/\s+/g, ' ').trim();
       var measure = String(r.measure || '').trim();
       var level = normalizeRiskLevel(r.level);
+      if (!level && String(r.hazard || '').trim()) {
+        // 저장된 level이 비어 있는 옛 줄은 출력 시 현장 기준표로 계산해 찍음(원본 저장값은 변경하지 않음)
+        level = computeRiskLevelFromHazard(r.hazard, cfg);
+      }
       if (!hazard && !measure) return;
       var dedupKey = trade.toLowerCase() + '\x1f' + hazard.toLowerCase();
       if (!byKey[dedupKey]) {
@@ -43115,16 +44474,16 @@ function buildPostingRiskHtml(riskRows, rangeInfo, cfgOverride) {
     '<h2 class="posting-doc-title">위험성평가 결과 알림</h2>' +
     '<div class="posting-doc-sub">' + escHtml(subLine) + '</div>' +
     '<table class="posting-risk-table">' +
-      '<colgroup><col style="width:18%;"><col style="width:34%;"><col style="width:13%;"><col style="width:35%;"></colgroup>' +
+      '<colgroup><col style="width:17%;"><col style="width:33%;"><col style="width:16%;"><col style="width:34%;"></colgroup>' +
       '<thead><tr>' +
         '<th>공종</th>' +
         '<th>유해·위험요인</th>' +
-        '<th>위험성 수준<div class="posting-th-sub">상·중·하를 적어 주세요</div></th>' +
+        '<th>위험성 수준(현장 기준)</th>' +
         '<th>개선대책</th>' +
       '</tr></thead>' +
       '<tbody>' + bodyHtml + '</tbody>' +
     '</table>' +
-    '<div class="posting-doc-foot">근거: 산업안전보건법 제36조제4항, 같은 법 시행규칙 제37조의3</div>' +
+    '<div class="posting-doc-foot">※ 위험성 수준은 우리 현장이 정한 판단 기준(사업장 위험성평가에 관한 지침 제11조)에 따라 정했습니다.<br>근거: 산업안전보건법 제36조제4항, 같은 법 시행규칙 제37조의3</div>' +
   '</section>';
 }
 
@@ -43328,7 +44687,7 @@ function triggerPostingPrint(kind) {
       }
       html = buildPostingMsdsHtml(mats, rangeInfo, cfg);
     } else if (k === 'risk') {
-      var rows = collectPostingRiskRows(entries);
+      var rows = collectPostingRiskRows(entries, cfg);
       if (rows.length === 0) {
         showAppAlert('이 기간에 저장된 위험성평가 내용이 없습니다.', { title: '위험성평가 결과 알림' });
         return { ok: false, empty: true, kind: k };
@@ -43419,7 +44778,7 @@ function refreshPostingModalSummary() {
     var modal = document.getElementById('postingModal');
     if (!modal || !modal.classList.contains('open')) return null;
     var mats = collectPostingMsdsMaterials(entries);
-    var risks = collectPostingRiskRows(entries);
+    var risks = collectPostingRiskRows(entries, state && state.config);
     var hotworks = collectPostingHotworkRows(entries, rangeInfo.end);
     if (sumEl) {
       sumEl.textContent = '기간 ' + rangeInfo.label + ' · 일지 ' + entries.length + '건 · MSDS 물질 ' + mats.length + '종 · 위험요인 ' + risks.length + '건 · 화기작업 ' + hotworks.length + '건';
@@ -43622,6 +44981,10 @@ window.__SAFETY_APP__ = {
   buildAutoMsdsTimeText: buildAutoMsdsTimeText,
   planMsdsPages: planMsdsPages,
   buildMsdsPagesHtml: buildMsdsPagesHtml,
+  getMsdsListTargetCards: getMsdsListTargetCards,
+  buildMsdsListRows: buildMsdsListRows,
+  planMsdsListPages: planMsdsListPages,
+  buildMsdsListPagesHtml: buildMsdsListPagesHtml,
   MSDS_MATERIAL_GROUPS: MSDS_MATERIAL_GROUPS,
   MSDS_TRADE_CHIPS: MSDS_TRADE_CHIPS,
   normalizeRosterSignScope: normalizeRosterSignScope,
@@ -43744,6 +45107,23 @@ window.__SAFETY_APP__ = {
   collectPostingDailiesInRange: collectPostingDailiesInRange,
   collectPostingMsdsMaterials: collectPostingMsdsMaterials,
   normalizeRiskLevel: normalizeRiskLevel,
+  DEFAULT_RISK_LEVEL_RULES: DEFAULT_RISK_LEVEL_RULES,
+  DEFAULT_RISK_LEVEL_FALLBACK: DEFAULT_RISK_LEVEL_FALLBACK,
+  createDefaultRiskLevelRules: createDefaultRiskLevelRules,
+  parseRiskLevelKeywords: parseRiskLevelKeywords,
+  formatRiskLevelKeywords: formatRiskLevelKeywords,
+  normalizeRiskLevelDefault: normalizeRiskLevelDefault,
+  normalizeRiskLevelRules: normalizeRiskLevelRules,
+  computeRiskLevelFromHazard: computeRiskLevelFromHazard,
+  recalculateAutoRiskLevelsForCurrentDaily: recalculateAutoRiskLevelsForCurrentDaily,
+  toggleRiskRowLevel: toggleRiskRowLevel,
+  renderAdminRiskRulesSection: renderAdminRiskRulesSection,
+  setAdminRiskRuleLevel: setAdminRiskRuleLevel,
+  updateAdminRiskRuleKeywords: updateAdminRiskRuleKeywords,
+  addAdminRiskRule: addAdminRiskRule,
+  deleteAdminRiskRule: deleteAdminRiskRule,
+  setAdminRiskDefaultLevel: setAdminRiskDefaultLevel,
+  resetAdminRiskLevelRules: resetAdminRiskLevelRules,
   collectPostingRiskRows: collectPostingRiskRows,
   collectPostingHotworkRows: collectPostingHotworkRows,
   buildPostingMsdsHtml: buildPostingMsdsHtml,
