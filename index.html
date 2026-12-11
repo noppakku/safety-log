@@ -4002,6 +4002,9 @@ body.mode-detail .easy-only { display: none !important; }
   background: #e6efff;
   border-color: #1f5fc8;
 }
+.app-guide-link-btn[hidden] {
+  display: none !important;
+}
 @media (max-width: 420px) {
   .guide-banner-box {
     padding: 9px 11px;
@@ -9316,6 +9319,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
 <div class="app-footer-guide" id="appFooterGuide">
   <a class="app-guide-link-btn" id="btnFooterGuide" data-guide-link="1" href="https://noppakku.github.io/safety-log/guide.html" target="_blank" rel="noopener noreferrer">사용설명서</a>
   <button type="button" class="app-guide-link-btn" id="btnFooterCopyErrorLog">오류 기록 복사</button>
+  <button type="button" class="app-guide-link-btn" id="btnFooterBugReport">문제 알리기</button>
 </div>
 <footer class="app-footer" id="appFooter"></footer>
 
@@ -10231,6 +10235,8 @@ var APP_VERSION = 'v1.17';
 var APP_RELEASE_DATE = '2026-12-12';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
+var BUG_REPORT_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdIdrfhzxoAZdFg3U-sTSv8DN76FzO_i6FFSEdMYI4yh144kw/viewform';
+var BUG_REPORT_FORM_ENTRY = 'entry.609864270';
 
 // ===== 86차: 기기 안 오류 기록함 (최근 30건·50KB 이내 순환 저장 · 민감 정보 미포함) =====
 var ERROR_LOG_STORAGE_KEY = 'safetyLogErrorLog_v1';
@@ -10470,6 +10476,124 @@ function handleCopyErrorLogClick() {
     );
     return false;
   });
+}
+
+// ===== 89차: 바닥글 [문제 알리기] 버튼 (구글 설문지 미리 채우기 · 개인정보 미포함) =====
+var BUG_REPORT_MAX_ERRORS = 5;
+var BUG_REPORT_MAX_URL_LEN = 6000;
+
+function renderBugReportButton(urlOverride) {
+  var btn = document.getElementById('btnFooterBugReport');
+  if (!btn) return false;
+  var rawUrl = (typeof urlOverride === 'string') ? urlOverride : BUG_REPORT_FORM_URL;
+  var hasUrl = String(rawUrl || '').trim().length > 0;
+  btn.hidden = !hasUrl;
+  return hasUrl;
+}
+
+function buildBugReportText(entriesOverride) {
+  var w = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 0;
+  var h = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 0;
+  var header = '안전일지 문제 알림 · ' + APP_VERSION + ' · ' + getErrorLogUiModeLabel() + ' 모드 · ' + w + '×' + h + ' · ' + detectErrorLogBrowser();
+  var sourceList = Array.isArray(entriesOverride) ? entriesOverride : readAppErrorLog();
+  var recent = sourceList.slice(-BUG_REPORT_MAX_ERRORS);
+  if (!recent.length) {
+    return header + '\n오류 기록 없음';
+  }
+  return header + '\n' + formatAppErrorLogText(recent);
+}
+
+function truncateBugReportTextForUrl(text, maxEncodedLen) {
+  var suffix = '…(이하 생략)';
+  var raw = String(text || '');
+  if (encodeURIComponent(raw).length <= maxEncodedLen) return raw;
+  var suffixEncLen = encodeURIComponent(suffix).length;
+  if (maxEncodedLen <= suffixEncLen) return '';
+  var lo = 0;
+  var hi = raw.length;
+  while (lo < hi) {
+    var mid = Math.ceil((lo + hi) / 2);
+    var cut = mid;
+    if (cut > 0) {
+      var code = raw.charCodeAt(cut - 1);
+      if (code >= 0xD800 && code <= 0xDBFF) cut--;
+    }
+    var cand = raw.slice(0, cut) + suffix;
+    if (encodeURIComponent(cand).length <= maxEncodedLen) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  var finalCut = lo;
+  while (finalCut > 0) {
+    var lastCode = raw.charCodeAt(finalCut - 1);
+    if (lastCode >= 0xD800 && lastCode <= 0xDBFF) {
+      finalCut--;
+      continue;
+    }
+    var out = raw.slice(0, finalCut) + suffix;
+    if (encodeURIComponent(out).length <= maxEncodedLen) return out;
+    finalCut--;
+  }
+  return suffix;
+}
+
+function buildBugReportUrl(entriesOverride, formUrlOverride) {
+  var baseUrl = String((typeof formUrlOverride === 'string') ? formUrlOverride : BUG_REPORT_FORM_URL || '').trim();
+  if (!baseUrl) return '';
+  var sep = baseUrl.indexOf('?') !== -1 ? '&' : '?';
+  var prefix = baseUrl + sep + 'usp=pp_url&' + BUG_REPORT_FORM_ENTRY + '=';
+  var maxEncLen = Math.max(0, BUG_REPORT_MAX_URL_LEN - prefix.length);
+  var allList = Array.isArray(entriesOverride) ? entriesOverride : readAppErrorLog();
+  var recent = allList.slice(-BUG_REPORT_MAX_ERRORS);
+  var text = buildBugReportText(recent);
+  while (recent.length > 1 && encodeURIComponent(text).length > maxEncLen) {
+    recent = recent.slice(1);
+    text = buildBugReportText(recent);
+  }
+  if (encodeURIComponent(text).length > maxEncLen) {
+    text = truncateBugReportTextForUrl(text, maxEncLen);
+  }
+  return prefix + encodeURIComponent(text);
+}
+
+function handleBugReportClick() {
+  var baseUrl = String(BUG_REPORT_FORM_URL || '').trim();
+  if (!baseUrl) return false;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    showAppToast('인터넷에 연결된 뒤 다시 눌러 주세요.');
+    return false;
+  }
+  var allList = readAppErrorLog();
+  var url = buildBugReportUrl(allList, baseUrl);
+  if (!url) return false;
+
+  var openedWin = null;
+  try {
+    // 'noopener'를 넘기면 최신 브라우저는 새 창이 열려도 null을 돌려줘 실패로 오인하므로, 연 뒤에 opener를 끊는다
+    openedWin = window.open(url, '_blank');
+    if (openedWin) { try { openedWin.opener = null; } catch (e2) {} }
+  } catch (e) {
+    openedWin = null;
+  }
+
+  if (!openedWin) {
+    showAppAlert(
+      '새 창이 막혀 문제 알리기 화면을 바로 열지 못했습니다. 아래 주소를 모두 선택해 복사한 뒤 브라우저 주소창에 붙여 넣어 열어 주세요.',
+      { title: '문제 알리기 주소 직접 복사', copyText: url }
+    );
+    return false;
+  }
+
+  if (allList.length > 0) {
+    var fullLogText = formatAppErrorLogText(allList);
+    try {
+      Promise.resolve(copyErrorLogTextToClipboard(fullLogText)).catch(function() {});
+    } catch (e) {}
+  }
+  showAppToast('문제 알리기 창을 열었습니다. 어떤 문제인지 적고 [제출]을 눌러 주세요.');
+  return true;
 }
 
 window.addEventListener('error', function(event) {
@@ -33843,6 +33967,10 @@ function bindEvents() {
   var copyErrorLogBtn = document.getElementById('btnFooterCopyErrorLog');
   if (copyErrorLogBtn) copyErrorLogBtn.addEventListener('click', handleCopyErrorLogClick);
 
+  // 바닥글 문제 알리기 버튼 (89차)
+  var bugReportBtn = document.getElementById('btnFooterBugReport');
+  if (bugReportBtn) bugReportBtn.addEventListener('click', handleBugReportClick);
+
   // 날짜 변경 선택 모달 이벤트 (A1)
   document.getElementById('btnCloseDateChangeModal').addEventListener('click', function() { closeDateChangeModal(true); });
   document.getElementById('btnDateChangeCancel').addEventListener('click', function() { closeDateChangeModal(true); });
@@ -41326,6 +41454,7 @@ function renderAppFooter() {
   el.appendChild(line2);
   el.appendChild(line3);
   el.appendChild(line4);
+  renderBugReportButton();
 }
 
 function getGuideUrl(href) {
@@ -45350,6 +45479,10 @@ window.__SAFETY_APP__ = {
   shouldShowUnofficialBanner: shouldShowUnofficialBanner,
   renderUnofficialBanner: renderUnofficialBanner,
   renderAppFooter: renderAppFooter,
+  renderBugReportButton: renderBugReportButton,
+  buildBugReportText: buildBugReportText,
+  buildBugReportUrl: buildBugReportUrl,
+  handleBugReportClick: handleBugReportClick,
   applySecretTheme: applySecretTheme,
   getCurrentSecretTheme: getCurrentSecretTheme,
   SECRET_THEMES: SECRET_THEMES,
