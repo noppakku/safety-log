@@ -3974,6 +3974,11 @@ body.mode-detail .easy-only { display: none !important; }
   max-width: 1200px;
   margin: 0 auto;
   padding: 6px 16px 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   text-align: center;
 }
 .app-guide-link-btn {
@@ -3985,11 +3990,13 @@ body.mode-detail .easy-only { display: none !important; }
   border: 1px solid #c7d7fb;
   background: #f5f8ff;
   color: #174ea6;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 }
 .app-guide-link-btn:hover, .app-guide-link-btn:focus-visible {
   background: #e6efff;
@@ -4984,7 +4991,7 @@ body.mode-detail .easy-only { display: none !important; }
   .easy-tab-done-mark { font-size: 10px; padding: 0 2px; }
 }
 
-/* ===== 제작자 비밀 작업실 테마 6종 (입력 화면 전용 · 출력/서명 칸 격리) ===== */
+/* ===== 제작자 비밀 작업실 테마 9종 (입력 화면 전용 · 출력/서명 칸 격리) ===== */
 html[data-theme="ivory"] {
   --primary: #141413;
   --primary-hover: #30302e;
@@ -6136,7 +6143,7 @@ html[data-theme="console2001"] .mobile-bottom-bar {
   white-space: nowrap;
 }
 
-/* T9: 모두 채웠을 때 [PDF 받기] 초록 강조 */
+/* T9: 모두 채웠을 때 [PDF·인쇄] 초록 강조 */
 #btnEasyPrintPdf.is-ready,
 #btnPrintAll.is-ready {
   background: var(--success) !important;
@@ -8723,7 +8730,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
         <button type="button" class="btn easy-btn-lg" id="btnEasyOpenPreview" style="width:100%;">서류 미리 보기</button>
       </div>
       <div class="easy-output-actions">
-        <button type="button" class="btn btn-primary easy-btn-xl" id="btnEasyPrintPdf">PDF 받기</button>
+        <button type="button" class="btn btn-primary easy-btn-xl" id="btnEasyPrintPdf">PDF·인쇄</button>
         <button type="button" class="btn easy-btn-xl" id="btnEasyDownloadXlsx">엑셀 받기</button>
         <button type="button" class="btn easy-btn-xl" id="btnEasyDownloadHwpx">한글 받기</button>
       </div>
@@ -9215,14 +9222,14 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
         <h2 class="card-title">PDF 인쇄 · 엑셀 · 한글 파일 저장</h2>
         <p class="card-desc" id="printOrderDesc">출력 순서: <strong>작업계획서 → 교육일지(공종별) → 일일안전점검표 → TBM일지 → 사진대지 → 참석자 명단</strong>. PDF는 인쇄 창에서 'PDF로 저장', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</p>
         <div class="btn-row" style="margin-bottom:10px;">
-          <button type="button" class="btn btn-primary" id="btnPrintAll">전체 PDF 인쇄 (전체 순서대로)</button>
+          <button type="button" class="btn btn-primary" id="btnPrintAll">전체 PDF·인쇄 (전체 순서대로)</button>
           <button type="button" class="btn" id="btnPrintPlan">작업계획서만 인쇄</button>
           <button type="button" class="btn" id="btnPrintDaily">작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)</button>
           <button type="button" class="btn" id="btnPreviewFillAllEmpty">빈 칸 모두 자동 채우기</button>
           <button type="button" class="btn" data-start-batch-sign="1">연속 서명 시작</button>
         </div>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btnDownloadXlsx">엑셀 파일(.xlsx) 저장</button>
+          <button type="button" class="btn btn-primary" id="btnDownloadXlsx">엑셀 받기 (.xlsx)</button>
           <button type="button" class="btn btn-primary" id="btnDownloadHwpx">한글 받기 (.hwpx)</button>
           <button type="button" class="btn" id="btnDetailSendToPc">PC로 보내기</button>
           <span id="xlsxFileNameHint" style="font-size:13px; color:var(--ink-muted);"></span>
@@ -9308,6 +9315,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
 
 <div class="app-footer-guide" id="appFooterGuide">
   <a class="app-guide-link-btn" id="btnFooterGuide" data-guide-link="1" href="https://noppakku.github.io/safety-log/guide.html" target="_blank" rel="noopener noreferrer">사용설명서</a>
+  <button type="button" class="app-guide-link-btn" id="btnFooterCopyErrorLog">오류 기록 복사</button>
 </div>
 <footer class="app-footer" id="appFooter"></footer>
 
@@ -9780,7 +9788,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <div id="easyPreviewContainer"></div>
     </div>
     <div class="easy-preview-footer">
-      <button type="button" class="btn btn-primary" id="btnEasyPreviewPrint">PDF 받기</button>
+      <button type="button" class="btn btn-primary" id="btnEasyPreviewPrint">PDF·인쇄</button>
       <button type="button" class="btn" id="btnEasyPreviewXlsx">엑셀 받기</button>
       <button type="button" class="btn" id="btnEasyPreviewHwpx">한글 받기</button>
       <button type="button" class="btn" id="btnEasyPreviewDone">닫기</button>
@@ -9983,7 +9991,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
     </div>
 
     <div class="studio-tab-bar" id="studioTabBar" role="tablist" hidden>
-      <button type="button" class="studio-tab-btn is-active" data-studio-tab="themes">테마 (6종)</button>
+      <button type="button" class="studio-tab-btn is-active" data-studio-tab="themes">테마 (9종)</button>
       <button type="button" class="studio-tab-btn" data-studio-tab="roster">인물 명부</button>
       <button type="button" class="studio-tab-btn" data-studio-tab="diag">시험 · 진단</button>
     </div>
@@ -10223,6 +10231,320 @@ var APP_VERSION = 'v1.17';
 var APP_RELEASE_DATE = '2026-12-12';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
+
+// ===== 86차: 기기 안 오류 기록함 (최근 30건·50KB 이내 순환 저장 · 민감 정보 미포함) =====
+var ERROR_LOG_STORAGE_KEY = 'safetyLogErrorLog_v1';
+var ERROR_LOG_MAX_ENTRIES = 30;
+var ERROR_LOG_MAX_BYTES = 50 * 1024;
+var ERROR_LOG_MAX_MSG_LEN = 300;
+var ERROR_LOG_DEDUP_MS = 1000;
+
+function getErrorLogUtf8Bytes(str) {
+  var s = String(str || '');
+  try {
+    if (typeof TextEncoder === 'function') {
+      return new TextEncoder().encode(s).length;
+    }
+  } catch (e) {}
+  try {
+    return unescape(encodeURIComponent(s)).length;
+  } catch (e) {
+    return s.length * 3;
+  }
+}
+
+function sanitizeErrorFilename(rawSrc) {
+  var s = String(rawSrc || '').trim();
+  if (!s) return '';
+  s = s.split('#')[0].split('?')[0];
+  try { s = decodeURIComponent(s); } catch (e) {}
+  s = s.replace(/\\/g, '/');
+  s = s.replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\/]*/, '');
+  s = s.replace(/^[a-zA-Z]:\//, '');
+  var parts = s.split('/').filter(function(p) { return p.length > 0; });
+  if (!parts.length) return '';
+  var base = parts[parts.length - 1].replace(/^[a-zA-Z]:/, '').trim();
+  if (base.length > 80) base = base.slice(0, 80);
+  return base;
+}
+
+function sanitizeErrorMessage(rawMsg) {
+  var s = String(rawMsg || '').replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s) s = '알 수 없는 오류';
+  s = s.replace(/file:\/\/\/[^\s)'"]+/gi, function(m) {
+    var fn = sanitizeErrorFilename(m);
+    return fn || '[로컬파일]';
+  });
+  s = s.replace(/[A-Za-z]:[\\\/][^\s)'"]+/g, function(m) {
+    var fn = sanitizeErrorFilename(m);
+    return fn || '[로컬파일]';
+  });
+  if (s.length > ERROR_LOG_MAX_MSG_LEN) {
+    s = s.slice(0, ERROR_LOG_MAX_MSG_LEN);
+  }
+  return s;
+}
+
+function parseErrorStackLocation(stack) {
+  var out = { file: '', line: 0, col: 0 };
+  var text = String(stack || '');
+  if (!text) return out;
+  var lines = text.split(/\r?\n/);
+  for (var i = 0; i < lines.length; i++) {
+    var ln = lines[i].trim();
+    if (!ln) continue;
+    var m = ln.match(/(?:\(|@|\bat\s+)([^\s()@]+):(\d+):(\d+)\)?\s*$/) || ln.match(/([^\s()@]+):(\d+):(\d+)\s*$/);
+    if (m) {
+      var candidate = sanitizeErrorFilename(m[1]);
+      if (candidate && candidate !== '<anonymous>') {
+        out.file = candidate;
+        out.line = Number(m[2]) || 0;
+        out.col = Number(m[3]) || 0;
+        return out;
+      }
+      if (!out.line) {
+        out.file = candidate;
+        out.line = Number(m[2]) || 0;
+        out.col = Number(m[3]) || 0;
+      }
+    }
+  }
+  return out;
+}
+
+function detectErrorLogBrowser() {
+  var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? String(navigator.userAgent) : '';
+  var name = '기타';
+  if (/SamsungBrowser/i.test(ua)) name = 'Samsung';
+  else if (/EdgA?|EdgiOS|Edge/i.test(ua)) name = 'Edge';
+  else if (/CriOS|Chrome/i.test(ua)) name = 'Chrome';
+  else if (/Safari/i.test(ua)) name = 'Safari';
+  var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+  return name + (isMobile ? '(모바일)' : '(PC)');
+}
+
+function getErrorLogUiModeLabel() {
+  if (typeof uiMode === 'string' && (uiMode === 'easy' || uiMode === 'detail')) {
+    return uiMode === 'detail' ? '상세' : '쉬운';
+  }
+  try {
+    var saved = localStorage.getItem('safety_log_v2_ui_mode');
+    if (saved === 'detail') return '상세';
+  } catch (e) {}
+  return '쉬운';
+}
+
+function readAppErrorLog() {
+  try {
+    var raw = localStorage.getItem(ERROR_LOG_STORAGE_KEY);
+    if (!raw) return [];
+    var parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(function(item) { return item && typeof item === 'object'; });
+  } catch (e) {
+    return [];
+  }
+}
+
+function recordAppError(info) {
+  try {
+    var nowMs = Date.now();
+    var nowIso = new Date(nowMs).toISOString();
+    var kind = (info && info.kind === 'promise') ? 'promise' : 'error';
+    var msg = sanitizeErrorMessage(info && info.message);
+    var fileOnly = sanitizeErrorFilename(info && info.source);
+    var lineNum = Number(info && info.line) || 0;
+    var colNum = Number(info && info.col) || 0;
+    var locStr = fileOnly;
+    if (lineNum > 0) {
+      locStr = (locStr ? locStr + ':' : '') + lineNum + (colNum > 0 ? (':' + colNum) : '');
+    }
+    var w = (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 0;
+    var h = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 0;
+    var entry = {
+      time: nowIso,
+      version: APP_VERSION,
+      kind: kind,
+      message: msg,
+      location: locStr,
+      screen: w + 'x' + h,
+      mode: getErrorLogUiModeLabel(),
+      browser: detectErrorLogBrowser(),
+      count: 1
+    };
+
+    var list = readAppErrorLog();
+    var last = list.length ? list[list.length - 1] : null;
+    if (last && last.kind === entry.kind && last.message === entry.message && last.location === entry.location) {
+      var lastMs = Date.parse(last.time);
+      if (!isNaN(lastMs) && nowMs >= lastMs && (nowMs - lastMs) <= ERROR_LOG_DEDUP_MS) {
+        last.count = (Number(last.count) || 1) + 1;
+        last.time = nowIso;
+      } else {
+        list.push(entry);
+      }
+    } else {
+      list.push(entry);
+    }
+
+    while (list.length > ERROR_LOG_MAX_ENTRIES) {
+      list.shift();
+    }
+    var serialized = JSON.stringify(list);
+    while (list.length > 1 && getErrorLogUtf8Bytes(serialized) > ERROR_LOG_MAX_BYTES) {
+      list.shift();
+      serialized = JSON.stringify(list);
+    }
+    if (list.length === 1 && getErrorLogUtf8Bytes(serialized) > ERROR_LOG_MAX_BYTES) {
+      list[0].message = String(list[0].message || '').slice(0, 100);
+      serialized = JSON.stringify(list);
+    }
+    localStorage.setItem(ERROR_LOG_STORAGE_KEY, serialized);
+  } catch (e) {
+    // localStorage 실패 등은 조용히 무시
+  }
+}
+
+function formatErrorLogCopyTime(d) {
+  var dt = d instanceof Date ? d : new Date();
+  var pad = function(n) { return (n < 10 ? '0' : '') + n; };
+  return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()) + ' ' +
+    pad(dt.getHours()) + ':' + pad(dt.getMinutes()) + ':' + pad(dt.getSeconds());
+}
+
+function formatAppErrorLogText(entries) {
+  var list = Array.isArray(entries) ? entries : [];
+  var header = '안전일지 오류 기록 · ' + APP_VERSION + ' · ' + formatErrorLogCopyTime(new Date()) + ' · ' + list.length + '건';
+  var lines = [header];
+  for (var i = 0; i < list.length; i++) {
+    var item = list[i] || {};
+    var parts = [
+      (i + 1) + '.',
+      item.time || '',
+      item.version || APP_VERSION,
+      '[' + (item.kind === 'promise' ? 'promise' : 'error') + ']',
+      item.mode || '',
+      item.screen || '',
+      item.browser || '',
+      item.location || '(위치없음)',
+      item.message || ''
+    ];
+    if (Number(item.count) > 1) {
+      parts.push('(×' + Number(item.count) + ')');
+    }
+    lines.push(parts.filter(Boolean).join(' | '));
+  }
+  return lines.join('\n');
+}
+
+function copyErrorLogTextToClipboard(text) {
+  var str = String(text || '');
+  if (!str) return Promise.resolve(false);
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return Promise.resolve(navigator.clipboard.writeText(str)).then(function() {
+        return true;
+      }).catch(function() {
+        return fallbackCopyText(str);
+      });
+    }
+  } catch (e) {}
+  return Promise.resolve(fallbackCopyText(str));
+}
+
+function handleCopyErrorLogClick() {
+  var list = readAppErrorLog();
+  if (!list.length) {
+    showAppToast('기록된 오류가 없습니다.');
+    return Promise.resolve(false);
+  }
+  var text = formatAppErrorLogText(list);
+  return copyErrorLogTextToClipboard(text).then(function(ok) {
+    if (ok) {
+      showAppToast('오류 기록을 복사했습니다. 카톡이나 메일에 붙여 넣어 보내 주세요.');
+      return true;
+    }
+    showAppAlert(
+      '자동 복사를 지원하지 않는 화면입니다. 아래 상자의 글을 모두 선택해 복사한 뒤 카톡이나 메일에 붙여 넣어 보내 주세요.',
+      { title: '오류 기록 직접 복사', copyText: text }
+    );
+    return false;
+  });
+}
+
+window.addEventListener('error', function(event) {
+  try {
+    if (!event) return;
+    if (event.target && event.target !== window) return;
+    var msg = '';
+    if (event.error && event.error.message) {
+      var errName = event.error.name ? String(event.error.name) : '';
+      msg = (errName && errName !== 'Error') ? (errName + ': ' + event.error.message) : String(event.error.message);
+    } else if (event.message) {
+      msg = String(event.message);
+    } else {
+      msg = '알 수 없는 오류';
+    }
+    var src = event.filename || '';
+    var line = Number(event.lineno) || 0;
+    var col = Number(event.colno) || 0;
+    if (!src && event.error && event.error.stack) {
+      var parsedErr = parseErrorStackLocation(event.error.stack);
+      if (parsedErr.file) src = parsedErr.file;
+      if (!line && parsedErr.line) line = parsedErr.line;
+      if (!col && parsedErr.col) col = parsedErr.col;
+    }
+    recordAppError({
+      kind: 'error',
+      message: msg,
+      source: src,
+      line: line,
+      col: col
+    });
+  } catch (e) {}
+});
+
+window.addEventListener('unhandledrejection', function(event) {
+  try {
+    if (!event) return;
+    var reason = event.reason;
+    var msg = '';
+    var src = '';
+    var line = 0;
+    var col = 0;
+    if (reason instanceof Error || (reason && typeof reason === 'object' && ('message' in reason || 'stack' in reason))) {
+      var rName = reason.name ? String(reason.name) : '';
+      if (reason.message) {
+        msg = (rName && rName !== 'Error') ? (rName + ': ' + reason.message) : String(reason.message);
+      } else {
+        msg = rName || String(reason);
+      }
+      if (reason.stack) {
+        var parsed = parseErrorStackLocation(reason.stack);
+        src = parsed.file;
+        line = parsed.line;
+        col = parsed.col;
+      }
+    } else if (typeof reason === 'string') {
+      msg = reason;
+    } else if (reason === null || reason === undefined) {
+      msg = '처리되지 않은 약속 오류';
+    } else {
+      try { msg = String(reason); } catch (e) { msg = '처리되지 않은 약속 오류'; }
+    }
+    recordAppError({
+      kind: 'promise',
+      message: msg,
+      source: src,
+      line: line,
+      col: col
+    });
+  } catch (e) {}
+});
+
+window.__getErrorLog = function() {
+  return readAppErrorLog();
+};
 var APP_CHANGELOG = [
   {
     version: 'v1.17',
@@ -31536,6 +31858,28 @@ function setupAppDialogExtras(opts) {
         listEl.appendChild(btn);
       });
       listEl.hidden = false;
+    } else if (opts && typeof opts.copyText === 'string' && opts.copyText) {
+      var ta = document.createElement('textarea');
+      ta.id = 'appDialogCopyTextarea';
+      ta.readOnly = true;
+      ta.value = opts.copyText;
+      ta.setAttribute('aria-label', '복사할 내용');
+      ta.style.width = '100%';
+      ta.style.minHeight = '140px';
+      ta.style.padding = '8px';
+      ta.style.fontSize = '12.5px';
+      ta.style.lineHeight = '1.45';
+      ta.style.fontFamily = 'monospace';
+      ta.style.border = '1px solid var(--hairline)';
+      ta.style.borderRadius = '6px';
+      ta.style.background = 'var(--surface-1)';
+      ta.style.color = 'var(--ink)';
+      ta.style.resize = 'vertical';
+      ta.addEventListener('click', function() {
+        try { ta.select(); } catch (e) {}
+      });
+      listEl.appendChild(ta);
+      listEl.hidden = false;
     } else {
       listEl.hidden = true;
     }
@@ -31571,7 +31915,15 @@ function showAppAlert(message, options) {
     okBtn.textContent = opts.okText || '확인';
     okBtn.className = opts.okClass || 'btn btn-primary';
     document.getElementById('appDialogModal').classList.add('open');
-    setTimeout(function() { okBtn.focus(); }, 0);
+    setTimeout(function() {
+      var copyTa = document.getElementById('appDialogCopyTextarea');
+      if (copyTa) {
+        copyTa.focus();
+        try { copyTa.select(); } catch (e) {}
+      } else {
+        okBtn.focus();
+      }
+    }, 0);
   });
 }
 
@@ -33486,6 +33838,10 @@ function bindEvents() {
   if (retrySaveBtn) retrySaveBtn.addEventListener('click', function() { saveStateNow(); });
   var errBackupBtn = document.getElementById('btnBackupFromErrorBanner');
   if (errBackupBtn) errBackupBtn.addEventListener('click', function() { exportJsonBackup(true); });
+
+  // 바닥글 오류 기록 복사 버튼 (86차)
+  var copyErrorLogBtn = document.getElementById('btnFooterCopyErrorLog');
+  if (copyErrorLogBtn) copyErrorLogBtn.addEventListener('click', handleCopyErrorLogClick);
 
   // 날짜 변경 선택 모달 이벤트 (A1)
   document.getElementById('btnCloseDateChangeModal').addEventListener('click', function() { closeDateChangeModal(true); });
@@ -36722,16 +37078,16 @@ function renderPreOutputChecklists(chk) {
     el.innerHTML = innerHtml;
   });
 
-  // T9: 모두 채우면 [PDF 받기] 초록 ✓ 강조 (두 모드 공통)
+  // T9: 모두 채우면 [PDF·인쇄] 초록 ✓ 강조 (두 모드 공통)
   var easyPdfBtn = document.getElementById('btnEasyPrintPdf');
   if (easyPdfBtn) {
     easyPdfBtn.classList.toggle('is-ready', allReady);
-    easyPdfBtn.textContent = allReady ? 'PDF 받기 ✓' : 'PDF 받기';
+    easyPdfBtn.textContent = allReady ? 'PDF·인쇄 ✓' : 'PDF·인쇄';
   }
   var detailPdfBtn = document.getElementById('btnPrintAll');
   if (detailPdfBtn) {
     detailPdfBtn.classList.toggle('is-ready', allReady);
-    detailPdfBtn.textContent = allReady ? '전체 PDF 인쇄 ✓ (전체 순서대로)' : '전체 PDF 인쇄 (전체 순서대로)';
+    detailPdfBtn.textContent = allReady ? '전체 PDF·인쇄 ✓ (전체 순서대로)' : '전체 PDF·인쇄 (전체 순서대로)';
   }
 }
 
@@ -41347,6 +41703,8 @@ var pendingSwWaitingWorker = null;
 var userRequestedSwReload = false;
 var pwaSwRegistration = null;
 var storagePersistedResult = null;
+var SW_UPDATE_CHECK_INTERVAL_MS = 30 * 60 * 1000;
+var lastSwUpdateCheckAt = 0;
 
 function isPwaCapableOrigin(loc) {
   var l = loc || (typeof window !== 'undefined' ? window.location : null);
@@ -41496,8 +41854,9 @@ function registerPwaServiceWorker(loc) {
     };
     bindControllerChange();
 
-    return sw.register('./sw.js', { scope: './' }).then(function(reg) {
+    return sw.register('./sw.js', { scope: './', updateViaCache: 'none' }).then(function(reg) {
       pwaSwRegistration = reg;
+      lastSwUpdateCheckAt = Date.now();
       if (reg.waiting && sw.controller) {
         showSwUpdateBanner(reg.waiting);
       }
@@ -41519,9 +41878,31 @@ function registerPwaServiceWorker(loc) {
   }
 }
 
+function checkPwaSwUpdate(force) {
+  if (!pwaSwRegistration || typeof pwaSwRegistration.update !== 'function') return false;
+  var now = Date.now();
+  if (!force && lastSwUpdateCheckAt > 0 && (now - lastSwUpdateCheckAt) < SW_UPDATE_CHECK_INTERVAL_MS) {
+    return false;
+  }
+  lastSwUpdateCheckAt = now;
+  try {
+    var ret = pwaSwRegistration.update();
+    if (ret && typeof ret.catch === 'function') {
+      ret.catch(function() {});
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 window.addEventListener('online', function() {
-  if (pwaSwRegistration && typeof pwaSwRegistration.update === 'function') {
-    try { pwaSwRegistration.update(); } catch (e) {}
+  checkPwaSwUpdate(true);
+});
+
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') {
+    checkPwaSwUpdate(false);
   }
 });
 
@@ -44943,6 +45324,8 @@ window.__SAFETY_APP__ = {
   showSwUpdateBanner: showSwUpdateBanner,
   applySwUpdate: applySwUpdate,
   _testSetPendingPhotoJobs: function(n) { pendingPhotoJobs = Math.max(0, Number(n) || 0); },
+  _testGetPwaSwRegistration: function() { return pwaSwRegistration; },
+  _testSetLastSwUpdateCheckAt: function(ts) { lastSwUpdateCheckAt = Number(ts) || 0; },
   renderPwaInstallUi: renderPwaInstallUi,
   triggerPwaInstall: triggerPwaInstall,
   handleImportJsonFile: handleImportJsonFile,

@@ -1,8 +1,9 @@
 /* © 2026 NOPPAKKU. 건설현장 안전일지 생성기 오프라인 서비스워커 */
 var APP_VERSION = 'v1.17';
-var BUILD_HASH = 'e2e4da630eff';
+var BUILD_HASH = '3c0d5bfc2826';
 var CACHE_PREFIX = 'safety-log-cache-';
 var CACHE_NAME = CACHE_PREFIX + APP_VERSION + '-' + BUILD_HASH;
+var NAV_TIMEOUT_MS = 3000;
 
 var PRECACHE_URLS = [
   './',
@@ -82,26 +83,68 @@ self.addEventListener('fetch', function(event) {
     (req.headers && (req.headers.get('accept') || '').indexOf('text/html') !== -1);
 
   if (isNavigate) {
+    var cacheTaskPromise = Promise.resolve();
+    var netPromise = fetch(req).then(function(res) {
+      if (res && res.ok) {
+        var copy = res.clone();
+        cacheTaskPromise = caches.open(CACHE_NAME).then(function(cache) {
+          if (isGuide) {
+            return cache.put('./guide.html', copy);
+          }
+          return Promise.all([
+            cache.put('./index.html', copy.clone()),
+            cache.put('./', copy)
+          ]);
+        }).catch(function() {});
+        return { ok: true, res: res };
+      }
+      return { ok: false, res: res };
+    }).catch(function() {
+      return { ok: false, res: null };
+    });
+
+    // 늦게 도착한 네트워크 응답도 캐시에 저장될 때까지 서비스워커 유지
+    if (typeof event.waitUntil === 'function') {
+      event.waitUntil(netPromise.then(function() { return cacheTaskPromise; }, function() {}));
+    }
+
     event.respondWith(
-      fetch(req).then(function(res) {
-        if (res && res.ok) {
-          var copy = res.clone();
-          caches.open(CACHE_NAME).then(function(cache) {
-            if (isGuide) {
-              cache.put('./guide.html', copy);
-            } else {
-              cache.put('./index.html', copy.clone());
-              cache.put('./', copy);
+      new Promise(function(resolve) {
+        var settled = false;
+        var timerId = null;
+        var finish = function(response) {
+          if (settled) return;
+          settled = true;
+          if (timerId !== null) {
+            clearTimeout(timerId);
+            timerId = null;
+          }
+          resolve(response);
+        };
+
+        timerId = setTimeout(function() {
+          timerId = null;
+          if (settled) return;
+          matchCachedAppFallback(req, isGuide).then(function(cached) {
+            if (cached) {
+              finish(cached);
             }
           }).catch(function() {});
-          return res;
-        }
-        // 503 등 서버 오류 응답 시 캐시된 오프라인 화면으로 복귀
-        return matchCachedAppFallback(req, isGuide).then(function(cached) {
-          return cached || res;
+        }, NAV_TIMEOUT_MS);
+
+        netPromise.then(function(outcome) {
+          if (settled) return;
+          if (outcome.ok && outcome.res) {
+            finish(outcome.res);
+            return;
+          }
+          // 503 등 서버 오류·네트워크 실패 시 캐시된 오프라인 화면으로 복귀
+          matchCachedAppFallback(req, isGuide).then(function(cached) {
+            finish(cached || outcome.res || undefined);
+          }).catch(function() {
+            finish(outcome.res || undefined);
+          });
         });
-      }).catch(function() {
-        return matchCachedAppFallback(req, isGuide);
       })
     );
     return;
