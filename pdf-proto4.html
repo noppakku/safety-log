@@ -45726,7 +45726,7 @@ window.__SAFETY_APP__ = {
       if (!box) {
         box = document.createElement('div');
         box.id = 'pdfProtoCrop';
-        box.style.cssText = 'margin-top:8px;border:1px solid #999;overflow:auto;max-height:260px;background:#fff;';
+        box.style.cssText = 'margin-top:8px;border:1px solid #999;overflow:auto;max-height:180px;background:#fff;';
         panel.appendChild(box);
       }
       var cw = 900, ch = 600;
@@ -46722,7 +46722,10 @@ window.__SAFETY_APP__ = {
       '  border: 2px solid #d97706;',
       '  border-radius: 12px;',
       '  box-shadow: 0 10px 30px rgba(0,0,0,0.26);',
-      '  overflow: hidden;',
+      '  overflow-x: hidden;',
+      '  overflow-y: auto;',
+      '  -webkit-overflow-scrolling: touch;',
+      '  max-height: calc(100vh - 150px);',
       '  font-family: system-ui, -apple-system, sans-serif;',
       '  display: none;',
       '}',
