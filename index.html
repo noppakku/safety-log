@@ -2416,7 +2416,7 @@ input::placeholder, textarea::placeholder { color: var(--ink-subtle); }
     margin: 0 !important;
     padding: 0 !important;
   }
-  .unofficial-origin-banner, .inapp-browser-banner, .sw-update-banner, .save-error-banner, .not-today-banner, .app-toast, .past-config-notice, .migration-guide-box, .backup-remind-box, .pwa-install-box, .json-drop-overlay, .easy-quickstart-box, .pdf-save-guide, .guide-banner-box, .app-footer-guide, .app-header, .app-main, .easy-main, .today-summary-aside, .easy-tab-bar, .easy-progress-wrap, .app-footer, .modal-backdrop, .batch-sig-overlay, .mobile-bottom-bar, .step-missing-bar, .settings-return-bar { display: none !important; }
+  .unofficial-origin-banner, .inapp-browser-banner, .samsung-chrome-banner, .sw-update-banner, .save-error-banner, .not-today-banner, .app-toast, .past-config-notice, .migration-guide-box, .backup-remind-box, .pwa-install-box, .json-drop-overlay, .easy-quickstart-box, .pdf-save-guide, .phone-output-hint, .phone-posting-pc-note, .phone-pdf-stage, #phonePdfOffscreenStage, .guide-banner-box, .app-footer-guide, .app-header, .app-main, .easy-main, .today-summary-aside, .easy-tab-bar, .easy-progress-wrap, .app-footer, .modal-backdrop, .batch-sig-overlay, .mobile-bottom-bar, .step-missing-bar, .settings-return-bar { display: none !important; }
   #print-root { display: block !important; }
   #print-root .doc-sheet {
     width: 100% !important;
@@ -5343,6 +5343,10 @@ html:is([data-theme="dark"],[data-theme="neonmag"]) .archive-badge-cur,
 html:is([data-theme="dark"],[data-theme="neonmag"]) .changelog-latest-badge { background: #ffffff; color: #0a0a0a !important; }
 html:is([data-theme="dark"],[data-theme="neonmag"]) #btnEasyPrintPdf.is-ready,
 html:is([data-theme="dark"],[data-theme="neonmag"]) #btnPrintAll.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnEasyGetFiles.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnDetailGetFiles.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnEasyPreviewGetFiles.is-ready,
+html:is([data-theme="dark"],[data-theme="neonmag"]) #btnConfirmExportJson.btn-backup-primary,
 html:is([data-theme="dark"],[data-theme="neonmag"]) .btn-primary.is-ready,
 html:is([data-theme="dark"],[data-theme="neonmag"]) .mobile-bottom-next.is-done,
 html:is([data-theme="dark"],[data-theme="neonmag"]) .seg-btn.active-bad,
@@ -6146,16 +6150,22 @@ html[data-theme="console2001"] .mobile-bottom-bar {
   white-space: nowrap;
 }
 
-/* T9: 모두 채웠을 때 [PDF·인쇄] 초록 강조 */
+/* T9: 모두 채웠을 때 [PDF·인쇄] / [파일로 받기] 초록 강조 */
 #btnEasyPrintPdf.is-ready,
-#btnPrintAll.is-ready {
+#btnPrintAll.is-ready,
+#btnEasyGetFiles.is-ready,
+#btnDetailGetFiles.is-ready,
+#btnEasyPreviewGetFiles.is-ready {
   background: var(--success) !important;
   border-color: var(--success) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
 }
 #btnEasyPrintPdf.is-ready:hover,
-#btnPrintAll.is-ready:hover {
+#btnPrintAll.is-ready:hover,
+#btnEasyGetFiles.is-ready:hover,
+#btnDetailGetFiles.is-ready:hover,
+#btnEasyPreviewGetFiles.is-ready:hover {
   filter: brightness(0.95);
 }
 
@@ -8380,11 +8390,337 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
   border-color: #3cffd0 !important;
   color: #ffffff !important;
 }
+
+/* === 90차 2단계: 폰 출력 개편 · 백업 창 정리 · 삼성 인터넷 크롬 안내 · 폰 모달 스크롤 === */
+html:not(.is-phone) .phone-only,
+html:not(.is-phone) .phone-only-inline {
+  display: none !important;
+}
+html.is-phone .pc-only-inline {
+  display: none !important;
+}
+html.is-phone #btnEasyPrintPdf,
+html.is-phone #btnEasyDownloadXlsx,
+html.is-phone #btnEasyDownloadHwpx,
+html.is-phone #easyPdfSaveGuide,
+html.is-phone #btnPrintAll,
+html.is-phone #btnPrintPlan,
+html.is-phone #btnPrintDaily,
+html.is-phone #btnDownloadXlsx,
+html.is-phone #btnDownloadHwpx,
+html.is-phone #detailPdfSaveGuide,
+html.is-phone #xlsxFileNameHint,
+html.is-phone #btnEasyPreviewPrint,
+html.is-phone #btnEasyPreviewXlsx,
+html.is-phone #btnEasyPreviewHwpx,
+html.is-phone #easyPostingStrip,
+html.is-phone #detailPostingStrip,
+html.is-phone #postingModal .posting-item-action,
+html.is-phone #postingModal .posting-item-strip-hint {
+  display: none !important;
+}
+html.is-phone .easy-output-actions {
+  grid-template-columns: 1fr;
+}
+html.is-phone #detailOutputControls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html.is-phone #detailPhoneTopActions {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html.is-phone #detailOutputRow2 {
+  order: 2;
+  margin: 0;
+}
+html.is-phone #detailOutputRow2 #btnDetailSendToPc {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  justify-content: center;
+}
+html.is-phone #detailOutputRow1 {
+  order: 3;
+  margin-bottom: 0 !important;
+  gap: 8px;
+}
+html.is-phone #detailOutputRow1 .btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+}
+html.is-phone .easy-preview-footer #btnEasyPreviewGetFiles {
+  flex: 2 1 auto;
+  justify-content: center;
+  min-height: 46px;
+  font-size: 16px;
+}
+html.is-phone .easy-preview-footer #btnEasyPreviewDone {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 46px;
+}
+.phone-output-hint {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f6f8fc;
+  border: 1px solid #dbe3f0;
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.phone-posting-pc-note {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.phone-posting-pc-note[hidden] {
+  display: none !important;
+}
+.btn-backup-primary {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+.btn-backup-primary:hover {
+  filter: brightness(0.95);
+}
+.samsung-chrome-banner {
+  background: #fff7e6;
+  color: #5c3d00;
+  border-bottom: 2px solid #f0d08a;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.samsung-chrome-banner[hidden] {
+  display: none !important;
+}
+.samsung-chrome-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+.samsung-chrome-msg {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-weight: 600;
+}
+.samsung-chrome-open-btn {
+  background: var(--success) !important;
+  border-color: var(--success) !important;
+  color: #ffffff !important;
+  text-decoration: none;
+}
+.pwa-install-sub-note {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #166534;
+}
+.phone-output-modal-box {
+  max-width: 440px;
+  max-height: 90vh;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.phone-choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phone-choice-btn {
+  width: 100%;
+  min-height: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.phone-choice-btn.is-pdf-main {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+}
+.phone-choice-btn.is-pdf-main:hover {
+  filter: brightness(0.95);
+}
+.phone-choice-sub {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.92;
+}
+.phone-choice-close-btn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.phone-choice-busy {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+.phone-choice-busy[hidden] {
+  display: none !important;
+}
+.phone-saved-filename {
+  background: #eef6f1;
+  border: 1px solid #cfe9d8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: #0f3d21;
+  word-break: break-all;
+  margin: 4px 0 12px;
+}
+.phone-guide-heading {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.phone-guide-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.phone-guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.phone-guide-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  flex: 0 0 22px;
+  margin-top: 1px;
+}
+.phone-guide-backup-desc {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.phone-btn-kakao {
+  width: 100%;
+  min-height: 48px;
+  background: #fee500 !important;
+  border-color: #e6cf00 !important;
+  color: #111111 !important;
+  font-size: 16px;
+  font-weight: 700;
+  justify-content: center;
+  text-decoration: none;
+}
+.phone-btn-kakao:hover {
+  filter: brightness(0.96);
+}
+.phone-btn-kakao[hidden] {
+  display: none !important;
+}
+.phone-pdf-stage .doc-sheet {
+  width: 100% !important;
+  min-height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.phone-pdf-stage .wp-sheet {
+  padding: 2mm 4mm 0 !important;
+}
+html.is-phone .modal-backdrop {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+html.is-phone .modal-box {
+  max-height: 90vh;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+html.is-phone .modal-box.easy-preview-modal-box,
+html.is-phone .modal-box.changelog-modal-box {
+  max-height: 90vh;
+  max-height: calc(100dvh - 24px);
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .phone-output-hint,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .phone-posting-pc-note,
+html:is([data-theme="dark"],[data-theme="neonmag"]) .phone-choice-busy {
+  background: #1c1e24 !important;
+  border-color: #343844 !important;
+  color: #f2f3f5 !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .phone-saved-filename {
+  background: #16281e !important;
+  border-color: #29523b !important;
+  color: #dcfce7 !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .phone-choice-btn.is-pdf-main {
+  color: #0a0a0a !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .samsung-chrome-banner {
+  background: #2b2312 !important;
+  border-bottom-color: #6b5320 !important;
+  color: #fef3c7 !important;
+}
+html:is([data-theme="dark"],[data-theme="neonmag"]) .pwa-install-sub-note {
+  color: #bbf7d0 !important;
+}
 </style>
 </head>
 <body class="mode-easy">
 
 <div id="inAppBrowserBanner" class="inapp-browser-banner" role="alert" hidden></div>
+<div id="samsungChromeBanner" class="samsung-chrome-banner no-print" role="region" aria-label="크롬 브라우저 안내" hidden></div>
 <div id="swUpdateBanner" class="sw-update-banner" role="status" hidden>
   <div class="sw-update-banner-inner">
     <span id="swUpdateBannerMsg"><span class="sw-update-title">🔔 새 버전이 나왔습니다!</span><span class="sw-update-sub">버튼을 누르면 새 화면으로 바뀝니다. 쓰던 내용은 그대로 남습니다.</span></span>
@@ -8736,6 +9072,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
         <button type="button" class="btn btn-primary easy-btn-xl" id="btnEasyPrintPdf">PDF·인쇄</button>
         <button type="button" class="btn easy-btn-xl" id="btnEasyDownloadXlsx">엑셀 받기</button>
         <button type="button" class="btn easy-btn-xl" id="btnEasyDownloadHwpx">한글 받기</button>
+        <button type="button" class="btn btn-primary easy-btn-xl phone-only" id="btnEasyGetFiles">📥 파일로 받기</button>
       </div>
       <div class="easy-pc-transfer-row" style="margin-top:10px;">
         <button type="button" class="btn easy-btn-lg" id="btnEasySendToPc" style="width:100%;">PC로 보내기</button>
@@ -8747,6 +9084,8 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
           <button type="button" class="btn btn-sm" id="btnEasyPostingStripMsds" data-posting-strip-print="msds" hidden>MSDS 관리요령 인쇄</button>
         </div>
       </div>
+      <div class="phone-posting-pc-note phone-only no-print" id="easyPostingPhoneNote" hidden>게시물 인쇄는 PC에서 해 주세요.</div>
+      <div class="phone-output-hint phone-only no-print" id="easyPhoneOutputHint">폰에서는 <strong>PDF·엑셀·한글 파일</strong>로 받아 카톡으로 보냅니다.</div>
       <div class="pdf-save-guide" id="easyPdfSaveGuide">
         <div class="pdf-save-guide-title">PDF로 저장하는 법</div>
         <ul class="pdf-save-guide-list">
@@ -9221,21 +9560,27 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <div id="legacyConfigNotice" class="past-config-notice" style="display:none;"></div>
       <div id="validationBox"></div>
 
-      <div class="card">
-        <h2 class="card-title">PDF 인쇄 · 엑셀 · 한글 파일 저장</h2>
-        <p class="card-desc" id="printOrderDesc">출력 순서: <strong>작업계획서 → 교육일지(공종별) → 일일안전점검표 → TBM일지 → 사진대지 → 참석자 명단</strong>. PDF는 인쇄 창에서 'PDF로 저장', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</p>
-        <div class="btn-row" style="margin-bottom:10px;">
-          <button type="button" class="btn btn-primary" id="btnPrintAll">전체 PDF·인쇄 (전체 순서대로)</button>
-          <button type="button" class="btn" id="btnPrintPlan">작업계획서만 인쇄</button>
-          <button type="button" class="btn" id="btnPrintDaily">작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)</button>
-          <button type="button" class="btn" id="btnPreviewFillAllEmpty">빈 칸 모두 자동 채우기</button>
-          <button type="button" class="btn" data-start-batch-sign="1">연속 서명 시작</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="btnDownloadXlsx">엑셀 받기 (.xlsx)</button>
-          <button type="button" class="btn btn-primary" id="btnDownloadHwpx">한글 받기 (.hwpx)</button>
-          <button type="button" class="btn" id="btnDetailSendToPc">PC로 보내기</button>
-          <span id="xlsxFileNameHint" style="font-size:13px; color:var(--ink-muted);"></span>
+      <div class="card" id="detailOutputCard">
+        <h2 class="card-title" id="detailOutputCardTitle"><span class="pc-only-inline">PDF 인쇄 · 엑셀 · 한글 파일 저장</span><span class="phone-only-inline">서류 받기 (PDF · 엑셀 · 한글)</span></h2>
+        <p class="card-desc" id="printOrderDesc">출력 순서: <strong>작업계획서 → 교육일지(공종별) → 일일안전점검표 → TBM일지 → 사진대지 → 참석자 명단</strong>.<span class="pc-only-inline"> PDF는 인쇄 창에서 'PDF로 저장', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</span></p>
+        <div id="detailOutputControls">
+          <div class="phone-only" id="detailPhoneTopActions">
+            <button type="button" class="btn easy-btn-lg" id="btnDetailOpenPreview" style="width:100%;">서류 미리 보기</button>
+            <button type="button" class="btn btn-primary easy-btn-xl" id="btnDetailGetFiles" style="width:100%;">📥 파일로 받기</button>
+          </div>
+          <div class="btn-row" id="detailOutputRow1" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-primary" id="btnPrintAll">전체 PDF·인쇄 (전체 순서대로)</button>
+            <button type="button" class="btn" id="btnPrintPlan">작업계획서만 인쇄</button>
+            <button type="button" class="btn" id="btnPrintDaily">작업계획서 제외 인쇄 (교육·점검·TBM·사진·명단)</button>
+            <button type="button" class="btn" id="btnPreviewFillAllEmpty">빈 칸 모두 자동 채우기</button>
+            <button type="button" class="btn" data-start-batch-sign="1">연속 서명 시작</button>
+          </div>
+          <div class="btn-row" id="detailOutputRow2">
+            <button type="button" class="btn btn-primary" id="btnDownloadXlsx">엑셀 받기 (.xlsx)</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadHwpx">한글 받기 (.hwpx)</button>
+            <button type="button" class="btn" id="btnDetailSendToPc">PC로 보내기</button>
+            <span id="xlsxFileNameHint" style="font-size:13px; color:var(--ink-muted);"></span>
+          </div>
         </div>
         <div class="posting-new-strip no-print" id="detailPostingStrip" role="status" hidden>
           <div class="posting-new-strip-text" id="detailPostingStripText"></div>
@@ -9244,6 +9589,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
             <button type="button" class="btn btn-sm" id="btnDetailPostingStripMsds" data-posting-strip-print="msds" hidden>MSDS 관리요령 인쇄</button>
           </div>
         </div>
+        <div class="phone-posting-pc-note phone-only no-print" id="detailPostingPhoneNote" hidden>게시물 인쇄는 PC에서 해 주세요.</div>
         <div class="pdf-save-guide" id="detailPdfSaveGuide">
           <div class="pdf-save-guide-title">PDF로 저장하는 법</div>
           <ul class="pdf-save-guide-list">
@@ -9254,7 +9600,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="detailPreviewCard">
         <h2 class="card-title">
           <span>출력 미리보기 (A4 세로 기준)</span>
           <div class="preview-toolbar" style="margin-bottom:0;">
@@ -9718,10 +10064,9 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       </label>
       <div id="exportSizeHint" class="notice" style="margin-bottom:10px;font-size:13.5px;"></div>
       <div class="transfer-actions-row">
-        <button type="button" class="btn btn-primary" id="btnShareBackup">카톡·메일 등으로 보내기</button>
-        <button type="button" class="btn" id="btnConfirmExportJson">내 기기에 백업 파일 저장</button>
+        <button type="button" class="btn btn-primary btn-backup-primary" id="btnConfirmExportJson">📥 백업 파일 저장</button>
       </div>
-      <p class="transfer-drop-hint" style="margin-top:6px;">폰에서는 공유 창에서 <strong>카카오톡·메일 앱</strong>을 고르고, PC에서는 자동 저장된 파일을 카카오톡이나 내 메일에 첨부해 보내세요.</p>
+      <p class="transfer-drop-hint" style="margin-top:6px;">저장한 파일을 카톡 <strong>＋ → 파일</strong>로 '나와의 채팅'에 보내고, PC 카톡에서 받아 [받은 파일 열기] 하세요.</p>
       <details class="transfer-email-details" id="exportEmailDetails">
         <summary id="exportEmailSummary">내 메일로 보내기 (PC · 보조 기능)</summary>
         <div class="transfer-email-body">
@@ -9795,6 +10140,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <button type="button" class="btn btn-primary" id="btnEasyPreviewPrint">PDF·인쇄</button>
       <button type="button" class="btn" id="btnEasyPreviewXlsx">엑셀 받기</button>
       <button type="button" class="btn" id="btnEasyPreviewHwpx">한글 받기</button>
+      <button type="button" class="btn btn-primary phone-only" id="btnEasyPreviewGetFiles">📥 파일로 받기</button>
       <button type="button" class="btn" id="btnEasyPreviewDone">닫기</button>
     </div>
   </div>
@@ -10060,6 +10406,7 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
       <button type="button" class="btn btn-sm" id="btnClosePostingModal">닫기</button>
     </div>
     <p class="posting-lead" id="postingLeadDesc">현장 게시판에 붙이는 서류입니다. 인쇄해서 근로자가 잘 보이는 곳에 붙여 주세요.</p>
+    <div class="notice phone-only no-print" id="postingModalPhoneNote" style="margin:0 0 12px;font-size:14px;">게시물 인쇄는 PC에서 해 주세요.</div>
 
     <div class="posting-period-box" id="postingPeriodBox">
       <div class="posting-period-head">
@@ -10226,12 +10573,64 @@ html[data-theme="neonmag"] .roster-scope-btn.is-active {
   </div>
 </div>
 
+<!-- 폰 파일 받기 선택 창 (90차 2단계) -->
+<div class="modal-backdrop modal-top" id="phoneFileChoiceModal" role="dialog" aria-modal="true" aria-labelledby="phoneFileChoiceTitle">
+  <div class="modal-box phone-output-modal-box">
+    <div class="modal-head">
+      <h3 id="phoneFileChoiceTitle">어떤 파일로 받을까요?</h3>
+      <button type="button" class="btn btn-sm" id="btnClosePhoneFileChoiceTop">닫기</button>
+    </div>
+    <div class="phone-choice-stack">
+      <button type="button" class="btn phone-choice-btn is-pdf-main" id="btnPhoneChoicePdf">
+        <span>PDF</span><span class="phone-choice-sub" id="phoneChoicePdfSub">· 폰에 저장</span>
+      </button>
+      <button type="button" class="btn phone-choice-btn" id="btnPhoneChoiceXlsx">엑셀 (.xlsx)</button>
+      <button type="button" class="btn phone-choice-btn" id="btnPhoneChoiceHwpx">한글 (.hwpx)</button>
+      <button type="button" class="btn phone-choice-btn phone-choice-close-btn" id="btnPhoneChoiceClose">닫기</button>
+    </div>
+    <div class="phone-choice-busy" id="phoneChoiceBusyMsg" hidden>PDF를 만들고 있습니다...</div>
+  </div>
+</div>
+
+<!-- 폰 PDF 준비 완료 창 (크롬 사용자 탭 만료 시 · 90차 2단계) -->
+<div class="modal-backdrop modal-top" id="phonePdfReadyModal" role="dialog" aria-modal="true" aria-labelledby="phonePdfReadyTitle">
+  <div class="modal-box phone-output-modal-box">
+    <div class="modal-head">
+      <h3 id="phonePdfReadyTitle">PDF를 만들었습니다</h3>
+      <button type="button" class="btn btn-sm" id="btnClosePhonePdfReadyTop">닫기</button>
+    </div>
+    <div class="phone-saved-filename" id="phonePdfReadyFilename"></div>
+    <div class="phone-choice-stack">
+      <button type="button" class="btn phone-choice-btn is-pdf-main" id="btnPhonePdfReadyShare">카톡으로 보내기</button>
+      <button type="button" class="btn phone-choice-btn" id="btnPhonePdfReadySave">폰에 저장</button>
+      <button type="button" class="btn phone-choice-btn phone-choice-close-btn" id="btnPhonePdfReadyClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 파일 저장 뒤 안내 창 (폰 서류 저장 · 폰/PC 백업 저장 공용 · 90차 2단계) -->
+<div class="modal-backdrop modal-top" id="phoneSavedGuideModal" role="dialog" aria-modal="true" aria-labelledby="phoneSavedGuideTitle">
+  <div class="modal-box phone-output-modal-box">
+    <div class="modal-head">
+      <h3 id="phoneSavedGuideTitle">✅ 폰에 저장했습니다</h3>
+      <button type="button" class="btn btn-sm" id="btnClosePhoneSavedGuideTop">닫기</button>
+    </div>
+    <div class="notice notice-warn" id="phoneSavedGuideReason" style="margin:0 0 10px;font-size:13.5px;" hidden></div>
+    <div class="phone-saved-filename" id="phoneSavedGuideFilename"></div>
+    <div id="phoneSavedGuideBody"></div>
+    <div class="phone-choice-stack">
+      <a class="btn phone-btn-kakao" id="btnPhoneOpenKakao" href="kakaotalk://launch" hidden>카카오톡 열기</a>
+      <button type="button" class="btn phone-choice-btn" id="btnClosePhoneSavedGuide">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function() {
 'use strict';
 
 // 앱 버전 정보 (버전·날짜·제작자·정품 주소·업데이트 내역 변경 시 이 상수만 수정)
-var APP_VERSION = 'v1.17';
+var APP_VERSION = 'v1.18';
 var APP_RELEASE_DATE = '2026-12-12';
 var APP_AUTHOR = 'NOPPAKKU';
 var APP_OFFICIAL_URL = 'https://noppakku.github.io/safety-log/';
@@ -10671,6 +11070,15 @@ window.__getErrorLog = function() {
 };
 var APP_CHANGELOG = [
   {
+    version: 'v1.18',
+    date: '2026-12-12',
+    items: [
+      '휴대폰·태블릿에서는 인쇄 대신 [📥 파일로 받기]로 PDF·엑셀·한글 파일을 받습니다.',
+      '크롬에서는 PDF를 만들어 카카오톡으로 바로 보낼 수 있습니다. 삼성 인터넷 등에서는 폰에 저장한 뒤 카톡 ＋ → 파일로 보내는 방법을 안내합니다.',
+      '[PC로 보내기]는 백업 파일을 저장한 뒤 카톡으로 보내는 방법을 안내하도록 바꿨습니다.'
+    ]
+  },
+  {
     version: 'v1.17',
     date: '2026-12-12',
     items: [
@@ -10769,14 +11177,6 @@ var APP_CHANGELOG = [
     items: [
       '날짜를 바꾸거나 백업을 불러올 때 자료가 지워지지 않게 확인 창을 넣었습니다.',
       '정품 주소가 아닌 곳에서 열면 노란 경고 띠로 알려 줍니다.'
-    ]
-  },
-  {
-    version: 'v1.0',
-    date: '2026-12-10',
-    items: [
-      '매일 안전서류 6종을 PDF·엑셀로 만드는 첫 판입니다.',
-      '쉬운 모드·상세 모드, 공종별 안전 문구 자동 채움, 손서명·도장·날짜별 보관함을 담았습니다.'
     ]
   }
 ];
@@ -15911,6 +16311,9 @@ function updateArchiveCountBadge() {
     if (badge) badge.textContent = String(list.length);
     if (list.length > 0 && typeof renderMigrationGuide === 'function') {
       renderMigrationGuide({ archiveCount: list.length });
+    }
+    if (typeof renderSamsungChromeHintBanner === 'function') {
+      renderSamsungChromeHintBanner({ archiveCount: list.length });
     }
     return list;
   }).catch(function(err) {
@@ -26599,7 +27002,7 @@ function renderPreviewAndValidation() {
   var valBox = document.getElementById('validationBox');
   var issues = getMissingItems();
   if (issues.length === 0) {
-    valBox.innerHTML = '<div class="notice notice-success"><strong>확인 완료:</strong> 필수 항목이 모두 입력되었습니다. 바로 PDF 인쇄나 엑셀·한글 저장을 진행할 수 있습니다.</div>';
+    valBox.innerHTML = '<div class="notice notice-success"><strong>확인 완료:</strong> 필수 항목이 모두 입력되었습니다. 바로 <span class="pc-only-inline">PDF 인쇄나 엑셀·한글 저장을</span><span class="phone-only-inline">PDF·엑셀·한글 파일 받기를</span> 진행할 수 있습니다.</div>';
   } else {
     var stepJumpNames = { 1: '⚙ 현장·서명 설정', 2: '① 작업', 3: '② 현장 기록', 4: '③ 점검·받기' };
     valBox.innerHTML = '<div class="notice notice-warn"><strong>출력 전 확인하세요 (빠진 항목이 있어도 출력은 가능합니다):</strong><ul>' +
@@ -26619,16 +27022,16 @@ function renderPreviewAndValidation() {
     var msdsOrderSeg = pc.hasMsds ? (' → MSDS 교육일지(' + pc.msds + '장)') : '';
     if (pc.hasEdu) {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 교육일지(공종별 ' + pc.edu + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장) → 교육일지(공종별 ' + pc.edu + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장).<span class="pc-only-inline"> PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</span>';
     } else if (pc.hasMsds) {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장).<span class="pc-only-inline"> PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</span>';
     } else if (pc.hasRoster) {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지 제외, TBM 참석자 명단 포함). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장) → 참석자 명단(' + pc.roster + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지 제외, TBM 참석자 명단 포함).<span class="pc-only-inline"> PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</span>';
     } else {
       orderDescEl.innerHTML =
-        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지·참석자 명단 제외). PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.';
+        '출력 순서: <strong>작업계획서(' + pc.plan + '장)' + msdsOrderSeg + ' → 일일안전점검표(' + pc.check + '장) → TBM일지(' + pc.tbm + '장) → 사진대지(' + pc.photo + '장)</strong> (총 ' + pc.total + '장 · 오늘 공정별 교육 없음: 교육일지·참석자 명단 제외).<span class="pc-only-inline"> PDF는 인쇄 창에서 \'PDF로 저장\', 용지 A4 세로, 배경 그래픽 켜기를 권장합니다.</span>';
     }
   }
   var dailyBtn = document.getElementById('btnPrintDaily');
@@ -30608,9 +31011,9 @@ function downloadHwpx() {
     document.body.appendChild(a);
     a.click();
     setTimeout(function() {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 500);
+      if (a.parentNode) a.parentNode.removeChild(a);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 60000);
     showAppToast('한글 파일을 저장했습니다. 파일 이름: ' + filename);
   };
   var runDownload = function() {
@@ -30645,9 +31048,9 @@ function downloadXlsx() {
     document.body.appendChild(a);
     a.click();
     setTimeout(function() {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 500);
+      if (a.parentNode) a.parentNode.removeChild(a);
+      try { URL.revokeObjectURL(url); } catch (e) {}
+    }, 60000);
     showAppToast('엑셀 파일을 저장했습니다. 파일 이름: ' + filename);
   };
   var runDownload = function() {
@@ -30952,8 +31355,8 @@ function downloadBackupBlob(jsonStr, filename) {
   a.click();
   setTimeout(function() {
     if (a.parentNode) a.parentNode.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, 500);
+    try { URL.revokeObjectURL(url); } catch (e) {}
+  }, 60000);
   return blob;
 }
 
@@ -31033,10 +31436,10 @@ function shareOrDownloadBackup(options) {
 
     var buildFallbackReason = function() {
       if (isSandboxedStorageBlocked()) {
-        return '지금 열린 화면은 저장·공유가 막힌 미리보기 창이어서 공유 창을 열 수 없습니다. 백업 파일은 기기에 내려받았습니다.\n\n※ 크롬·삼성 인터넷에서 정품 주소(' + APP_OFFICIAL_URL + ')로 직접 열어 쓰시면 카톡·메일 공유 창이 바로 열립니다.';
+        return '지금 열린 화면은 저장이 제한된 미리보기 창이어서 백업 파일을 기기에 내려받았습니다.\n\n※ 크롬·삼성 인터넷에서 정품 주소(' + APP_OFFICIAL_URL + ')로 직접 열어 사용해 주세요.';
       }
       if (typeof window !== 'undefined' && typeof window.isSecureContext === 'boolean' && !window.isSecureContext) {
-        return '보안 주소(https://)가 아닌 화면에서는 바로 공유 기능이 제한되어 백업 파일을 기기에 내려받았습니다.\n\n※ 정품 주소(' + APP_OFFICIAL_URL + ')에서 열면 카톡·메일 공유 창이 바로 열립니다.';
+        return '보안 주소(https://)가 아닌 화면에서는 백업 파일을 기기에 내려받았습니다.\n\n※ 정품 주소(' + APP_OFFICIAL_URL + ')에서 열어 사용해 주세요.';
       }
       return candidates.length > 0
         ? '공유 창을 열 수 없어 백업 파일을 기기에 내려받았습니다.'
@@ -34063,6 +34466,12 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (document.getElementById('appDialogModal').classList.contains('open')) {
         closeAppDialog(appDialogDismissValue);
+      } else if (document.getElementById('phoneSavedGuideModal') && document.getElementById('phoneSavedGuideModal').classList.contains('open')) {
+        closePhoneSavedGuideModal();
+      } else if (document.getElementById('phonePdfReadyModal') && document.getElementById('phonePdfReadyModal').classList.contains('open')) {
+        closePhonePdfReadyModal();
+      } else if (document.getElementById('phoneFileChoiceModal') && document.getElementById('phoneFileChoiceModal').classList.contains('open')) {
+        closePhoneFileChoiceModal();
       } else if (document.getElementById('changelogModal').classList.contains('open')) {
         closeChangelogModal();
       } else if (document.getElementById('dateChangeModal').classList.contains('open')) {
@@ -34172,18 +34581,16 @@ function bindEvents() {
   var chkExclPhotos = document.getElementById('chkExportExcludePhotos');
   if (chkExclPhotos) chkExclPhotos.addEventListener('change', updateExportJsonSizeHint);
   document.getElementById('chkExportIncludeArchive').addEventListener('change', updateExportJsonSizeHint);
-  var shareBackupBtn = document.getElementById('btnShareBackup');
-  if (shareBackupBtn) {
-    shareBackupBtn.addEventListener('click', function() {
-      var opts = getSelectedExportOptions();
-      closeExportJsonModal();
-      shareOrDownloadBackup(opts);
-    });
-  }
   document.getElementById('btnConfirmExportJson').addEventListener('click', function() {
     var opts = getSelectedExportOptions();
     closeExportJsonModal();
-    exportJsonBackup(opts);
+    exportJsonBackup(opts).then(function(payload) {
+      var fname = (payload && payload._lastFilename) ? payload._lastFilename : makeBackupFilename(opts);
+      openPhoneSavedGuideModal({
+        mode: 'backup',
+        filename: fname
+      });
+    });
   });
   var myEmailInp = document.getElementById('inputMyBackupEmail');
   if (myEmailInp) {
@@ -36938,7 +37345,7 @@ function computeMobileBottomBarModel(chk) {
     next.isDone = true;
     next.onClick = function() {
       if (isEasy) jumpEasyTarget(4, '#easyOutputCardTitle');
-      else jumpDetailTarget(4, '#btnPrintAll', 'output');
+      else jumpDetailTarget(4, isPhoneLikeDevice() ? '#btnDetailGetFiles' : '#btnPrintAll', 'output');
     };
   } else {
     if (cur === 2) {
@@ -36955,7 +37362,7 @@ function computeMobileBottomBarModel(chk) {
       next.isDone = true;
       next.onClick = function() {
         if (isEasy) jumpEasyTarget(4, '#easyOutputCardTitle');
-        else jumpDetailTarget(4, '#btnPrintAll', 'output');
+        else jumpDetailTarget(4, isPhoneLikeDevice() ? '#btnDetailGetFiles' : '#btnPrintAll', 'output');
       };
     }
   }
@@ -37206,7 +37613,7 @@ function renderPreOutputChecklists(chk) {
     el.innerHTML = innerHtml;
   });
 
-  // T9: 모두 채우면 [PDF·인쇄] 초록 ✓ 강조 (두 모드 공통)
+  // T9: 모두 채우면 [PDF·인쇄] / [파일로 받기] 초록 ✓ 강조 (두 모드 공통)
   var easyPdfBtn = document.getElementById('btnEasyPrintPdf');
   if (easyPdfBtn) {
     easyPdfBtn.classList.toggle('is-ready', allReady);
@@ -37217,6 +37624,12 @@ function renderPreOutputChecklists(chk) {
     detailPdfBtn.classList.toggle('is-ready', allReady);
     detailPdfBtn.textContent = allReady ? '전체 PDF·인쇄 ✓ (전체 순서대로)' : '전체 PDF·인쇄 (전체 순서대로)';
   }
+  ['btnEasyGetFiles', 'btnDetailGetFiles', 'btnEasyPreviewGetFiles'].forEach(function(gid) {
+    var gBtn = document.getElementById(gid);
+    if (!gBtn) return;
+    gBtn.classList.toggle('is-ready', allReady);
+    gBtn.textContent = allReady ? '📥 파일로 받기 ✓' : '📥 파일로 받기';
+  });
 }
 
 function syncRound2NavigationUI() {
@@ -42052,7 +42465,10 @@ function renderPwaInstallUi(uaStr, loc) {
       return;
     }
     el.innerHTML =
-      '<div class="pwa-install-text"><strong>홈 화면에 앱으로 추가</strong>하면 인터넷이 없어도 바로 열 수 있고, 저장 자료가 지워지는 것을 막는 데 도움이 됩니다.</div>' +
+      '<div class="pwa-install-text">' +
+        '<strong>홈 화면에 앱으로 추가</strong>하면 인터넷이 없어도 바로 열 수 있고, 저장 자료가 지워지는 것을 막는 데 도움이 됩니다.' +
+        '<div class="pwa-install-sub-note">한 곳(같은 브라우저·같은 아이콘)에서만 쓰세요. 다른 브라우저에서는 일지가 따로 보입니다.</div>' +
+      '</div>' +
       '<button type="button" class="btn btn-sm btn-primary" data-pwa-install-btn="1">홈 화면에 추가</button>';
     el.hidden = false;
   });
@@ -45078,8 +45494,8 @@ function applyPostingStripUi(info) {
     summaryText = '📌 새로 생긴 항목이 있습니다' + parenText + ' — 게시판용:';
   }
   var pairs = [
-    { strip: 'easyPostingStrip', text: 'easyPostingStripText', risk: 'btnEasyPostingStripRisk', msds: 'btnEasyPostingStripMsds' },
-    { strip: 'detailPostingStrip', text: 'detailPostingStripText', risk: 'btnDetailPostingStripRisk', msds: 'btnDetailPostingStripMsds' }
+    { strip: 'easyPostingStrip', text: 'easyPostingStripText', risk: 'btnEasyPostingStripRisk', msds: 'btnEasyPostingStripMsds', phoneNote: 'easyPostingPhoneNote' },
+    { strip: 'detailPostingStrip', text: 'detailPostingStripText', risk: 'btnDetailPostingStripRisk', msds: 'btnDetailPostingStripMsds', phoneNote: 'detailPostingPhoneNote' }
   ];
   for (var i = 0; i < pairs.length; i++) {
     var p = pairs[i];
@@ -45087,10 +45503,12 @@ function applyPostingStripUi(info) {
     var textEl = document.getElementById(p.text);
     var riskBtn = document.getElementById(p.risk);
     var msdsBtn = document.getElementById(p.msds);
+    var phoneNoteEl = document.getElementById(p.phoneNote);
     if (textEl) textEl.textContent = summaryText;
     if (riskBtn) riskBtn.hidden = !(show && info.hasNewRisk);
     if (msdsBtn) msdsBtn.hidden = !(show && info.hasNewMsds);
     if (stripEl) stripEl.hidden = !show;
+    if (phoneNoteEl) phoneNoteEl.hidden = !show;
   }
 }
 
@@ -45302,7 +45720,1263 @@ function bindPostingEvents() {
   }
 }
 
+// ===== 90차 2단계: 폰 판별 · 앱 안 PDF 생성 · 파일 받기 흐름 · 삼성 인터넷 크롬 안내 =====
+var STORAGE_KEY_CHROME_HINT_DISMISSED = 'safetyLogChromeHintDismissed_v1';
+var PHONE_PDF_A4_W_MM = 210;
+var PHONE_PDF_A4_H_MM = 297;
+var PHONE_PDF_MARGIN_Y_MM = 8;
+var PHONE_PDF_MARGIN_X_MM = 9;
+var PHONE_PDF_CONTENT_W_MM = PHONE_PDF_A4_W_MM - PHONE_PDF_MARGIN_X_MM * 2;
+var PHONE_PDF_CONTENT_H_MM = PHONE_PDF_A4_H_MM - PHONE_PDF_MARGIN_Y_MM * 2;
+var PHONE_PDF_CANVAS_W = 2480;
+var PHONE_PDF_CANVAS_H = 3508;
+var PHONE_PDF_MARGIN_X_PX = Math.round(PHONE_PDF_CANVAS_W * PHONE_PDF_MARGIN_X_MM / PHONE_PDF_A4_W_MM);
+var PHONE_PDF_MARGIN_Y_PX = Math.round(PHONE_PDF_CANVAS_H * PHONE_PDF_MARGIN_Y_MM / PHONE_PDF_A4_H_MM);
+var PHONE_PDF_CONTENT_W_PX = PHONE_PDF_CANVAS_W - PHONE_PDF_MARGIN_X_PX * 2;
+var PHONE_PDF_CONTENT_H_PX = PHONE_PDF_CANVAS_H - PHONE_PDF_MARGIN_Y_PX * 2;
+var PHONE_PDF_W_PT = 595;
+var PHONE_PDF_H_PT = 842;
+var PHONE_PDF_JPEG_QUALITY = 0.92;
+var PHONE_PDF_SLICE_TOLERANCE_PX = 6;
+var PHONE_BLOB_REVOKE_MS = 60000;
+
+var phoneFileChoiceUid = '';
+var phoneFileFlowSeq = 0;
+var phonePdfBuildingUi = false;
+var phoneReadyPdfCtx = null;
+
+function isPhoneLikeDevice(uaOverride) {
+  var nav = (typeof navigator !== 'undefined') ? navigator : null;
+  var hasUaOverride = (typeof uaOverride === 'string');
+  var ua = hasUaOverride
+    ? uaOverride
+    : ((nav && nav.userAgent) ? String(nav.userAgent) : '');
+  if (!hasUaOverride && nav && nav.userAgentData && nav.userAgentData.mobile === true) {
+    return true;
+  }
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(ua)) {
+    return true;
+  }
+  if (hasUaOverride) {
+    return false;
+  }
+  var touchPts = (nav && typeof nav.maxTouchPoints === 'number') ? nav.maxTouchPoints : 0;
+  var plat = (nav && nav.platform) ? String(nav.platform) : '';
+  if ((plat === 'MacIntel' || /Macintosh/i.test(ua)) && touchPts > 1) {
+    return true;
+  }
+  var coarse = false;
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      coarse = !!window.matchMedia('(pointer: coarse)').matches;
+    }
+  } catch (e) {}
+  if (coarse && touchPts > 0) {
+    return true;
+  }
+  return false;
+}
+
+function getPhoneBrowserKind(uaOverride) {
+  var nav = (typeof navigator !== 'undefined') ? navigator : null;
+  var hasUaOverride = (typeof uaOverride === 'string');
+  var ua = hasUaOverride
+    ? uaOverride
+    : ((nav && nav.userAgent) ? String(nav.userAgent) : '');
+  if (/SamsungBrowser/i.test(ua)) {
+    return 'samsung';
+  }
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    return 'ios';
+  }
+  if (!hasUaOverride) {
+    var touchPts = (nav && typeof nav.maxTouchPoints === 'number') ? nav.maxTouchPoints : 0;
+    var plat = (nav && nav.platform) ? String(nav.platform) : '';
+    if ((plat === 'MacIntel' || /Macintosh/i.test(ua)) && touchPts > 1) {
+      return 'ios';
+    }
+  }
+  var inApp = detectInAppBrowser(ua);
+  if (inApp && inApp.isInApp) {
+    return 'other';
+  }
+  if (/Android/i.test(ua) && /Chrome\/[\d.]+/i.test(ua)) {
+    if (/;\s*wv\)|EdgA?\/|Edge\/|OPR\/|Opera|Whale\/|Firefox\/|FxiOS|CriOS|DuckDuckGo|UCBrowser|YaBrowser|MiuiBrowser|HuaweiBrowser|XiaoMi/i.test(ua)) {
+      return 'other';
+    }
+    return 'chrome';
+  }
+  return 'other';
+}
+
+function syncPhoneDeviceClass() {
+  var phone = isPhoneLikeDevice();
+  if (document.documentElement) {
+    document.documentElement.classList.toggle('is-phone', phone);
+  }
+  return phone;
+}
+
+function makePdfFilename() {
+  var base = String(makeXlsxFilename() || '').trim();
+  if (base) {
+    if (/\.xlsx$/i.test(base)) {
+      return base.replace(/\.xlsx$/i, '.pdf');
+    }
+    return base + '.pdf';
+  }
+  var ocfg = getOutputConfig();
+  var rawSite = (ocfg.siteName || '현장').trim().replace(/[\\/:*?"<>|]/g, '_');
+  var ymd = (state.daily.date || getTodayStr()).replace(/-/g, '');
+  return '안전일지_' + rawSite + '_' + ymd + '.pdf';
+}
+
+function savePhoneBlobToDevice(blob, filename) {
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = filename || '안전일지.pdf';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function() {
+    try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e1) {}
+    try { URL.revokeObjectURL(url); } catch (e2) {}
+  }, PHONE_BLOB_REVOKE_MS);
+  return blob;
+}
+
+function phonePdfPad10(n) {
+  var s = String(n);
+  while (s.length < 10) s = '0' + s;
+  return s;
+}
+
+function phonePdfBlobToDataUrl(blob) {
+  return new Promise(function(resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function() {
+      resolve(String(reader.result || ''));
+    };
+    reader.onerror = function() {
+      reject(new Error('Blob을 data 주소로 읽지 못했습니다.'));
+    };
+    reader.readAsDataURL(blob);
+  });
+}
+
+function phonePdfFetchUrlAsDataUrl(url) {
+  if (typeof window.fetch === 'function') {
+    return window.fetch(url).then(function(res) {
+      if (!res || !res.ok) {
+        throw new Error('그림 응답 오류(' + (res ? res.status : 'unknown') + ')');
+      }
+      return res.blob();
+    }).then(phonePdfBlobToDataUrl);
+  }
+  return new Promise(function(resolve, reject) {
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', url, true);
+      xhr.responseType = 'blob';
+      xhr.onload = function() {
+        if (xhr.status === 200 || xhr.status === 0) {
+          phonePdfBlobToDataUrl(xhr.response).then(resolve, reject);
+        } else {
+          reject(new Error('XHR 그림 읽기 실패(' + xhr.status + ')'));
+        }
+      };
+      xhr.onerror = function() {
+        reject(new Error('XHR 그림 읽기 오류'));
+      };
+      xhr.send();
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+function phonePdfWaitSingleImgLoad(imgEl) {
+  return new Promise(function(resolve) {
+    if (!imgEl) {
+      resolve(false);
+      return;
+    }
+    var src = imgEl.getAttribute('src') || '';
+    if (!src) {
+      resolve(true);
+      return;
+    }
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      if (typeof imgEl.decode === 'function') {
+        imgEl.decode().then(function() { resolve(true); }, function() { resolve(true); });
+      } else {
+        resolve(true);
+      }
+      return;
+    }
+    var done = false;
+    var timer = setTimeout(function() {
+      if (done) return;
+      done = true;
+      cleanup();
+      resolve(false);
+    }, 6000);
+    function cleanup() {
+      imgEl.removeEventListener('load', onLoad);
+      imgEl.removeEventListener('error', onError);
+      clearTimeout(timer);
+    }
+    function onLoad() {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (typeof imgEl.decode === 'function') {
+        imgEl.decode().then(function() { resolve(true); }, function() { resolve(true); });
+      } else {
+        resolve(true);
+      }
+    }
+    function onError() {
+      if (done) return;
+      done = true;
+      cleanup();
+      resolve(false);
+    }
+    imgEl.addEventListener('load', onLoad);
+    imgEl.addEventListener('error', onError);
+  });
+}
+
+function phonePdfImgToDataUrlViaCanvas(imgEl) {
+  return new Promise(function(resolve, reject) {
+    try {
+      var w = imgEl.naturalWidth || imgEl.width || 0;
+      var h = imgEl.naturalHeight || imgEl.height || 0;
+      if (w <= 0 || h <= 0) {
+        reject(new Error('그림 크기가 0입니다.'));
+        return;
+      }
+      var c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.drawImage(imgEl, 0, 0, w, h);
+      resolve(c.toDataURL('image/png'));
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+function phonePdfPrepareAllImages(rootEl) {
+  var imgs = Array.prototype.slice.call(rootEl.querySelectorAll('img'));
+  if (imgs.length === 0) {
+    return Promise.resolve({ total: 0, converted: 0, failed: 0 });
+  }
+  var stats = { total: imgs.length, converted: 0, failed: 0 };
+  var jobs = imgs.map(function(imgEl) {
+    var src = String(imgEl.getAttribute('src') || '').trim();
+    if (!src) return Promise.resolve();
+    if (/^data:/i.test(src)) {
+      return phonePdfWaitSingleImgLoad(imgEl).then(function(ok) {
+        if (!ok) stats.failed += 1;
+      });
+    }
+    return phonePdfFetchUrlAsDataUrl(src).then(function(dataUrl) {
+      imgEl.setAttribute('src', dataUrl);
+      stats.converted += 1;
+      return phonePdfWaitSingleImgLoad(imgEl);
+    }).catch(function(fetchErr) {
+      return phonePdfWaitSingleImgLoad(imgEl).then(function(loaded) {
+        if (!loaded) throw fetchErr;
+        return phonePdfImgToDataUrlViaCanvas(imgEl).then(function(dataUrl) {
+          imgEl.setAttribute('src', dataUrl);
+          stats.converted += 1;
+        });
+      });
+    }).catch(function() {
+      stats.failed += 1;
+    });
+  });
+  return Promise.all(jobs).then(function() {
+    return stats;
+  });
+}
+
+function phonePdfCollectRootVarsText() {
+  var varLines = [];
+  var seen = {};
+  var docStyleText = '';
+  var styles = document.querySelectorAll('style');
+  for (var i = 0; i < styles.length; i++) {
+    docStyleText += '\n' + (styles[i].textContent || '');
+  }
+  var rootRe = /:root\s*\{([\s\S]*?)\}/g;
+  var m;
+  while ((m = rootRe.exec(docStyleText)) !== null) {
+    var body = (m[1] || '').replace(/\/\*[\s\S]*?\*\//g, '');
+    var declRe = /(--[A-Za-z0-9_-]+)\s*:\s*([^;]+);/g;
+    var dm;
+    while ((dm = declRe.exec(body)) !== null) {
+      var k = dm[1];
+      var v = String(dm[2] || '').trim();
+      if (k && v) seen[k] = v;
+    }
+  }
+  var fallbackKeys = ['--font-doc', '--font-ui', '--ink', '--ink-muted', '--ink-subtle', '--hairline', '--canvas', '--surface-1', '--surface-2', '--primary', '--radius'];
+  try {
+    var cs = window.getComputedStyle(document.documentElement);
+    for (var j = 0; j < fallbackKeys.length; j++) {
+      var fk = fallbackKeys[j];
+      if (!seen[fk]) {
+        var fv = String(cs.getPropertyValue(fk) || '').trim();
+        if (fv) seen[fk] = fv;
+      }
+    }
+  } catch (e) {}
+  for (var key in seen) {
+    if (Object.prototype.hasOwnProperty.call(seen, key)) {
+      varLines.push(key + ':' + seen[key] + ';');
+    }
+  }
+  return varLines.join('\n');
+}
+
+function phonePdfCollectAllStylesCss() {
+  var parts = [];
+  var styles = document.querySelectorAll('style');
+  for (var i = 0; i < styles.length; i++) {
+    var txt = styles[i].textContent || '';
+    if (txt) parts.push(txt);
+  }
+  var rootVars = phonePdfCollectRootVarsText();
+  var printOverrideCss = [
+    ':root, .phone-pdf-svg-root {',
+    rootVars,
+    '}',
+    '.phone-pdf-svg-root {',
+    '  background: #ffffff !important;',
+    '  color: #000000 !important;',
+    '  font-family: var(--font-ui);',
+    '  font-size: 16px;',
+    '  line-height: 1.65;',
+    '  word-break: keep-all;',
+    '  margin: 0;',
+    '  padding: 0;',
+    '  -webkit-text-size-adjust: 100%;',
+    '  text-size-adjust: 100%;',
+    '}',
+    '.phone-pdf-svg-root .doc-sheet {',
+    '  width: 100% !important;',
+    '  min-height: auto !important;',
+    '  margin: 0 !important;',
+    '  padding: 0 !important;',
+    '  border: none !important;',
+    '  box-shadow: none !important;',
+    '  background: #ffffff !important;',
+    '  color: #000000 !important;',
+    '}',
+    '.phone-pdf-svg-root .wp-sheet {',
+    '  padding: 2mm 4mm 0 !important;',
+    '}',
+    '.phone-pdf-svg-root .doc-table th,',
+    '.phone-pdf-svg-root .approval-table .appr-label,',
+    '.phone-pdf-svg-root .wp-guide-head,',
+    '.phone-pdf-svg-root .roster-confirm-table th,',
+    '.phone-pdf-svg-root .msds-sec {',
+    '  -webkit-print-color-adjust: exact;',
+    '  print-color-adjust: exact;',
+    '}'
+  ].join('\n');
+  var combined = parts.join('\n') + '\n' + printOverrideCss;
+  combined = combined.replace(/\]\]>/g, ']]]]><![CDATA[>');
+  combined = combined.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+  return combined;
+}
+
+function phonePdfSerializeSheetToXhtml(sheetEl) {
+  var cloned = sheetEl.cloneNode(true);
+  var serializer = new XMLSerializer();
+  var xhtml = serializer.serializeToString(cloned);
+  return xhtml.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
+}
+
+function phonePdfUtf8ToBase64(str) {
+  var bytes;
+  if (typeof TextEncoder === 'function') {
+    bytes = new TextEncoder().encode(str);
+  } else {
+    var enc = unescape(encodeURIComponent(str));
+    bytes = new Uint8Array(enc.length);
+    for (var i = 0; i < enc.length; i++) {
+      bytes[i] = enc.charCodeAt(i);
+    }
+  }
+  var chunks = [];
+  var chunkSize = 8192;
+  for (var offset = 0; offset < bytes.length; offset += chunkSize) {
+    var end = Math.min(offset + chunkSize, bytes.length);
+    var s = '';
+    for (var j = offset; j < end; j++) {
+      s += String.fromCharCode(bytes[j]);
+    }
+    chunks.push(s);
+  }
+  return btoa(chunks.join(''));
+}
+
+function phonePdfBuildSliceSvgString(sheetXhtml, allCss, contentCssW, sliceCssH, offsetCssY, targetCanvasW, targetCanvasH) {
+  var wStr = contentCssW.toFixed(2);
+  var hStr = sliceCssH.toFixed(2);
+  var offStr = offsetCssY.toFixed(2);
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + targetCanvasW + '" height="' + targetCanvasH + '" viewBox="0 0 ' + wStr + ' ' + hStr + '">' +
+    '<style type="text/css"><![CDATA[\n' + allCss + '\n]]></style>' +
+    '<foreignObject x="0" y="0" width="' + wStr + '" height="' + hStr + '">' +
+      '<div xmlns="http://www.w3.org/1999/xhtml" class="phone-pdf-svg-root" style="width:' + wStr + 'px;height:' + hStr + 'px;overflow:hidden;background:#ffffff;color:#000000;margin:0;padding:0;">' +
+        '<div style="width:100%;margin-top:-' + offStr + 'px;">' +
+          sheetXhtml +
+        '</div>' +
+      '</div>' +
+    '</foreignObject>' +
+  '</svg>';
+}
+
+function phonePdfLoadSvgAsImage(svgStr) {
+  function loadUrl(url, revokeAfter) {
+    return new Promise(function(resolve, reject) {
+      var img = new Image();
+      var settled = false;
+      var timer = setTimeout(function() {
+        if (settled) return;
+        settled = true;
+        if (revokeAfter) {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+        }
+        reject(new Error('SVG 그림 변환 시간이 초과되었습니다.'));
+      }, 12000);
+      img.onload = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (revokeAfter) {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+        }
+        resolve(img);
+      };
+      img.onerror = function() {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (revokeAfter) {
+          try { URL.revokeObjectURL(url); } catch (e) {}
+        }
+        reject(new Error('SVG 그림을 불러오지 못했습니다.'));
+      };
+      img.src = url;
+    });
+  }
+  var dataUrl = '';
+  try {
+    dataUrl = 'data:image/svg+xml;base64,' + phonePdfUtf8ToBase64(svgStr);
+  } catch (b64Err) {
+    dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
+  }
+  return loadUrl(dataUrl, false).catch(function(firstErr) {
+    if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+      var blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      var blobUrl = URL.createObjectURL(blob);
+      return loadUrl(blobUrl, true);
+    }
+    throw firstErr;
+  });
+}
+
+function phonePdfDataUrlToBytes(dataUrl) {
+  var idx = dataUrl.indexOf(',');
+  var b64 = idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl;
+  var bin = atob(b64);
+  var len = bin.length;
+  var out = new Uint8Array(len);
+  for (var i = 0; i < len; i++) {
+    out[i] = bin.charCodeAt(i);
+  }
+  return out;
+}
+
+function phonePdfRenderSliceToJpegBytes(canvas, ctx, svgStr, drawW, drawH, pageLabel) {
+  return phonePdfLoadSvgAsImage(svgStr).then(function(svgImg) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, PHONE_PDF_CANVAS_W, PHONE_PDF_CANVAS_H);
+    ctx.drawImage(svgImg, PHONE_PDF_MARGIN_X_PX, PHONE_PDF_MARGIN_Y_PX, drawW, drawH);
+    ctx.restore();
+    var jpegDataUrl = canvas.toDataURL('image/jpeg', PHONE_PDF_JPEG_QUALITY);
+    if (!jpegDataUrl || jpegDataUrl.indexOf('data:image/jpeg') !== 0) {
+      throw new Error('JPEG 데이터를 만들지 못했습니다(' + pageLabel + ').');
+    }
+    return phonePdfDataUrlToBytes(jpegDataUrl);
+  });
+}
+
+function phonePdfBuildBlobFromJpegs(jpegList, imgW, imgH) {
+  var chunks = [];
+  var byteLen = 0;
+  var offsets = {};
+  function strToAsciiBytes(str) {
+    var len = str.length;
+    var arr = new Uint8Array(len);
+    for (var i = 0; i < len; i++) {
+      arr[i] = str.charCodeAt(i) & 0xFF;
+    }
+    return arr;
+  }
+  function pushAscii(str) {
+    var b = strToAsciiBytes(str);
+    chunks.push(b);
+    byteLen += b.length;
+  }
+  function pushBytes(u8) {
+    chunks.push(u8);
+    byteLen += u8.length;
+  }
+  var pageCount = jpegList.length;
+  var totalObjs = 2 + pageCount * 3;
+  var kidsParts = [];
+  var i;
+  for (i = 0; i < pageCount; i++) {
+    kidsParts.push((3 + i * 3) + ' 0 R');
+  }
+  pushAscii('%PDF-1.4\n');
+  pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  offsets[1] = byteLen;
+  pushAscii('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets[2] = byteLen;
+  pushAscii('2 0 obj\n<< /Type /Pages /Kids [ ' + kidsParts.join(' ') + ' ] /Count ' + pageCount + ' >>\nendobj\n');
+  var contentStreamStr = 'q\n' + PHONE_PDF_W_PT + ' 0 0 ' + PHONE_PDF_H_PT + ' 0 0 cm\n/Im0 Do\nQ';
+  for (i = 0; i < pageCount; i++) {
+    var pageObjId = 3 + i * 3;
+    var imgObjId = 4 + i * 3;
+    var contentObjId = 5 + i * 3;
+    var jpegBytes = jpegList[i];
+    offsets[pageObjId] = byteLen;
+    pushAscii(
+      pageObjId + ' 0 obj\n' +
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PHONE_PDF_W_PT + ' ' + PHONE_PDF_H_PT + '] ' +
+      '/Resources << /XObject << /Im0 ' + imgObjId + ' 0 R >> /ProcSet [/PDF /ImageC] >> ' +
+      '/Contents ' + contentObjId + ' 0 R >>\n' +
+      'endobj\n'
+    );
+    offsets[imgObjId] = byteLen;
+    pushAscii(
+      imgObjId + ' 0 obj\n' +
+      '<< /Type /XObject /Subtype /Image /Width ' + imgW + ' /Height ' + imgH + ' ' +
+      '/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpegBytes.length + ' >>\n' +
+      'stream\n'
+    );
+    pushBytes(jpegBytes);
+    pushAscii('\nendstream\nendobj\n');
+    offsets[contentObjId] = byteLen;
+    pushAscii(
+      contentObjId + ' 0 obj\n' +
+      '<< /Length ' + contentStreamStr.length + ' >>\n' +
+      'stream\n' +
+      contentStreamStr +
+      '\nendstream\nendobj\n'
+    );
+  }
+  var xrefOffset = byteLen;
+  pushAscii('xref\n0 ' + (totalObjs + 1) + '\n');
+  pushAscii('0000000000 65535 f \n');
+  for (var id = 1; id <= totalObjs; id++) {
+    pushAscii(phonePdfPad10(offsets[id]) + ' 00000 n \n');
+  }
+  pushAscii(
+    'trailer\n' +
+    '<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\n' +
+    'startxref\n' +
+    xrefOffset + '\n' +
+    '%%EOF\n'
+  );
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+function buildPhonePdfFile(options) {
+  var opts = options || {};
+  var onProgress = (typeof opts.onProgress === 'function') ? opts.onProgress : null;
+  var startMs = Date.now();
+  var stage = null;
+
+  function cleanupStage() {
+    if (stage && stage.parentNode) {
+      try { stage.parentNode.removeChild(stage); } catch (e) {}
+    }
+    stage = null;
+  }
+
+  function makeDailyChangedError() {
+    var err = new Error('일지가 바뀌어 다시 만들어 주세요.');
+    err.code = 'DAILY_CHANGED';
+    return err;
+  }
+
+  if (uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
+    syncAllAutoFieldsForEasy();
+  }
+  var startUid = ensureDailyUid(state && state.daily);
+
+  var sigPromise = hasPendingWorkPlanTransparentSigs()
+    ? Promise.resolve(prepareWorkPlanTransparentSigs())
+    : Promise.resolve();
+
+  return sigPromise.then(function() {
+    if (ensureDailyUid(state && state.daily) !== startUid) {
+      throw makeDailyChangedError();
+    }
+    var docsHtml = buildAllDocsHtml();
+    stage = document.createElement('div');
+    stage.id = 'phonePdfOffscreenStage';
+    stage.className = 'phone-pdf-stage no-print';
+    stage.setAttribute('aria-hidden', 'true');
+    stage.style.cssText =
+      'position:fixed;left:-10000px;top:0;width:' + PHONE_PDF_CONTENT_W_MM + 'mm;' +
+      'background:#ffffff;color:#000000;margin:0;padding:0;pointer-events:none;z-index:-1;' +
+      '-webkit-text-size-adjust:100%;text-size-adjust:100%;';
+    stage.innerHTML = docsHtml;
+    document.body.appendChild(stage);
+    hydrateSafeImages(stage);
+    return phonePdfPrepareAllImages(stage);
+  }).then(function() {
+    if (ensureDailyUid(state && state.daily) !== startUid) {
+      throw makeDailyChangedError();
+    }
+    var sheets = Array.prototype.slice.call(stage.querySelectorAll('.doc-sheet'));
+    if (sheets.length === 0) {
+      throw new Error('출력할 서류(.doc-sheet)가 없습니다.');
+    }
+    var stageRect = stage.getBoundingClientRect();
+    var contentCssW = (stageRect && stageRect.width > 100) ? stageRect.width : (PHONE_PDF_CONTENT_W_MM * 96 / 25.4);
+    var pxPerMm = contentCssW / PHONE_PDF_CONTENT_W_MM;
+    var pageContentCssH = PHONE_PDF_CONTENT_H_MM * pxPerMm;
+    var scale = PHONE_PDF_CONTENT_W_PX / contentCssW;
+
+    var allCss = phonePdfCollectAllStylesCss();
+    var canvas = document.createElement('canvas');
+    canvas.width = PHONE_PDF_CANVAS_W;
+    canvas.height = PHONE_PDF_CANVAS_H;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('2D 캔버스를 만들지 못했습니다.');
+    }
+
+    var tasks = [];
+    for (var sIdx = 0; sIdx < sheets.length; sIdx++) {
+      var sheetEl = sheets[sIdx];
+      var sRect = sheetEl.getBoundingClientRect();
+      var sheetCssH = Math.ceil(Math.max(sRect ? sRect.height : 0, sheetEl.scrollHeight || 0));
+      if (sheetCssH < 1) sheetCssH = 1;
+      var docKind = sheetEl.getAttribute('data-doc') || ('서류' + (sIdx + 1));
+      var sheetXhtml = phonePdfSerializeSheetToXhtml(sheetEl);
+
+      if (sheetCssH <= pageContentCssH + PHONE_PDF_SLICE_TOLERANCE_PX) {
+        var drawH1 = Math.min(PHONE_PDF_CONTENT_H_PX, Math.max(1, Math.round(sheetCssH * scale)));
+        tasks.push({
+          label: docKind + '#' + (sIdx + 1),
+          sheetXhtml: sheetXhtml,
+          sliceCssH: sheetCssH,
+          offsetCssY: 0,
+          drawW: PHONE_PDF_CONTENT_W_PX,
+          drawH: drawH1
+        });
+      } else {
+        var sliceCount = Math.ceil(sheetCssH / pageContentCssH);
+        for (var p = 0; p < sliceCount; p++) {
+          var offsetY = p * pageContentCssH;
+          var remH = sheetCssH - offsetY;
+          if (p > 0 && remH <= PHONE_PDF_SLICE_TOLERANCE_PX) break;
+          var thisSliceH = Math.min(pageContentCssH, remH);
+          var drawHp = Math.min(PHONE_PDF_CONTENT_H_PX, Math.max(1, Math.round(thisSliceH * scale)));
+          tasks.push({
+            label: docKind + '#' + (sIdx + 1) + '-' + (p + 1),
+            sheetXhtml: sheetXhtml,
+            sliceCssH: thisSliceH,
+            offsetCssY: offsetY,
+            drawW: PHONE_PDF_CONTENT_W_PX,
+            drawH: drawHp
+          });
+        }
+      }
+    }
+
+    var jpegList = [];
+    var chain = Promise.resolve();
+    tasks.forEach(function(task, idx) {
+      chain = chain.then(function() {
+        if (ensureDailyUid(state && state.daily) !== startUid) {
+          throw makeDailyChangedError();
+        }
+        if (onProgress) {
+          try { onProgress(idx + 1, tasks.length); } catch (e) {}
+        }
+        var svgStr = phonePdfBuildSliceSvgString(
+          task.sheetXhtml,
+          allCss,
+          contentCssW,
+          task.sliceCssH,
+          task.offsetCssY,
+          task.drawW,
+          task.drawH
+        );
+        return phonePdfRenderSliceToJpegBytes(canvas, ctx, svgStr, task.drawW, task.drawH, task.label).then(function(jpegBytes) {
+          jpegList.push(jpegBytes);
+        });
+      });
+    });
+
+    return chain.then(function() {
+      return jpegList;
+    });
+  }).then(function(jpegList) {
+    cleanupStage();
+    var endUid = ensureDailyUid(state && state.daily);
+    if (startUid !== endUid) {
+      throw makeDailyChangedError();
+    }
+    var pdfBlob = phonePdfBuildBlobFromJpegs(jpegList, PHONE_PDF_CANVAS_W, PHONE_PDF_CANVAS_H);
+    var fileName = makePdfFilename();
+    var pdfFile = null;
+    try {
+      pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+    } catch (fileErr) {
+      pdfFile = null;
+    }
+    return {
+      file: pdfFile,
+      blob: pdfBlob,
+      name: fileName,
+      uid: endUid,
+      pages: jpegList.length,
+      ms: Date.now() - startMs,
+      bytes: pdfBlob.size
+    };
+  }).catch(function(err) {
+    cleanupStage();
+    throw err;
+  });
+}
+
+function isPhoneFlowUidValid(expectedUid) {
+  return !!(expectedUid && state && state.daily && ensureDailyUid(state.daily) === expectedUid);
+}
+
+function canSharePdfFile(fileObj) {
+  if (!fileObj || typeof navigator === 'undefined' || typeof navigator.share !== 'function') return false;
+  if (typeof navigator.canShare === 'function') {
+    try {
+      return !!navigator.canShare({ files: [fileObj] });
+    } catch (e) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function isUserActivationActive() {
+  try {
+    return !!(typeof navigator !== 'undefined' && navigator.userActivation && navigator.userActivation.isActive);
+  } catch (e) {
+    return false;
+  }
+}
+
+function setPhoneFileChoiceBusy(busy, msg) {
+  phonePdfBuildingUi = !!busy;
+  var ids = ['btnPhoneChoicePdf', 'btnPhoneChoiceXlsx', 'btnPhoneChoiceHwpx'];
+  for (var i = 0; i < ids.length; i++) {
+    var b = document.getElementById(ids[i]);
+    if (b) b.disabled = !!busy;
+  }
+  var busyEl = document.getElementById('phoneChoiceBusyMsg');
+  if (busyEl) {
+    busyEl.textContent = msg || 'PDF를 만들고 있습니다...';
+    busyEl.hidden = !busy;
+  }
+}
+
+function openPhoneFileChoiceModal() {
+  phoneFileChoiceUid = ensureDailyUid(state && state.daily);
+  setPhoneFileChoiceBusy(false, '');
+  var subEl = document.getElementById('phoneChoicePdfSub');
+  if (subEl) {
+    subEl.textContent = (getPhoneBrowserKind() === 'chrome') ? '· 카톡으로 바로 보내기' : '· 폰에 저장';
+  }
+  var modal = document.getElementById('phoneFileChoiceModal');
+  if (modal) modal.classList.add('open');
+  var pdfBtn = document.getElementById('btnPhoneChoicePdf');
+  if (pdfBtn && typeof pdfBtn.focus === 'function') {
+    setTimeout(function() { try { pdfBtn.focus(); } catch (e) {} }, 0);
+  }
+}
+
+function closePhoneFileChoiceModal() {
+  phoneFileFlowSeq += 1;
+  setPhoneFileChoiceBusy(false, '');
+  var modal = document.getElementById('phoneFileChoiceModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function openPhonePdfReadyModal(pdfRes, expectedUid) {
+  phoneReadyPdfCtx = { pdfRes: pdfRes, uid: expectedUid };
+  var fnEl = document.getElementById('phonePdfReadyFilename');
+  if (fnEl) fnEl.textContent = (pdfRes && pdfRes.name) ? pdfRes.name : makePdfFilename();
+  var modal = document.getElementById('phonePdfReadyModal');
+  if (modal) modal.classList.add('open');
+  var shareBtn = document.getElementById('btnPhonePdfReadyShare');
+  if (shareBtn && typeof shareBtn.focus === 'function') {
+    setTimeout(function() { try { shareBtn.focus(); } catch (e) {} }, 0);
+  }
+}
+
+function closePhonePdfReadyModal() {
+  phoneReadyPdfCtx = null;
+  var modal = document.getElementById('phonePdfReadyModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function openPhoneSavedGuideModal(options) {
+  var opts = options || {};
+  var isBackup = opts.mode === 'backup';
+  var browserKind = getPhoneBrowserKind();
+  var isPhone = isPhoneLikeDevice();
+
+  var titleEl = document.getElementById('phoneSavedGuideTitle');
+  if (titleEl) {
+    titleEl.textContent = isBackup ? '✅ 백업 파일을 저장했습니다' : '✅ 폰에 저장했습니다';
+  }
+  var reasonEl = document.getElementById('phoneSavedGuideReason');
+  if (reasonEl) {
+    if (opts.reason) {
+      reasonEl.textContent = String(opts.reason);
+      reasonEl.hidden = false;
+    } else {
+      reasonEl.textContent = '';
+      reasonEl.hidden = true;
+    }
+  }
+  var fnEl = document.getElementById('phoneSavedGuideFilename');
+  if (fnEl) {
+    fnEl.textContent = String(opts.filename || '');
+  }
+  var bodyEl = document.getElementById('phoneSavedGuideBody');
+  if (bodyEl) {
+    if (isBackup) {
+      bodyEl.innerHTML =
+        '<p class="phone-guide-backup-desc">저장한 파일을 카톡 <strong>＋ → 파일</strong>로 \'나와의 채팅\'에 보내고, PC 카톡에서 받아 [받은 파일 열기] 하세요.</p>';
+    } else if (browserKind === 'ios') {
+      bodyEl.innerHTML =
+        '<div class="phone-guide-heading">카톡으로 보내는 방법</div>' +
+        '<div class="phone-guide-steps">' +
+          '<div class="phone-guide-step"><span class="phone-guide-num">1</span><span>화면 아래 공유/다운로드에서 <strong>\'파일에 저장\'</strong></span></div>' +
+          '<div class="phone-guide-step"><span class="phone-guide-num">2</span><span>카카오톡 대화방 <strong>＋ → 파일</strong> → 위 파일</span></div>' +
+        '</div>';
+    } else {
+      bodyEl.innerHTML =
+        '<div class="phone-guide-heading">카톡으로 보내는 방법</div>' +
+        '<div class="phone-guide-steps">' +
+          '<div class="phone-guide-step"><span class="phone-guide-num">1</span><span>아래 <strong>[카카오톡 열기]</strong> → 보낼 대화방</span></div>' +
+          '<div class="phone-guide-step"><span class="phone-guide-num">2</span><span>입력칸 왼쪽 <strong>＋ → 파일</strong></span></div>' +
+          '<div class="phone-guide-step"><span class="phone-guide-num">3</span><span><strong>최근 항목</strong>(또는 다운로드)에서 위 파일 고르기</span></div>' +
+        '</div>';
+    }
+  }
+  var kakaoBtn = document.getElementById('btnPhoneOpenKakao');
+  if (kakaoBtn) {
+    var showKakao = isBackup ? isPhone : (browserKind !== 'ios');
+    kakaoBtn.hidden = !showKakao;
+  }
+  var modal = document.getElementById('phoneSavedGuideModal');
+  if (modal) modal.classList.add('open');
+  var closeBtn = document.getElementById('btnClosePhoneSavedGuide');
+  if (closeBtn && typeof closeBtn.focus === 'function') {
+    setTimeout(function() { try { closeBtn.focus(); } catch (e) {} }, 0);
+  }
+}
+
+function closePhoneSavedGuideModal() {
+  var modal = document.getElementById('phoneSavedGuideModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function sharePhonePdfFile(pdfRes, expectedUid) {
+  if (!isPhoneFlowUidValid(expectedUid) || !pdfRes || pdfRes.uid !== expectedUid) {
+    showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+    return Promise.resolve({ ok: false, reason: 'daily-changed' });
+  }
+  var fallbackToSave = function() {
+    if (!isPhoneFlowUidValid(expectedUid)) {
+      showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+      return { ok: false, reason: 'daily-changed' };
+    }
+    savePhoneBlobToDevice(pdfRes.blob, pdfRes.name);
+    openPhoneSavedGuideModal({
+      mode: 'doc',
+      filename: pdfRes.name,
+      reason: '바로 보내기가 막혀 폰에 저장했습니다.'
+    });
+    return { ok: true, method: 'save-fallback', filename: pdfRes.name };
+  };
+  if (!canSharePdfFile(pdfRes.file)) {
+    return Promise.resolve(fallbackToSave());
+  }
+  var sharePromise;
+  try {
+    sharePromise = navigator.share({ files: [pdfRes.file] });
+  } catch (syncErr) {
+    if (syncErr && syncErr.name === 'AbortError') {
+      return Promise.resolve({ ok: false, cancelled: true });
+    }
+    return Promise.resolve(fallbackToSave());
+  }
+  return Promise.resolve(sharePromise).then(function() {
+    showAppToast('공유 창으로 보냈습니다.');
+    return { ok: true, method: 'share', filename: pdfRes.name };
+  }, function(err) {
+    if (err && err.name === 'AbortError') {
+      return { ok: false, cancelled: true };
+    }
+    return fallbackToSave();
+  });
+}
+
+function openPhoneGetFilesFlow() {
+  if (uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
+    syncAllAutoFieldsForEasy();
+  }
+  var missing = getOutputMissingItems();
+  if (missing.length === 0) {
+    openPhoneFileChoiceModal();
+    return;
+  }
+  if (hasPendingWorkPlanTransparentSigs()) {
+    prepareWorkPlanTransparentSigs();
+  }
+  confirmBeforeOutput(missing).then(function(ok) {
+    if (ok) openPhoneFileChoiceModal();
+  });
+}
+
+function handlePhoneChoicePdf() {
+  if (phonePdfBuildingUi) return;
+  var expectedUid = phoneFileChoiceUid;
+  if (!isPhoneFlowUidValid(expectedUid)) {
+    closePhoneFileChoiceModal();
+    showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+    return;
+  }
+  var seq = ++phoneFileFlowSeq;
+  setPhoneFileChoiceBusy(true, 'PDF를 만들고 있습니다...');
+  buildPhonePdfFile({
+    onProgress: function(done, total) {
+      if (seq !== phoneFileFlowSeq) return;
+      setPhoneFileChoiceBusy(true, 'PDF를 만들고 있습니다... (' + done + '/' + total + ')');
+    }
+  }).then(function(res) {
+    if (seq !== phoneFileFlowSeq) return;
+    setPhoneFileChoiceBusy(false, '');
+    var choiceModal = document.getElementById('phoneFileChoiceModal');
+    if (choiceModal) choiceModal.classList.remove('open');
+    if (!isPhoneFlowUidValid(expectedUid) || !res || res.uid !== expectedUid) {
+      showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+      return;
+    }
+    var browserKind = getPhoneBrowserKind();
+    if (browserKind === 'chrome') {
+      if (canSharePdfFile(res.file)) {
+        if (isUserActivationActive()) {
+          sharePhonePdfFile(res, expectedUid);
+        } else {
+          openPhonePdfReadyModal(res, expectedUid);
+        }
+      } else {
+        savePhoneBlobToDevice(res.blob, res.name);
+        openPhoneSavedGuideModal({
+          mode: 'doc',
+          filename: res.name,
+          reason: '바로 보내기가 막혀 폰에 저장했습니다.'
+        });
+      }
+    } else {
+      savePhoneBlobToDevice(res.blob, res.name);
+      openPhoneSavedGuideModal({
+        mode: 'doc',
+        filename: res.name
+      });
+    }
+  }).catch(function(err) {
+    if (seq !== phoneFileFlowSeq) return;
+    setPhoneFileChoiceBusy(false, '');
+    var choiceModal = document.getElementById('phoneFileChoiceModal');
+    if (choiceModal) choiceModal.classList.remove('open');
+    if (err && err.code === 'DAILY_CHANGED') {
+      showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+      return;
+    }
+    var errMsg = (err && err.message) ? String(err.message) : '알 수 없는 오류';
+    showAppAlert('PDF를 만들지 못했습니다. 다시 시도하거나 엑셀·한글 파일로 받아 주세요.\n(' + errMsg + ')', { title: 'PDF 만들기 실패' });
+  });
+}
+
+function handlePhoneChoiceDocFile(kind) {
+  if (phonePdfBuildingUi) return;
+  var expectedUid = phoneFileChoiceUid;
+  if (!isPhoneFlowUidValid(expectedUid)) {
+    closePhoneFileChoiceModal();
+    showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+    return;
+  }
+  var seq = ++phoneFileFlowSeq;
+  var choiceModal = document.getElementById('phoneFileChoiceModal');
+  if (choiceModal) choiceModal.classList.remove('open');
+  if (uiMode === 'easy' && typeof syncAllAutoFieldsForEasy === 'function') {
+    syncAllAutoFieldsForEasy();
+  }
+  var sigPromise = hasPendingWorkPlanTransparentSigs()
+    ? Promise.resolve(prepareWorkPlanTransparentSigs())
+    : Promise.resolve();
+  sigPromise.then(function() {
+    if (seq !== phoneFileFlowSeq) return;
+    if (!isPhoneFlowUidValid(expectedUid)) {
+      showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+      return;
+    }
+    var bytes;
+    var blob;
+    var filename;
+    if (kind === 'hwpx') {
+      bytes = generateHwpxBytes();
+      blob = new Blob([bytes], { type: 'application/hwp+zip' });
+      filename = makeHwpxFilename();
+    } else {
+      bytes = generateExcelBytes();
+      blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      filename = makeXlsxFilename();
+    }
+    savePhoneBlobToDevice(blob, filename);
+    openPhoneSavedGuideModal({
+      mode: 'doc',
+      filename: filename
+    });
+  }).catch(function(err) {
+    if (seq !== phoneFileFlowSeq) return;
+    var errMsg = (err && err.message) ? String(err.message) : '알 수 없는 오류';
+    showAppAlert('파일을 만들지 못했습니다. 다시 시도해 주세요.\n(' + errMsg + ')', { title: '파일 저장 실패' });
+  });
+}
+
+function isCurrentDailyEmpty(dailyOverride) {
+  var d = dailyOverride || (state && state.daily);
+  if (!d || typeof d !== 'object') return true;
+  var cards = Array.isArray(d.cards) ? d.cards : [];
+  if (cards.length > 0 && !isInitialDefaultOnly(d)) return false;
+  if (Array.isArray(d.workers) && d.workers.length > 0) return false;
+  if (String(d.place || '').trim()) return false;
+  if (String(d.reviewerSignature || '').trim()) return false;
+  if (String(d.planIssues || '').trim()) return false;
+  if (String(d.attendNote || '').trim()) return false;
+  if (Array.isArray(d.extraTbmPhotos) && d.extraTbmPhotos.some(function(p) { return !!(p && p.dataUrl); })) return false;
+  if (Array.isArray(cards) && cards.some(function(c) {
+    if (!c) return false;
+    return !!((c.partner && String(c.partner).trim()) ||
+      (c.manager && String(c.manager).trim()) ||
+      c.managerSignature ||
+      (c.eduPhoto && c.eduPhoto.dataUrl) ||
+      (c.tbmPhoto && c.tbmPhoto.dataUrl));
+  })) return false;
+  return true;
+}
+
+function isSamsungChromeHintDismissed() {
+  try {
+    return localStorage.getItem(STORAGE_KEY_CHROME_HINT_DISMISSED) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function buildSamsungChromeIntentUrl(officialUrl) {
+  var target = String(officialUrl || APP_OFFICIAL_URL || '').trim();
+  var m = target.match(/^(https?):\/\/(.+)$/i);
+  if (!m) return '';
+  var scheme = m[1].toLowerCase();
+  var rest = m[2];
+  return 'intent://' + rest + '#Intent;scheme=' + scheme + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
+}
+
+function shouldShowSamsungChromeHint(opts) {
+  var o = opts || {};
+  var phone = (typeof o.isPhone === 'boolean') ? o.isPhone : isPhoneLikeDevice(o.ua);
+  if (!phone) return false;
+  if (getPhoneBrowserKind(o.ua) !== 'samsung') return false;
+  if (isSamsungChromeHintDismissed()) return false;
+  var archiveCnt = (typeof o.archiveCount === 'number') ? o.archiveCount : 0;
+  if (archiveCnt > 0) return false;
+  var dailyObj = (o.daily !== undefined) ? o.daily : (state && state.daily);
+  if (!isCurrentDailyEmpty(dailyObj)) return false;
+  return true;
+}
+
+function dismissSamsungChromeHint() {
+  try {
+    localStorage.setItem(STORAGE_KEY_CHROME_HINT_DISMISSED, '1');
+  } catch (e) {}
+  var el = document.getElementById('samsungChromeBanner');
+  if (el) {
+    el.hidden = true;
+    el.innerHTML = '';
+  }
+}
+
+function renderSamsungChromeHintBanner(opts) {
+  var o = opts || {};
+  var el = document.getElementById('samsungChromeBanner');
+  if (!el) return Promise.resolve(false);
+  var applyShow = function(show) {
+    if (!show) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return false;
+    }
+    var intentUrl = buildSamsungChromeIntentUrl(o.officialUrl || APP_OFFICIAL_URL);
+    el.innerHTML =
+      '<div class="samsung-chrome-banner-inner">' +
+        '<div class="samsung-chrome-msg">크롬에서 열면 PDF를 카톡으로 바로 보낼 수 있습니다. 아직 쓴 일지가 없으니 지금 바꾸셔도 됩니다.</div>' +
+        '<div class="btn-row">' +
+          (intentUrl ? '<a class="btn btn-sm btn-primary samsung-chrome-open-btn" id="btnSamsungOpenChrome" href="' + escHtml(intentUrl) + '">크롬으로 열기</a>' : '') +
+          '<button type="button" class="btn btn-sm" id="btnDismissSamsungChromeHint">그냥 쓰기</button>' +
+        '</div>' +
+      '</div>';
+    el.hidden = false;
+    var dismissBtn = document.getElementById('btnDismissSamsungChromeHint');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', dismissSamsungChromeHint);
+    }
+    return true;
+  };
+  if (typeof o.archiveCount === 'number') {
+    return Promise.resolve(applyShow(shouldShowSamsungChromeHint(o)));
+  }
+  var phone = (typeof o.isPhone === 'boolean') ? o.isPhone : isPhoneLikeDevice(o.ua);
+  if (!phone || getPhoneBrowserKind(o.ua) !== 'samsung' || isSamsungChromeHintDismissed() || !isCurrentDailyEmpty(o.daily)) {
+    return Promise.resolve(applyShow(false));
+  }
+  return listArchiveEntries().then(function(entries) {
+    var cnt = Array.isArray(entries) ? entries.length : 0;
+    return applyShow(shouldShowSamsungChromeHint({
+      ua: o.ua,
+      isPhone: o.isPhone,
+      archiveCount: cnt,
+      daily: o.daily
+    }));
+  }).catch(function() {
+    return applyShow(false);
+  });
+}
+
+function bindPhoneOutputEvents() {
+  var easyGetBtn = document.getElementById('btnEasyGetFiles');
+  if (easyGetBtn) {
+    easyGetBtn.addEventListener('click', openPhoneGetFilesFlow);
+  }
+  var detailGetBtn = document.getElementById('btnDetailGetFiles');
+  if (detailGetBtn) {
+    detailGetBtn.addEventListener('click', openPhoneGetFilesFlow);
+  }
+  var detailPreviewBtn = document.getElementById('btnDetailOpenPreview');
+  if (detailPreviewBtn) {
+    detailPreviewBtn.addEventListener('click', function() {
+      var card = document.getElementById('detailPreviewCard');
+      if (card) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { card.scrollIntoView(); }
+      }
+    });
+  }
+  var easyPrevGetBtn = document.getElementById('btnEasyPreviewGetFiles');
+  if (easyPrevGetBtn) {
+    easyPrevGetBtn.addEventListener('click', function() {
+      closeEasyPreviewModal();
+      syncAllAutoFieldsForEasy();
+      openPhoneGetFilesFlow();
+    });
+  }
+
+  var choiceModal = document.getElementById('phoneFileChoiceModal');
+  if (choiceModal) {
+    choiceModal.addEventListener('click', function(e) {
+      if (e.target === choiceModal) closePhoneFileChoiceModal();
+    });
+  }
+  var closeChoiceTop = document.getElementById('btnClosePhoneFileChoiceTop');
+  if (closeChoiceTop) closeChoiceTop.addEventListener('click', closePhoneFileChoiceModal);
+  var closeChoiceBot = document.getElementById('btnPhoneChoiceClose');
+  if (closeChoiceBot) closeChoiceBot.addEventListener('click', closePhoneFileChoiceModal);
+  var btnChoicePdf = document.getElementById('btnPhoneChoicePdf');
+  if (btnChoicePdf) btnChoicePdf.addEventListener('click', handlePhoneChoicePdf);
+  var btnChoiceXlsx = document.getElementById('btnPhoneChoiceXlsx');
+  if (btnChoiceXlsx) btnChoiceXlsx.addEventListener('click', function() { handlePhoneChoiceDocFile('xlsx'); });
+  var btnChoiceHwpx = document.getElementById('btnPhoneChoiceHwpx');
+  if (btnChoiceHwpx) btnChoiceHwpx.addEventListener('click', function() { handlePhoneChoiceDocFile('hwpx'); });
+
+  var readyModal = document.getElementById('phonePdfReadyModal');
+  if (readyModal) {
+    readyModal.addEventListener('click', function(e) {
+      if (e.target === readyModal) closePhonePdfReadyModal();
+    });
+  }
+  var closeReadyTop = document.getElementById('btnClosePhonePdfReadyTop');
+  if (closeReadyTop) closeReadyTop.addEventListener('click', closePhonePdfReadyModal);
+  var closeReadyBot = document.getElementById('btnPhonePdfReadyClose');
+  if (closeReadyBot) closeReadyBot.addEventListener('click', closePhonePdfReadyModal);
+  var btnReadyShare = document.getElementById('btnPhonePdfReadyShare');
+  if (btnReadyShare) {
+    btnReadyShare.addEventListener('click', function() {
+      var ctx = phoneReadyPdfCtx;
+      closePhonePdfReadyModal();
+      if (!ctx || !ctx.pdfRes) return;
+      sharePhonePdfFile(ctx.pdfRes, ctx.uid);
+    });
+  }
+  var btnReadySave = document.getElementById('btnPhonePdfReadySave');
+  if (btnReadySave) {
+    btnReadySave.addEventListener('click', function() {
+      var ctx = phoneReadyPdfCtx;
+      closePhonePdfReadyModal();
+      if (!ctx || !ctx.pdfRes) return;
+      if (!isPhoneFlowUidValid(ctx.uid) || ctx.pdfRes.uid !== ctx.uid) {
+        showAppToast('일지가 바뀌어 다시 만들어 주세요.');
+        return;
+      }
+      savePhoneBlobToDevice(ctx.pdfRes.blob, ctx.pdfRes.name);
+      openPhoneSavedGuideModal({
+        mode: 'doc',
+        filename: ctx.pdfRes.name
+      });
+    });
+  }
+
+  var guideModal = document.getElementById('phoneSavedGuideModal');
+  if (guideModal) {
+    guideModal.addEventListener('click', function(e) {
+      if (e.target === guideModal) closePhoneSavedGuideModal();
+    });
+  }
+  var closeGuideTop = document.getElementById('btnClosePhoneSavedGuideTop');
+  if (closeGuideTop) closeGuideTop.addEventListener('click', closePhoneSavedGuideModal);
+  var closeGuideBot = document.getElementById('btnClosePhoneSavedGuide');
+  if (closeGuideBot) closeGuideBot.addEventListener('click', closePhoneSavedGuideModal);
+}
+
 // 앱 시작
+syncPhoneDeviceClass();
 loadSavedSecretTheme();
 loadAdminRoster();
 loadSavedAdminMode();
@@ -45316,6 +46990,7 @@ bindEvents();
 bindEasyEvents();
 bindTodaySummaryEvents();
 bindPostingEvents();
+bindPhoneOutputEvents();
 bindGlobalJsonDrop();
 loadState().then(function() {
   var savedMode = 'easy';
@@ -45330,6 +47005,7 @@ loadState().then(function() {
   prepareWorkPlanTransparentSigs();
   setUiMode(savedMode, { skipSaveMode: true, isInit: true });
   renderMigrationGuide();
+  renderSamsungChromeHintBanner();
   renderBackupReminderBanners();
   renderPwaInstallUi();
   requestPersistentStorage();
@@ -45543,7 +47219,24 @@ window.__SAFETY_APP__ = {
   refreshPostingStrip: refreshPostingStrip,
   createDefaultEmergencyContacts: createDefaultEmergencyContacts,
   normalizeEmergencyContacts: normalizeEmergencyContacts,
-  getEffectiveEmergencyContacts: getEffectiveEmergencyContacts
+  getEffectiveEmergencyContacts: getEffectiveEmergencyContacts,
+  isPhoneLikeDevice: isPhoneLikeDevice,
+  getPhoneBrowserKind: getPhoneBrowserKind,
+  syncPhoneDeviceClass: syncPhoneDeviceClass,
+  makePdfFilename: makePdfFilename,
+  buildPhonePdfFile: buildPhonePdfFile,
+  openPhoneGetFilesFlow: openPhoneGetFilesFlow,
+  openPhoneFileChoiceModal: openPhoneFileChoiceModal,
+  closePhoneFileChoiceModal: closePhoneFileChoiceModal,
+  openPhonePdfReadyModal: openPhonePdfReadyModal,
+  closePhonePdfReadyModal: closePhonePdfReadyModal,
+  openPhoneSavedGuideModal: openPhoneSavedGuideModal,
+  closePhoneSavedGuideModal: closePhoneSavedGuideModal,
+  isCurrentDailyEmpty: isCurrentDailyEmpty,
+  buildSamsungChromeIntentUrl: buildSamsungChromeIntentUrl,
+  shouldShowSamsungChromeHint: shouldShowSamsungChromeHint,
+  renderSamsungChromeHintBanner: renderSamsungChromeHintBanner,
+  dismissSamsungChromeHint: dismissSamsungChromeHint
 };
 
 })();
