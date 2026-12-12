@@ -45717,6 +45717,33 @@ window.__SAFETY_APP__ = {
     }
   }
 
+  // 90차 화질 확인: 1쪽 왼쪽 위를 원래 크기(1:1 화소)로 잘라 창 안에 보여 줌
+  function showFirstPageCrop(srcCanvas) {
+    try {
+      var panel = document.getElementById('pdfProtoPanel');
+      if (!panel) return;
+      var box = document.getElementById('pdfProtoCrop');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'pdfProtoCrop';
+        box.style.cssText = 'margin-top:8px;border:1px solid #999;overflow:auto;max-height:260px;background:#fff;';
+        panel.appendChild(box);
+      }
+      var cw = 900, ch = 600;
+      var c2 = document.createElement('canvas');
+      c2.width = cw; c2.height = ch;
+      c2.getContext('2d').drawImage(srcCanvas, MARGIN_X_PX, MARGIN_Y_PX, cw, ch, 0, 0, cw, ch);
+      var dpr = window.devicePixelRatio || 1;
+      box.innerHTML = '<div style="font-size:12px;padding:4px;color:#333;">1쪽 확대(실제 화소 그대로) — 이 글씨가 흐리면 화면 캡처해 보내 주세요.</div>';
+      var im = new Image();
+      im.src = c2.toDataURL('image/png');
+      im.style.cssText = 'display:block;width:' + (cw / dpr) + 'px;height:auto;max-width:none;';
+      box.appendChild(im);
+    } catch (e) {
+      appendLog('확대 보기 실패: ' + formatError(e));
+    }
+  }
+
   function clearLog() {
     logLines = [];
     if (logBoxEl) {
@@ -46273,7 +46300,7 @@ window.__SAFETY_APP__ = {
     isBuilding = true;
     invalidateBuiltPdf('PDF를 만들고 있습니다...');
     clearLog();
-    appendLog('PDF 만들기를 시작했습니다.');
+    appendLog('PDF 만들기를 시작했습니다. (화질판 v2: ' + CANVAS_W + 'x' + CANVAS_H + ', 품질 ' + JPEG_QUALITY + ', 기기 배율 ' + (window.devicePixelRatio || 1) + ')');
 
     var startMs = Date.now();
     var startUid = '';
@@ -46423,6 +46450,7 @@ window.__SAFETY_APP__ = {
             task.drawH
           );
           return renderSliceToJpegBytes(canvas, ctx, svgStr, task.drawW, task.drawH, task.label).then(function(jpegBytes) {
+            if (jpegList.length === 0) showFirstPageCrop(canvas);
             jpegList.push(jpegBytes);
           });
         });
