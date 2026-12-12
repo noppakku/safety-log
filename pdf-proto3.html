@@ -46595,7 +46595,7 @@ window.__SAFETY_APP__ = {
       setTimeout(function() {
         try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e1) {}
         try { URL.revokeObjectURL(url); } catch (e2) {}
-      }, 2000);
+      }, 60000); // 90차: 폰은 큰 파일을 늦게 받아 가므로 1분 뒤에 정리
       appendLog('기기에 저장을 시작했습니다: ' + (lastPdfName || '안전일지.pdf'));
       setStatus('기기에 저장을 시작했습니다.');
     } catch (err) {
