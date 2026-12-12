@@ -45555,7 +45555,7 @@ window.__SAFETY_APP__ = {
   if (window.__PDF_PROTO_LOADED__) return;
   window.__PDF_PROTO_LOADED__ = true;
 
-  // A4 200dpi 기준 (210x297mm, @page margin 8mm 9mm 반영)
+  // A4 300dpi 기준 (210x297mm, @page margin 8mm 9mm 반영)
   var A4_W_MM = 210;
   var A4_H_MM = 297;
   var MARGIN_Y_MM = 8;
@@ -45563,8 +45563,8 @@ window.__SAFETY_APP__ = {
   var CONTENT_W_MM = A4_W_MM - MARGIN_X_MM * 2; // 192mm
   var CONTENT_H_MM = A4_H_MM - MARGIN_Y_MM * 2; // 281mm
 
-  var CANVAS_W = 1654; // 210mm * 200 / 25.4 ≈ 1653.54
-  var CANVAS_H = 2339; // 297mm * 200 / 25.4 ≈ 2338.58
+  var CANVAS_W = 2480; // 210mm * 300 / 25.4 ≈ 2480 (90차: 화질 올림)
+  var CANVAS_H = 3508; // 297mm * 300 / 25.4 ≈ 3508
   var MARGIN_X_PX = Math.round(CANVAS_W * MARGIN_X_MM / A4_W_MM); // 71
   var MARGIN_Y_PX = Math.round(CANVAS_H * MARGIN_Y_MM / A4_H_MM); // 63
   var CONTENT_W_PX = CANVAS_W - MARGIN_X_PX * 2; // 1512
@@ -45572,7 +45572,7 @@ window.__SAFETY_APP__ = {
 
   var PDF_W_PT = 595;
   var PDF_H_PT = 842;
-  var JPEG_QUALITY = 0.85;
+  var JPEG_QUALITY = 0.92;
   var SLICE_TOLERANCE_PX = 6;
 
   // 시제품 상태
