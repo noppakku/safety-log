@@ -1,6 +1,6 @@
 {
-  "name": "안전일지",
-  "short_name": "안전일지",
+  "name": "노빠꾸 안전일지",
+  "short_name": "노빠꾸일지",
   "description": "건설현장 일일 안전서류 오프라인 생성기 (자료는 기기 안에만 저장)",
   "start_url": "./",
   "scope": "./",
