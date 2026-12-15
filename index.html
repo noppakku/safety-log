@@ -1,10 +1,10 @@
 <!-- © 2026 NOPPAKKU. 모든 권리 보유. 무단 복제·수정·재배포를 금합니다. -->
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="ivory">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<meta name="theme-color" content="#1f5fc8">
+<meta name="theme-color" content="#faf9f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="노빠꾸일지">
 <title>노빠꾸 안전일지</title>
@@ -5045,12 +5045,12 @@ html[data-theme="ivory"] {
   --warning: #9a5b13;
   --warning-soft: #f7efe2;
   --radius: 12px;
-  --font-ui: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif;
+  --font-ui: 'Noto Serif KR', 'Noto Serif CJK KR', 'AppleMyungjo', 'Batang', '바탕', serif;
 }
 html[data-theme="ivory"] .app-header { background: #faf9f5; border-bottom-color: #dedcd1; }
 html[data-theme="ivory"] .app-title,
 html[data-theme="ivory"] .card-title,
-html[data-theme="ivory"] .easy-step-title { font-family: 'Noto Serif KR', 'Batang', '바탕', Georgia, serif; }
+html[data-theme="ivory"] .easy-step-title { font-family: 'Noto Serif KR', 'Noto Serif CJK KR', 'AppleMyungjo', 'Batang', '바탕', serif; }
 html[data-theme="ivory"] .btn { border-radius: 9999px; }
 html[data-theme="ivory"] .btn-primary { background: #141413; border-color: #141413; color: #faf9f5; }
 html[data-theme="ivory"] input:not([type="checkbox"]):not([type="radio"]),
@@ -44043,8 +44043,8 @@ window.addEventListener('appinstalled', function() {
 var STORAGE_KEY_SECRET_THEME = 'safety_log_secret_theme_v1';
 var SECRET_PIN_HASH = 'b1288695-bc3cde4f';
 var SECRET_THEMES = [
-  { id: 'default', name: '기본 블루', desc: '일반 사용자 기본 업무 화면 (외부 통신 없음)', swatches: ['#f4f5f7', '#ffffff', '#1f5fc8'], themeColor: '#1f5fc8', fontUrls: [] },
-  { id: 'ivory', name: '아이보리 종이', desc: '따뜻한 종이 톤 · 명조 글꼴 에디토리얼', swatches: ['#faf9f5', '#e8e6dc', '#141413'], themeColor: '#faf9f5', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap'] },
+  { id: 'default', name: '블루', desc: '예전 기본 업무 화면 (외부 통신 없음)', swatches: ['#f4f5f7', '#ffffff', '#1f5fc8'], themeColor: '#1f5fc8', fontUrls: [] },
+  { id: 'ivory', name: '아이보리 종이 (기본)', desc: '기본 화면 · 따뜻한 종이 톤 · 기기 명조 글꼴 (외부 통신 없음)', swatches: ['#faf9f5', '#e8e6dc', '#141413'], themeColor: '#faf9f5', fontUrls: [] },
   { id: 'bento', name: '소프트 벤토', desc: '둥근 벤토 카드 · 명조 제목 + 깔끔한 고딕', swatches: ['#f5f5f5', '#fc7a9b', '#151515'], themeColor: '#f5f5f5', fontUrls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap', 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'] },
   { id: 'console2001', name: '콘솔 크롬 2001', desc: '페리윙클 금속 패널 · 도트 픽셀 복고 글꼴', swatches: ['#7a8aba', '#21242e', '#f68d1f'], themeColor: '#21242e', fontUrls: ['https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css'] },
   { id: 'flatblue', name: '평면 각진 블루', desc: '완전 직각 · 엔지니어링 산세리프 글꼴', swatches: ['#f4f4f4', '#161616', '#0f62fe'], themeColor: '#161616', fontUrls: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap'] },
@@ -44068,7 +44068,8 @@ function ensureSecretThemeFonts(item) {
     head.appendChild(link);
   }
 }
-var currentSecretTheme = 'default';
+var DEFAULT_SECRET_THEME_ID = 'ivory'; // 100차: 기본 화면을 아이보리 종이로
+var currentSecretTheme = DEFAULT_SECRET_THEME_ID;
 var secretTapTimes = [];
 
 function hashSecretPin(pin) {
@@ -44110,7 +44111,7 @@ function applySecretTheme(themeId, opts) {
   if (meta) meta.setAttribute('content', item.themeColor);
   if (!opts || !opts.skipSave) {
     try {
-      if (item.id === 'default') localStorage.removeItem(STORAGE_KEY_SECRET_THEME);
+      if (item.id === DEFAULT_SECRET_THEME_ID) localStorage.removeItem(STORAGE_KEY_SECRET_THEME);
       else localStorage.setItem(STORAGE_KEY_SECRET_THEME, item.id);
     } catch (e) {}
   }
@@ -44119,7 +44120,7 @@ function applySecretTheme(themeId, opts) {
 }
 
 function loadSavedSecretTheme() {
-  var saved = 'default';
+  var saved = DEFAULT_SECRET_THEME_ID;
   try {
     var raw = localStorage.getItem(STORAGE_KEY_SECRET_THEME);
     if (raw) saved = getSecretThemeById(raw).id;
@@ -45867,8 +45868,8 @@ function bindSecretStudioEvents() {
   if (studioCloseBot) studioCloseBot.addEventListener('click', closeSecretStudioModal);
   if (studioReset) {
     studioReset.addEventListener('click', function() {
-      applySecretTheme('default');
-      showAppToast('기본 블루 화면으로 되돌렸습니다.');
+      applySecretTheme(DEFAULT_SECRET_THEME_ID);
+      showAppToast('기본 화면(아이보리 종이)으로 되돌렸습니다.');
     });
   }
   if (studioModal) {
